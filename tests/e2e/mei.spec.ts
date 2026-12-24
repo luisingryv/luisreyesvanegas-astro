@@ -4,8 +4,10 @@ import { expect, test } from '@playwright/test';
 const globo = '[data-globo][data-a-la-vista]';
 
 test.describe('Mei en el atajo', () => {
-  test('saluda al entrar y al tocar el globito se abre su panel', async ({ page }) => {
+  test('saluda al entrar y al tocar el globito se abre su panel', async ({ page, isMobile }) => {
     await page.goto('/es');
+    // En el celular el título queda donde sale el globito: saluda cuando la persona baja.
+    if (isMobile) await page.evaluate(() => scrollTo({ top: 640, behavior: 'instant' }));
     await expect(page.locator(globo)).toContainText('¿Puedo ayudarte con algo?', {
       timeout: 15_000,
     });

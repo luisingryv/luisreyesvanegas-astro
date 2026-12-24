@@ -82,15 +82,15 @@ export function iniciarGlobitos(mei: Acompanante) {
       programar(TIEMPOS.pausa);
     }
   };
-  /** Un botón o enlace quedaría debajo. Una tarjeta entera no cuenta: solo le tapa una esquina. */
+  /** Taparía el título o un botón. Una tarjeta entera no cuenta: solo le toca una esquina. */
   const taparia = () => {
     const g = globo.getBoundingClientRect();
-    return [...document.querySelectorAll('main :is(a, button, input, select, textarea)')].some(
+    return [...document.querySelectorAll('main :is(h1, a, button, input, select, textarea)')].some(
       (e) => {
         const r = e.getBoundingClientRect();
-        const pequeno = r.width > 0 && r.height > 0 && r.height < g.height * 2;
+        const cuenta = r.width > 0 && (e.tagName === 'H1' || r.height < g.height * 2);
         return (
-          pequeno &&
+          cuenta &&
           r.left < g.right &&
           r.right > g.left &&
           r.top < g.bottom + MARGEN &&
