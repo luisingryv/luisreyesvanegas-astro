@@ -25,6 +25,8 @@ export const FORMULARIOS = [
   'consultoria',
   // Productos, #usar (21 nov 2026): demo de Trama, Ofilix u otro producto.
   'demo',
+  // Formulario corto de Nube y Adopción de IA (24 dic 2026): nombre, correo, WhatsApp e interés.
+  'rapido',
 ] as const;
 export type Formulario = (typeof FORMULARIOS)[number];
 

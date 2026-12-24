@@ -24,8 +24,83 @@ export const pt: Dictionary = {
     sobreMi: 'Sobre mim',
     noticias: 'Notícias',
   },
+  // BORRADOR (24 dic 2026): submenú, atajo, formulario corto y mensajes de WhatsApp en portugués.
+  // Luis no los ha aprobado todavía.
+  submenu: {
+    nube: { titulo: 'Nuvem', texto: 'Custos, migração, segurança e arquitetura' },
+    adopcionIa: {
+      titulo: 'Adoção de IA',
+      texto: 'Um avatar para sua empresa e workshops para sua equipe',
+    },
+  },
+  atajo: {
+    grupo: 'Contato rápido',
+    whatsapp: 'WhatsApp',
+    escribeme: 'Escreva para mim no WhatsApp',
+    abrirMei: 'Abrir a Mei',
+    cerrar: 'Fechar',
+    hola: 'Olá, sou a Mei',
+    pregunta: 'Como você quer continuar?',
+    escribir: 'Escrever para o Luis',
+    datos: 'Deixar meus dados',
+  },
+  rapido: {
+    whatsapp: 'Fale comigo pelo WhatsApp',
+    traes: 'Você traz:',
+    cambiar: 'Mudar',
+    recado: 'Esta é a mensagem que chega para mim:',
+    titulo: 'Ou deixe seus dados e eu escrevo para você',
+    interes: 'Tenho interesse em',
+    telefono: 'WhatsApp',
+    enviar: 'Enviar meus dados',
+    enviado: 'Obrigado. Recebi seus dados e escrevo em breve.',
+  },
+  whatsapp: {
+    hola: 'Olá Luis, venho da {de}.',
+    conNombre: 'Olá Luis, sou {nombre} e venho da {de}.',
+    tema: 'Quero falar sobre {tema}.',
+    caso: 'Vi o caso {caso} e quero algo parecido para minha empresa.',
+    general: { de: 'sua página', quiero: 'Quero falar com você.' },
+    paginas: {
+      home: { de: 'sua página', quiero: 'Quero contar meu caso.' },
+      consultoria: { de: 'sua página de Nuvem', quiero: 'Quero falar do meu caso.' },
+      sesionArquitectura: {
+        de: 'página da sessão de arquitetura',
+        quiero: 'Quero agendar a minha.',
+      },
+      optimizarCostos: {
+        de: 'sua página de custos de nuvem',
+        quiero: 'Quero revisar minha fatura.',
+      },
+      escalarInfraestructura: {
+        de: 'sua página de escalar a infraestrutura',
+        quiero: 'Quero saber se a minha aguenta.',
+      },
+      retainers: {
+        de: 'sua página de acompanhamento mensal',
+        quiero: 'Quero saber como trabalharíamos.',
+      },
+      adopcionIa: {
+        de: 'sua página de Adoção de IA',
+        quiero: 'Quero um avatar para minha empresa.',
+      },
+      programasAws: {
+        de: 'sua página de programas da AWS',
+        quiero: 'Quero saber se minha empresa se qualifica.',
+      },
+      productos: { de: 'sua página de produtos', quiero: 'Quero conhecer a Trama AI.' },
+      casos: { de: 'sua página de casos', quiero: 'Quero algo parecido para minha empresa.' },
+      eventos: { de: 'sua página de eventos', quiero: 'Quero convidar você para falar.' },
+      speaker: { de: 'sua página de palestras', quiero: 'Quero convidar você para falar.' },
+      prensa: { de: 'sua página de imprensa', quiero: 'Quero pedir uma entrevista.' },
+      cv: { de: 'página do seu CV', quiero: 'Quero falar com você sobre uma vaga.' },
+      noticias: { de: 'sua página de notícias', quiero: 'Quero falar com você sobre um tema.' },
+    },
+  },
   header: {
     cta: 'Agendar sessão',
+    // Adopción de IA: lleva al contacto de la página.
+    hablemos: 'Vamos conversar',
     charlas: 'Convide-me para falar',
     prensa: 'Pedir uma entrevista',
     programas: 'Avaliar meu caso',
@@ -57,7 +132,7 @@ export const pt: Dictionary = {
       optimizarCostos: 'Otimizar custos de nuvem',
       escalarInfraestructura: 'Escalar sua infraestrutura',
       sesionArquitectura: 'Sessão de arquitetura',
-      adopcionIa: 'Adoção de IA com Claude',
+      adopcionIa: 'Adoção de IA',
       programasAws: 'Programa MAP da AWS',
       productos: 'Trama AI',
     },
@@ -142,7 +217,7 @@ export const pt: Dictionary = {
       title: 'Consultoria em arquitetura cloud e IA',
     },
     adopcionIa: {
-      title: 'Adoção de IA com Claude',
+      title: 'Adoção de IA',
     },
     casos: {
       title: 'Casos de sucesso',

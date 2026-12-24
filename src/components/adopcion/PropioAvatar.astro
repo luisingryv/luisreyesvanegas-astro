@@ -1,0 +1,28 @@
+---
+// "Antes de ofrecerlo, construimos el nuestro": tres cifras grandes. Las cifras del XPRIZE son las
+// de la sección 6 del documento madre.
+import Section from '../brand/Section.astro';
+import type { PaginaAdopcionIa } from '../../lib/content';
+
+interface Props {
+  content: PaginaAdopcionIa['propio'];
+}
+
+const { content } = Astro.props;
+---
+
+<Section tone="dark" aria-labelledby="propio-titulo" reveal>
+  <h2 id="propio-titulo" class="text-heading-lg font-bold text-balance">
+    {content.titulo}
+  </h2>
+  <dl class="mt-[clamp(24px,3vw,48px)] grid gap-x-[clamp(20px,4vw,64px)] gap-y-8 md:grid-cols-3">
+    {content.cifras.map(({ valor, texto }) => (
+      <div>
+        <dt class="text-[clamp(48px,6vw,92px)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap text-accent">
+          {valor}
+        </dt>
+        <dd class="mt-2.5 max-w-[20em] text-lead text-texto-azul">{texto}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>

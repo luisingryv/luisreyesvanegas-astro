@@ -57,7 +57,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## Consultoría',
     '',
     ...servicios.map((s) => `- [${s.titulo}](${pagina(s.ruta)}): ${s.hero.texto}`),
-    `- [${adopcion.hero.eyebrow}](${pagina('adopcionIa')}): ${adopcion.hero.texto}`,
+    `- [${t.pages.adopcionIa.title}](${pagina('adopcionIa')}): ${adopcion.hero.titulo}. ${adopcion.hero.texto}`,
     `- [${programas.hero.eyebrow}](${pagina('programasAws')}): ${programas.hero.texto}`,
     '',
     '## Productos',

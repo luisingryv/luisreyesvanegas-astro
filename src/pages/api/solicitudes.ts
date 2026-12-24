@@ -9,6 +9,7 @@ import type { APIRoute } from 'astro';
 import { CALENDAR_BOOKING_URL, TURNSTILE_SECRET_KEY } from 'astro:env/server';
 import { getDb } from '../../lib/db';
 import { procesarSolicitud, type ResultadoSolicitud } from '../../lib/formularios/procesar';
+import { INTERESES_AGENDA } from '../../lib/formularios/opciones';
 import { CAMPO_TURNSTILE, verificarTurnstile } from '../../lib/formularios/turnstile';
 import { getIntegraciones } from '../../lib/servicios';
 
@@ -84,10 +85,14 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       : volverALaPagina(entrada, 'error', request.url);
   }
 
-  // Agenda de Consultoría: después de guardar las preguntas previas se abre la página de
-  // reservas de Google Calendar (si Luis ya configuró su URL).
-  const agenda =
-    resultado.ok && entrada.formulario === 'consultoria' ? CALENDAR_BOOKING_URL : undefined;
+  // Agenda de Consultoría: después de guardar los datos se abre la página de reservas de Google
+  // Calendar (si Luis ya configuró su URL). Con el formulario corto, solo si la persona eligió la
+  // llamada o la sesión.
+  const quiereAgendar =
+    entrada.formulario === 'consultoria' ||
+    (entrada.formulario === 'rapido' &&
+      (INTERESES_AGENDA as readonly unknown[]).includes(entrada.interes));
+  const agenda = resultado.ok && quiereAgendar ? CALENDAR_BOOKING_URL : undefined;
 
   if (!esJson) {
     if (agenda) return new Response(null, { status: 303, headers: { Location: agenda } });

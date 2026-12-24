@@ -21,8 +21,82 @@ export const es = {
     // Aparece en el menú cuando hay al menos una noticia publicada (21 nov 2026).
     noticias: 'Noticias',
   },
+  // Submenú de Consultoría (Luis, 24 dic 2026): Nube y Adopción de IA.
+  submenu: {
+    nube: { titulo: 'Nube', texto: 'Costos, migración, seguridad y arquitectura' },
+    adopcionIa: {
+      titulo: 'Adopción de IA',
+      texto: 'Un avatar para tu empresa y talleres para tu equipo',
+    },
+  },
+  // Atajo fijo de todas las páginas: WhatsApp y Mei (24 dic 2026).
+  atajo: {
+    grupo: 'Contacto rápido',
+    whatsapp: 'WhatsApp',
+    escribeme: 'Escríbeme por WhatsApp',
+    abrirMei: 'Abrir a Mei',
+    cerrar: 'Cerrar',
+    hola: 'Hola, soy Mei',
+    pregunta: '¿Cómo quieres seguir?',
+    escribir: 'Escribirle a Luis',
+    datos: 'Dejar mis datos',
+  },
+  // Formulario corto: nombre, correo y WhatsApp con indicativo (24 dic 2026).
+  rapido: {
+    whatsapp: 'Háblame por WhatsApp',
+    traes: 'Traes:',
+    cambiar: 'Cambiar',
+    recado: 'Este es el mensaje que me llega:',
+    titulo: 'O déjame tus datos y te escribo',
+    interes: 'Me interesa',
+    telefono: 'WhatsApp',
+    enviar: 'Enviar mis datos',
+    enviado: 'Gracias. Recibí tus datos y te escribo pronto.',
+  },
+  // Mensaje con el que se abre WhatsApp: dice de qué página viene la persona.
+  whatsapp: {
+    hola: 'Hola Luis, vengo de {de}.',
+    conNombre: 'Hola Luis, soy {nombre} y vengo de {de}.',
+    tema: 'Quiero hablar sobre {tema}.',
+    caso: 'Vi el caso {caso} y quiero algo parecido para mi empresa.',
+    general: { de: 'tu sitio', quiero: 'Quiero hablar contigo.' },
+    paginas: {
+      home: { de: 'tu sitio', quiero: 'Quiero contarte mi caso.' },
+      consultoria: { de: 'tu página de Nube', quiero: 'Quiero hablar de mi caso.' },
+      sesionArquitectura: {
+        de: 'la página de la sesión de arquitectura',
+        quiero: 'Quiero agendar la mía.',
+      },
+      optimizarCostos: { de: 'tu página de costos de nube', quiero: 'Quiero revisar mi factura.' },
+      escalarInfraestructura: {
+        de: 'tu página de escalar la infraestructura',
+        quiero: 'Quiero saber si la mía aguanta.',
+      },
+      retainers: {
+        de: 'tu página de acompañamiento mensual',
+        quiero: 'Quiero saber cómo trabajaríamos.',
+      },
+      adopcionIa: {
+        de: 'tu página de Adopción de IA',
+        quiero: 'Quiero un avatar para mi empresa.',
+      },
+      programasAws: {
+        de: 'tu página de programas de AWS',
+        quiero: 'Quiero saber si mi empresa califica.',
+      },
+      productos: { de: 'tu página de productos', quiero: 'Quiero conocer Trama AI.' },
+      casos: { de: 'tu página de casos', quiero: 'Quiero algo parecido para mi empresa.' },
+      eventos: { de: 'tu página de eventos', quiero: 'Quiero invitarte a hablar.' },
+      speaker: { de: 'tu página de charlas', quiero: 'Quiero invitarte a hablar.' },
+      prensa: { de: 'tu página de prensa', quiero: 'Quiero pedirte una entrevista.' },
+      cv: { de: 'tu CV', quiero: 'Quiero hablar contigo sobre un rol.' },
+      noticias: { de: 'tu página de noticias', quiero: 'Quiero hablar contigo sobre un tema.' },
+    },
+  },
   header: {
     cta: 'Agendar sesión',
+    // Adopción de IA: lleva al contacto de la página.
+    hablemos: 'Hablemos',
     // El botón cambia en algunas páginas (componentes globales del prototipo).
     charlas: 'Invitarme a hablar',
     prensa: 'Pedir una entrevista',
@@ -55,7 +129,7 @@ export const es = {
       optimizarCostos: 'Optimizar costos de nube',
       escalarInfraestructura: 'Escalar tu infraestructura',
       sesionArquitectura: 'Sesión de arquitectura',
-      adopcionIa: 'Adopción de IA con Claude',
+      adopcionIa: 'Adopción de IA',
       programasAws: 'Programa MAP de AWS',
       productos: 'Trama AI',
     },
@@ -145,7 +219,7 @@ export const es = {
       title: 'Consultoría en arquitectura cloud e IA',
     },
     adopcionIa: {
-      title: 'Adopción de IA con Claude',
+      title: 'Adopción de IA',
     },
     casos: {
       title: 'Casos de éxito',

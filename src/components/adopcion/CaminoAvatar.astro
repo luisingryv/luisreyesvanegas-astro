@@ -1,0 +1,144 @@
+---
+// "Empezamos por las personas": las cuatro etapas sobre la maqueta de una sala, y el taller. Las
+// etapas se leen sin JavaScript; con él, cada una mueve la maqueta (motion/adopcion/camino.ts).
+import BotonWhatsapp from '../brand/BotonWhatsapp.astro';
+import Button from '../brand/Button.astro';
+import Section from '../brand/Section.astro';
+import LienzoMaqueta from '../motion/LienzoMaqueta.astro';
+import type { PaginaAdopcionIa } from '../../lib/content';
+
+interface Props {
+  content: PaginaAdopcionIa['camino'];
+  /** Mensaje de WhatsApp para pedir el taller. */
+  mensajeTaller: string;
+}
+
+const { content, mensajeTaller } = Astro.props;
+const datos = { rotulos: content.etapas.map((e) => e.rotulo), piezas: content.piezas };
+---
+
+<Section
+  tone="dark"
+  id="camino"
+  class="seccion-camino"
+  aria-labelledby="camino-titulo"
+  data-camino={JSON.stringify(datos)}
+>
+  <h2 id="camino-titulo" class="text-heading-lg font-bold text-balance">
+    {content.titulo}
+  </h2>
+  <LienzoMaqueta nombre="camino" descripcion={content.descripcion} class="solo-js camino-maqueta" />
+  <ol class="etapas" data-etapas>
+    {content.etapas.map((etapa, i) => (
+      <li data-actual={i === 0 ? '' : undefined} data-hecha={i === 0 ? '' : undefined}>
+        <button type="button">
+          <b>{etapa.nombre}</b>
+          <span>{etapa.texto}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+  <div class="taller" id="taller">
+    <h3 class="text-heading font-bold text-balance">{content.taller.titulo}</h3>
+    <p class="text-lead leading-snug">{content.taller.texto}</p>
+    <div class="flex flex-wrap gap-3">
+      <BotonWhatsapp texto={content.taller.quiero} mensaje={mensajeTaller} size="md" />
+      <Button href="#contacto" variant="secondary" class="border-white!" data-interes="taller">
+        {content.taller.datos}
+      </Button>
+    </div>
+  </div>
+</Section>
+
+<style is:global>
+  .seccion-camino {
+    overflow-x: clip;
+    background:
+      linear-gradient(var(--color-night), transparent 24% 74%, var(--color-night)),
+      radial-gradient(56% 420px at 50% 36%, var(--color-blue-700), transparent), var(--color-night);
+  }
+  .camino-maqueta {
+    height: min(80vw, 460px);
+    margin-inline: calc(var(--spacing-gutter) * -1);
+  }
+  .etapas {
+    display: grid;
+    margin-top: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px clamp(12px, 2vw, 32px);
+  }
+  .etapas button {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    padding: 16px 0 6px;
+    text-align: start;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition: color 0.4s ease;
+  }
+  .etapas button::before,
+  .etapas button::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 4px;
+    border-radius: 9px;
+    background: var(--color-panel-borde);
+  }
+  .etapas button::after {
+    background: linear-gradient(90deg, var(--color-blue-500), var(--color-accent));
+    transform: scaleX(0);
+    transform-origin: 0 0;
+    transition: transform 0.8s var(--ease-brand);
+  }
+  .etapas [data-hecha] button::after {
+    transform: none;
+  }
+  .etapas b {
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.2;
+  }
+  .etapas span {
+    font-size: clamp(0.9375rem, 1.1vw, 1rem);
+    line-height: 1.4;
+  }
+  .etapas :is([data-actual] button, button:hover) {
+    color: var(--color-texto-azul);
+  }
+  .etapas [data-actual] b {
+    color: var(--color-white);
+  }
+  .taller {
+    display: grid;
+    gap: 16px clamp(20px, 3vw, 48px);
+    align-items: center;
+    justify-items: start;
+    margin-top: clamp(32px, 4vw, 56px);
+    padding: clamp(24px, 2.6vw, 40px);
+    border-radius: 24px;
+    background: linear-gradient(110deg, var(--color-blue-500), var(--color-blue-700));
+  }
+  @media (min-width: 54rem) {
+    .camino-maqueta {
+      height: clamp(320px, 38vw, 520px);
+      margin-inline: 0;
+    }
+    .etapas {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .taller {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .etapas button::after {
+      transition: none;
+    }
+  }
+</style>

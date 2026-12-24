@@ -1,0 +1,120 @@
+---
+// Lugar de la página donde puede estar el avatar (24 dic 2026). Sin JavaScript o sin WebGL se ve
+// el dibujo plano; con la figura en 3D, el avatar va de puesto en puesto y donde no está queda su
+// huella punteada.
+import DibujoAvatar from '../brand/DibujoAvatar.astro';
+import { contorno, type NombreColor, type NombreForma } from '../motion/avatar/formas';
+
+interface Props {
+  nombre: 'hero' | 'trabaja' | 'control' | 'crea' | 'contacto' | 'puente';
+  /** De Mei (la estrella azul) o el avatar que arma la persona. */
+  forma?: NombreForma;
+  color?: NombreColor;
+  class?: string;
+}
+
+const { nombre, forma = 'estrella', color = 'azul', class: className } = Astro.props;
+---
+
+<div
+  class:list={['puesto', className]}
+  data-puesto={nombre}
+  data-propio={forma === 'estrella' ? undefined : ''}
+>
+  <svg class="puesto-huella" viewBox="0 0 100 100" aria-hidden="true">
+    <path d={contorno(forma, 38)}></path>
+  </svg>
+  <DibujoAvatar forma={forma} color={color} class="puesto-plano" />
+</div>
+
+<style is:global>
+  .puesto {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .puesto-plano,
+  .puesto-huella {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .puesto-plano {
+    padding: 11%;
+  }
+  .puesto-huella {
+    opacity: 0;
+    fill: none;
+    stroke: var(--color-blue-400);
+    stroke-width: 0.6;
+    stroke-dasharray: 0.1 2;
+    stroke-linecap: round;
+    transition: opacity 0.5s ease;
+  }
+  /* Con la figura en 3D: el dibujo plano se va y queda la huella donde ella no está. */
+  [data-avatar3d] .puesto-plano {
+    display: none;
+  }
+  [data-avatar3d] .puesto:not(:has(.avatar)) .puesto-huella {
+    opacity: 0.75;
+  }
+  .avatar {
+    position: relative;
+    z-index: 6;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .avatar canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 70%;
+  }
+  .avatar-puntos {
+    position: absolute;
+    top: 16%;
+    right: 10%;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .avatar-puntos[data-pensando] {
+    opacity: 1;
+  }
+  .avatar-puntos i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-blue-300);
+    animation: avatar-salta 1.1s infinite ease-in-out;
+  }
+  .avatar-puntos i:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+  .avatar-puntos i:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+  @keyframes avatar-salta {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  .avatar-chispa {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--color-link);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .avatar-puntos i {
+      animation: none;
+    }
+  }
+</style>

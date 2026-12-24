@@ -238,6 +238,8 @@ export function mejorarFormulario(form: HTMLFormElement) {
         mostrarAviso(avisoEnviado);
         avisoEnviado.focus();
         anunciar(avisoEnviado.textContent ?? '');
+        // Lo escucha el chat de Mei para seguir la conversación.
+        form.dispatchEvent(new CustomEvent('formulario:enviado', { bubbles: true }));
         return;
       }
       if (cuerpo.motivo === 'validacion' && cuerpo.errores) {

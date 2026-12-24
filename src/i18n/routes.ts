@@ -29,13 +29,15 @@ export const routes = {
 
 export type RouteKey = keyof typeof routes;
 
-/** Sección del menú a la que pertenece cada subpágina (para marcarla como actual). */
+/**
+ * Sección del menú a la que pertenece cada subpágina (para marcarla como actual). Adopción de IA
+ * tiene su propio lugar en el submenú de Consultoría desde el 24 dic 2026.
+ */
 export const seccionDe: Partial<Record<RouteKey, RouteKey>> = {
   sesionArquitectura: 'consultoria',
   optimizarCostos: 'consultoria',
   escalarInfraestructura: 'consultoria',
   retainers: 'consultoria',
-  adopcionIa: 'consultoria',
 };
 
 export function localizedPath(locale: Locale, route: RouteKey, hash?: string): string {

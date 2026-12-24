@@ -1,0 +1,186 @@
+/* Contacto (Luis, 24 dic 2026): atajo fijo con WhatsApp y Mei, su panel y el formulario corto.
+   Va aparte de global.css y no dentro de los componentes: ver AtajoContacto.astro. */
+
+/* ─── Atajo fijo ─────────────────────────────────────────── */
+.atajo {
+  position: fixed;
+  right: max(1.125rem, env(safe-area-inset-right));
+  bottom: max(1.125rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  gap: 0.375rem;
+  padding: 0.375rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-panel);
+  box-shadow:
+    0 12px 40px -8px rgb(0 0 0 / 0.8),
+    inset 0 0 0 1.5px var(--color-panel-borde);
+  transition:
+    transform 0.6s var(--ease-brand),
+    opacity 0.4s ease,
+    visibility 0s;
+}
+.atajo[data-guardado] {
+  transform: translateY(130%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.5s var(--ease-brand),
+    opacity 0.3s ease,
+    visibility 0s 0.5s;
+}
+.atajo-mei {
+  display: grid;
+  place-items: center;
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: 50%;
+  background: var(--color-panel-alto);
+  cursor: pointer;
+  transition:
+    transform 0.4s var(--ease-brand),
+    background-color 0.3s ease;
+}
+.atajo-mei svg {
+  width: 2.625rem;
+}
+.atajo-mei:hover {
+  transform: scale(1.08) rotate(-6deg);
+  background: var(--color-blue-500);
+}
+/* En el celular queda solo el ícono (el nombre accesible no cambia), para tapar menos. */
+@media (max-width: 39.99rem) {
+  .atajo > a {
+    width: 3.125rem;
+    height: 3.125rem;
+    padding: 0;
+    font-size: 0;
+  }
+  .atajo > a svg {
+    margin: 0;
+  }
+}
+/* Mientras alguien llena un formulario en el celular, el atajo no tapa los campos. */
+@media (max-width: 47.99rem) {
+  body:has(form[data-formulario] :is(input, select, textarea):focus) .atajo {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/* ─── Panel de Mei ───────────────────────────────────────── */
+.panel-mei {
+  position: fixed;
+  inset: auto max(1.125rem, env(safe-area-inset-right))
+    calc(max(1.125rem, env(safe-area-inset-bottom)) + 4.75rem) auto;
+  width: min(22.5rem, calc(100vw - 2.25rem));
+  margin: 0;
+  padding: 1.375rem;
+  border: 0;
+  border-radius: var(--radius-lg);
+  color: var(--color-ink);
+  background: linear-gradient(160deg, var(--color-panel-alto), var(--color-night) 85%);
+  box-shadow:
+    0 24px 70px -12px rgb(0 0 0 / 0.85),
+    inset 0 0 0 1.5px var(--color-panel-borde);
+  opacity: 0;
+  transform: translateY(14px) scale(0.94);
+  transform-origin: 92% 100%;
+  transition:
+    transform 0.4s var(--ease-brand),
+    opacity 0.25s ease,
+    display 0.4s allow-discrete,
+    overlay 0.4s allow-discrete;
+}
+.panel-mei:popover-open {
+  display: grid;
+  gap: 0.75rem;
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .panel-mei:popover-open {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+}
+.panel-mei-cierra {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.panel-mei-cierra:hover {
+  background: color-mix(in oklab, var(--color-white) 12%, transparent);
+}
+.panel-mei-cierra svg {
+  width: 1.25rem;
+}
+
+/* ─── Opciones en forma de píldora (radio y botones) ─────── */
+.opciones-pildora {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.opciones-pildora > :is(label, button) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  color: var(--color-texto-azul);
+  background: var(--color-panel);
+  box-shadow: inset 0 0 0 1.5px var(--color-panel-borde);
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.35s var(--ease-brand);
+}
+.opciones-pildora > :is(label, button):hover {
+  background: var(--color-panel-alto);
+  transform: translateY(-1px);
+}
+.opciones-pildora > label:has(:checked),
+.opciones-pildora > button[aria-pressed='true'] {
+  color: var(--color-white);
+  background: linear-gradient(100deg, var(--color-blue-500), var(--color-boton-luz));
+}
+.opciones-pildora input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.opciones-pildora > label:has(:focus-visible) {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atajo,
+  .atajo[data-guardado],
+  .atajo-mei,
+  .panel-mei,
+  .opciones-pildora > :is(label, button) {
+    transition: none;
+  }
+  .atajo-mei:hover,
+  .opciones-pildora > :is(label, button):hover {
+    transform: none;
+  }
+}
+@media print {
+  .atajo {
+    display: none;
+  }
+}

@@ -1,0 +1,286 @@
+---
+// "Así trabaja con tu equipo": una conversación de principio a fin (escucha, consulta, responde,
+// pide permiso y registra). Sin JavaScript se lee completa con el primer ejemplo; con JavaScript
+// (motion/adopcion/ronda.ts) se cambia de área, corre paso a paso y la persona decide el permiso.
+import PuestoAvatar from './PuestoAvatar.astro';
+import Section from '../brand/Section.astro';
+import type { PaginaAdopcionIa } from '../../lib/content';
+
+interface Props {
+  content: PaginaAdopcionIa['trabaja'];
+}
+
+const { content } = Astro.props;
+const { pasos, casos } = content;
+const caso = casos[0]!;
+const datos = {
+  casos,
+  fuente: content.fuente,
+  pendiente: content.pendiente,
+  autorizado: content.autorizado,
+  noAutorizado: content.noAutorizado,
+};
+---
+
+<Section
+  tone="dark"
+  id="trabaja"
+  class="seccion-ronda"
+  aria-labelledby="trabaja-titulo"
+  data-ronda={JSON.stringify(datos)}
+>
+  <div class="grid items-center gap-x-[clamp(24px,4vw,72px)] gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
+    <div class="min-w-0">
+      <h2 id="trabaja-titulo" class="text-heading-lg font-bold text-balance">
+        {content.titulo}
+      </h2>
+      <div class="opciones-pildora solo-js mt-5" role="group" aria-label={content.areas}>
+        {casos.map((c, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-caso={i}>
+            {c.area}
+          </button>
+        ))}
+      </div>
+      <PuestoAvatar nombre="trabaja" class="mx-auto w-full max-w-[400px]" />
+    </div>
+    <ol class="ronda">
+      <li>
+        <div>
+          <h3>{pasos.escucha.titulo}</h3>
+          <p>{pasos.escucha.texto}</p>
+        </div>
+        <p class="burbuja burbuja-tuya" data-pregunta>
+          {caso.pregunta}
+        </p>
+      </li>
+      <li>
+        <div>
+          <h3>{pasos.consulta.titulo}</h3>
+          <p>{pasos.consulta.texto}</p>
+        </div>
+        <ul class="documentos" data-documentos>
+          {caso.documentos.map((d) => (
+            <li>{d}</li>
+          ))}
+        </ul>
+      </li>
+      <li>
+        <div>
+          <h3>{pasos.responde.titulo}</h3>
+          <p>{pasos.responde.texto}</p>
+        </div>
+        <p class="burbuja">
+          <span data-respuesta>{caso.respuesta}</span>
+          <small data-fuente>
+            {content.fuente} {caso.documentos[caso.fuente]}
+          </small>
+        </p>
+      </li>
+      <li>
+        <div>
+          <h3>{pasos.permiso.titulo}</h3>
+          <p>{pasos.permiso.texto}</p>
+        </div>
+        <div class="permiso" data-permiso>
+          <b data-pide>{caso.permiso}</b>
+          <span class="solo-js flex gap-2">
+            <button type="button" class="boton boton-lleno" data-si>
+              {content.autorizar}
+            </button>
+            <button type="button" class="boton boton-linea" data-no>
+              {content.ahoraNo}
+            </button>
+          </span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>{pasos.registra.titulo}</h3>
+          <p>{pasos.registra.texto}</p>
+        </div>
+        <p aria-live="polite" data-registro>
+          {content.pendiente}
+        </p>
+      </li>
+    </ol>
+    <p class="text-small text-ink-muted lg:col-span-2">{content.nota}</p>
+  </div>
+</Section>
+
+<style is:global>
+  .seccion-ronda {
+    background:
+      linear-gradient(var(--color-night), transparent 24% 74%, var(--color-night)),
+      radial-gradient(36% 46% at 20% 62%, var(--color-blue-700), transparent), var(--color-night);
+  }
+  .ronda {
+    display: grid;
+    min-width: 0;
+  }
+  .ronda > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+    gap: 0.5rem 1.75rem;
+    align-items: center;
+    min-height: 92px;
+    padding: 1rem 0 1rem 2.125rem;
+  }
+  .ronda > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(50% - 8px);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-blue-400);
+    transition:
+      background-color 0.4s ease,
+      box-shadow 0.5s var(--ease-brand);
+  }
+  .ronda > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: calc(50% + 14px);
+    width: 2px;
+    height: calc(100% - 28px);
+    background: var(--color-panel-borde);
+  }
+  .ronda > li[data-ahora]::before {
+    background: var(--color-accent);
+    box-shadow: 0 0 0 7px color-mix(in oklab, var(--color-accent) 22%, transparent);
+  }
+  .ronda h3 {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .ronda > li > div:first-child p {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--color-ink-muted);
+  }
+  .ronda > li > :nth-child(2) {
+    transition:
+      opacity 0.5s ease,
+      transform 0.6s var(--ease-brand);
+  }
+  .ronda > li[data-falta] > :nth-child(2) {
+    opacity: 0.2;
+    transform: translateY(8px);
+  }
+  .ronda > li[data-falta]::before {
+    background: var(--color-panel-borde);
+  }
+  .burbuja {
+    justify-self: start;
+    max-width: 32em;
+    padding: 0.8125rem 1.25rem;
+    border-radius: 24px 24px 24px 6px;
+    font-size: 1.125rem;
+    line-height: 1.35;
+    background: linear-gradient(120deg, var(--color-panel), var(--color-blue-800));
+  }
+  .burbuja small {
+    display: block;
+    margin-top: 0.3125rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-link);
+  }
+  .burbuja-tuya {
+    border-radius: 24px 24px 6px 24px;
+    background: linear-gradient(100deg, var(--color-blue-500), var(--color-boton-luz));
+  }
+  .documentos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .documentos li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5625rem 1rem;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1.5px var(--color-panel-borde);
+    transition:
+      box-shadow 0.3s ease,
+      background-color 0.3s ease;
+  }
+  /* Hoja de documento, dibujada con el color del enlace. */
+  .documentos li::before {
+    content: '';
+    width: 13px;
+    height: 16px;
+    background: var(--color-link);
+    clip-path: polygon(0 0, 62% 0, 100% 32%, 100% 100%, 0 100%);
+  }
+  .documentos li[data-lee] {
+    background: var(--color-panel);
+    box-shadow: inset 0 0 0 2px var(--color-accent);
+  }
+  .permiso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding: 0.875rem 0.875rem 0.875rem 1.375rem;
+    border-radius: 24px;
+    background: color-mix(in oklab, var(--color-panel) 45%, var(--color-night));
+    box-shadow: inset 0 0 0 2px var(--color-blue-400);
+  }
+  .permiso b {
+    font-size: 1.125rem;
+  }
+  .permiso .boton {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .permiso .boton-linea {
+    box-shadow: inset 0 0 0 1.5px var(--color-blue-400);
+  }
+  .permiso .boton:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .permiso[data-late] {
+    animation: permiso-late 1.6s 2 ease-in-out;
+  }
+  @keyframes permiso-late {
+    50% {
+      box-shadow:
+        inset 0 0 0 2px var(--color-accent),
+        0 0 0 8px color-mix(in oklab, var(--color-accent) 17%, transparent);
+    }
+  }
+  .ronda [data-registro] b {
+    color: var(--color-link);
+  }
+  @media (max-width: 40rem) {
+    .ronda > li {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+    .ronda > li::before {
+      top: 1.35rem;
+    }
+    .ronda > li:not(:last-child)::after {
+      top: 2.7rem;
+      height: calc(100% - 1.7rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ronda *,
+    .ronda *::before {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

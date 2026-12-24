@@ -1,15 +1,22 @@
 ---
-// Adopción de IA con Claude: landing oscura con header mínimo (Luis la aprobó el 18 nov 2026 y
-// se publica desde el 20 nov 2026).
+// Adopción de IA (24 dic 2026): el avatar para empresas, con Mei como ejemplo, y los talleres.
+// Reemplaza la landing con header mínimo del 20 nov 2026: ahora es una de las dos páginas del
+// submenú de Consultoría.
 import type { GetStaticPaths, InferGetStaticParamsType } from 'astro';
-import HeroAdopcion from '../../../components/adopcion/HeroAdopcion.astro';
-import SeccionesAdopcion from '../../../components/adopcion/SeccionesAdopcion.astro';
-import BandaMarca from '../../../components/consultoria/BandaMarca.astro';
-import { bookingUrl } from '../../../config/site';
+import CaminoAvatar from '../../../components/adopcion/CaminoAvatar.astro';
+import ControlAvatar from '../../../components/adopcion/ControlAvatar.astro';
+import CreaAvatar from '../../../components/adopcion/CreaAvatar.astro';
+import HeroAvatar from '../../../components/adopcion/HeroAvatar.astro';
+import PropioAvatar from '../../../components/adopcion/PropioAvatar.astro';
+import PuestoAvatar from '../../../components/adopcion/PuestoAvatar.astro';
+import RondaAvatar from '../../../components/adopcion/RondaAvatar.astro';
+import SeccionFaq from '../../../components/consultoria/SeccionFaq.astro';
+import SeccionContacto from '../../../components/sections/SeccionContacto.astro';
 import { publishedLocales } from '../../../i18n/config';
 import { getDictionary } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
-import { getPaginaAdopcionIa } from '../../../lib/content';
+import { getFormularioGeneral, getPaginaAdopcionIa } from '../../../lib/content';
+import { mensajeDeWhatsapp } from '../../../lib/whatsapp';
 
 export const prerender = true;
 
@@ -18,26 +25,59 @@ export const getStaticPaths = (() =>
 
 const { lang } = Astro.params as InferGetStaticParamsType<typeof getStaticPaths>;
 const t = getDictionary(lang);
-const pagina = await getPaginaAdopcionIa(lang);
-const agenda = bookingUrl(lang);
+const [pagina, formulario] = await Promise.all([
+  getPaginaAdopcionIa(lang),
+  getFormularioGeneral(lang),
+]);
+const ruta = 'adopcionIa';
+const taller = pagina.contacto.intereses.find((i) => i.valor === 'taller');
+const mensaje = mensajeDeWhatsapp(t.whatsapp, { ruta });
 ---
 
 <Base
   locale={lang}
   title={t.pages.adopcionIa.title}
-  description={pagina.hero.texto}
-  route="adopcionIa"
-  headerMinimo={{ texto: pagina.hero.hablemos, href: '#empezar' }}
+  description={`${pagina.hero.titulo}. ${pagina.hero.texto}`}
+  route={ruta}
+  headerCta={{ texto: t.header.hablemos, href: '#contacto' }}
+  formularioLocal="#contacto"
 >
-  <HeroAdopcion content={pagina.hero} />
-  <SeccionesAdopcion content={pagina} />
-  <BandaMarca
-    id="empezar"
-    titulo={pagina.empezar.titulo}
-    texto={pagina.empezar.texto}
-    botones={[
-      { texto: pagina.empezar.agendar, href: agenda },
-      { texto: pagina.empezar.llamada, href: agenda, variante: 'outline' },
-    ]}
+  <noscript slot="head">
+    <style is:inline>
+      .solo-js {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+  <HeroAvatar content={pagina.hero} mensaje={mensaje} />
+  <RondaAvatar content={pagina.trabaja} />
+  <ControlAvatar content={pagina.control} />
+  <CreaAvatar content={pagina.crea} mensaje={mensaje} />
+  <CaminoAvatar
+    content={pagina.camino}
+    mensajeTaller={mensajeDeWhatsapp(t.whatsapp, { ruta, quiero: taller?.quiero })}
   />
+  <PropioAvatar content={pagina.propio} />
+  <SeccionFaq id="faq-titulo" titulo={pagina.faq.titulo} items={pagina.faq.items} />
+  <SeccionContacto
+    locale={lang}
+    id="contacto"
+    ruta={ruta}
+    content={pagina.contacto}
+    comunes={formulario}
+  >
+    <PuestoAvatar
+      slot="compania"
+      nombre="contacto"
+      forma="nube"
+      color="verde"
+      class="-my-2 -ml-3 w-[clamp(110px,13vw,190px)] shrink-0"
+    />
+  </SeccionContacto>
 </Base>
+
+<script>
+  import { iniciarAdopcion } from '../../../components/motion/adopcion';
+
+  iniciarAdopcion();
+</script>

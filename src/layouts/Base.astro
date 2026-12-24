@@ -5,8 +5,8 @@ import '../styles/global.css';
 import ogEn from '../assets/og/og-en.png';
 import ogEs from '../assets/og/og-es.png';
 import ogPt from '../assets/og/og-pt.png';
+import AtajoContacto from '../components/brand/AtajoContacto.astro';
 import Footer from '../components/brand/Footer.astro';
-import WhatsappFlotante from '../components/brand/WhatsappFlotante.astro';
 import Header from '../components/brand/Header.astro';
 import Reveal from '../components/motion/Reveal.astro';
 import { datosLegales, legalPublicable } from '../config/legal';
@@ -16,6 +16,7 @@ import { getDictionary } from '../i18n';
 import { localizedPath, type RouteKey } from '../i18n/routes';
 import { getServicio } from '../lib/content';
 import { grafoDelSitio, serializeJsonLd } from '../lib/structured-data';
+import { mensajeDeWhatsapp } from '../lib/whatsapp';
 
 interface Props {
   locale: PublishedLocale;
@@ -48,6 +49,10 @@ interface Props {
   headerCta?: { texto: string; href: string };
   /** Se imprime en claro aunque en pantalla sea oscura (CV). */
   imprimirClaro?: boolean;
+  /** Formulario propio de la página al que lleva "Dejar mis datos"; por defecto, el de Contacto. */
+  formularioLocal?: string;
+  /** Caso que se está viendo: va en el mensaje de WhatsApp de la página. */
+  casoWhatsapp?: string;
 }
 
 // Tarjetas generadas con scripts/og/generar.mjs (una por idioma publicado).
@@ -69,6 +74,8 @@ const {
   headerMinimo,
   headerCta,
   imprimirClaro = false,
+  formularioLocal = agendaLocal,
+  casoWhatsapp,
 } = Astro.props;
 const t = getDictionary(locale);
 const absolute = (path: string) => new URL(path, Astro.site).toString();
@@ -213,7 +220,12 @@ const og = await getImage({
       <slot />
     </main>
     <Footer locale={locale} />
-    <WhatsappFlotante />
+    <AtajoContacto
+      locale={locale}
+      ruta={route}
+      mensaje={mensajeDeWhatsapp(t.whatsapp, { ruta: route, caso: casoWhatsapp })}
+      formulario={formularioLocal}
+    />
     <Reveal />
     <script>
       import { iniciarBotones } from '../components/motion/botones';

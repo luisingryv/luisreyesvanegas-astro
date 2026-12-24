@@ -1,0 +1,98 @@
+---
+// Atajo fijo de contacto (Luis, 24 dic 2026): WhatsApp con el mensaje de la página y la cara de
+// Mei, que abre un panel con las dos formas de seguir. Reemplaza la burbuja verde de WhatsApp del
+// 27 nov 2026. El panel es un popover del navegador: abre, cierra con Escape y al tocar fuera sin
+// JavaScript propio.
+// #mei-chat es el lugar del agente de Mei (hilo "Poner a Mei a atender en mi sitio"): recibe el
+// idioma, la ruta y el tema, y sigue oculto hasta que ella pueda responder.
+// Los estilos van en src/styles/contacto.css y no aquí: WHATSAPP_NUMERO se lee al construir, y con
+// el estilo dentro del componente el build de producción lo dejaba sin estilos (27 nov 2026).
+import BotonWhatsapp from './BotonWhatsapp.astro';
+import Button from './Button.astro';
+import DibujoAvatar from './DibujoAvatar.astro';
+import type { PublishedLocale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import { localizedPath, type RouteKey } from '../../i18n/routes';
+
+interface Props {
+  locale: PublishedLocale;
+  ruta?: RouteKey;
+  /** Mensaje de WhatsApp de esta página. */
+  mensaje: string;
+  /** Formulario al que lleva "Dejar mis datos": el de la página o el de Contacto. */
+  formulario?: string;
+}
+
+const { locale, ruta, mensaje, formulario } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<div class="atajo" role="group" aria-label={t.atajo.grupo} data-atajo>
+  <BotonWhatsapp
+    texto={t.atajo.whatsapp}
+    etiqueta={t.atajo.escribeme}
+    mensaje={mensaje}
+    size="md"
+    vivo
+  />
+  <button
+    type="button"
+    class="atajo-mei"
+    popovertarget="panel-mei"
+    aria-label={t.atajo.abrirMei}
+    data-abre-mei
+  >
+    <DibujoAvatar />
+  </button>
+</div>
+
+<div id="panel-mei" class="panel-mei" popover role="dialog" aria-labelledby="panel-mei-titulo">
+  <button
+    type="button"
+    class="panel-mei-cierra"
+    popovertarget="panel-mei"
+    popovertargetaction="hide"
+    aria-label={t.atajo.cerrar}
+  >
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    >
+      <path d="M5 5l14 14M19 5 5 19"></path>
+    </svg>
+  </button>
+  <p id="panel-mei-titulo" class="pr-11 text-title-md font-bold">
+    {t.atajo.hola}
+  </p>
+  <p class="text-texto-azul">{t.atajo.pregunta}</p>
+  <BotonWhatsapp texto={t.atajo.escribir} mensaje={mensaje} size="md" vivo />
+  <Button href={formulario ?? localizedPath(locale, 'contacto', 'general')} data-cierra-mei>
+    {t.atajo.datos}
+  </Button>
+  <div id="mei-chat" data-idioma={locale} data-ruta={ruta} hidden></div>
+</div>
+
+<script>
+  // El atajo se guarda cuando ya hay un botón grande de contacto a la vista (data-guarda-atajo).
+  const atajo = document.querySelector<HTMLElement>('[data-atajo]');
+  const panel = document.getElementById('panel-mei');
+  const grandes = document.querySelectorAll('[data-guarda-atajo]');
+  if (atajo && panel && grandes.length > 0) {
+    const aLaVista = new Set<Element>();
+    const ojo = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) aLaVista[e.isIntersecting ? 'add' : 'delete'](e.target);
+        atajo.toggleAttribute('data-guardado', aLaVista.size > 0);
+      },
+      { threshold: 0.2 },
+    );
+    grandes.forEach((g) => ojo.observe(g));
+  }
+  panel?.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) panel.hidePopover();
+  });
+</script>

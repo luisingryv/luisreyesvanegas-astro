@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import {
   INFRAESTRUCTURAS_AWS,
+  INTERESES,
   NECESIDADES_PRENSA,
   PLAZOS_AWS,
   PRESUPUESTOS_SPEAKER,
@@ -11,6 +12,19 @@ import {
   TIPOS_INVERSIONISTA,
 } from './lib/formularios/opciones';
 import { PAGINAS_RELACIONADAS } from './lib/noticias';
+
+// Avatares de Adopción de IA: gestos, formas y colores (src/components/motion/avatar). La estrella
+// es solo de Mei, por eso no está entre las formas que se pueden elegir.
+const GESTOS_AVATAR = [
+  'asintiendo',
+  'negando',
+  'confundida',
+  'celebrando',
+  'sorprendida',
+  'estirandose',
+] as const;
+const FORMAS_AVATAR = ['nube', 'gota', 'flor', 'orejas', 'bloque'] as const;
+const COLORES_AVATAR = ['verde', 'coral', 'violeta', 'ambar', 'grafito', 'azul'] as const;
 
 // Un archivo YAML por entrada; los que empiezan por _ son plantillas y no se cargan.
 const entries = (collection: string) =>
@@ -517,6 +531,29 @@ const legal = defineCollection({
   }),
 });
 
+// Contacto de Nube y Adopción de IA (24 dic 2026): WhatsApp con el mensaje ya escrito o el
+// formulario corto. Lo que eligió la persona cambia el mensaje.
+const seccionContacto = z.object({
+  titulo: localized,
+  /** Cómo se nombra lo que trae la persona si todavía no ha elegido nada. */
+  trae: localized,
+  /** Ancla de la pieza donde se cambia lo que trae. */
+  cambiar: z.string().startsWith('#'),
+  intereses: z
+    .array(
+      z.object({
+        valor: z.enum(INTERESES),
+        texto: localized,
+        /** Lo que quiere, en el mensaje. Sin él, manda el tema elegido o el de la página. */
+        quiero: localized.optional(),
+        /** Frase que se suma al mensaje cuando la persona elige esta opción. */
+        ademas: localized.optional(),
+        trae: localized.optional(),
+      }),
+    )
+    .min(1),
+});
+
 // Textos propios de Consultoría.
 const consultoria = defineCollection({
   loader: glob({ pattern: 'consultoria.yaml', base: './src/content/paginas' }),
@@ -608,49 +645,126 @@ const casosPagina = defineCollection({
   }),
 });
 
-// Textos de Adopción de IA (landing con header mínimo).
+// Textos de Adopción de IA: el avatar para empresas y los talleres (24 dic 2026).
+const pasoRonda = z.object({ titulo: localized, texto: localized });
 const adopcionIa = defineCollection({
   loader: glob({ pattern: 'adopcion-ia.yaml', base: './src/content/paginas' }),
   schema: z.object({
     hero: z.object({
-      eyebrow: localized,
       titulo: localized,
       texto: localized,
-      hablemos: localized,
-      comoTrabajo: localized,
+      quiero: localized,
+      arma: localized,
+      invita: localized,
+      gestos: z.array(z.object({ gesto: z.enum(GESTOS_AVATAR), texto: localized })).min(1),
     }),
-    cuatroD: z.object({
-      eyebrow: localized,
+    trabaja: z.object({
+      titulo: localized,
+      areas: localized,
+      pasos: z.object({
+        escucha: pasoRonda,
+        consulta: pasoRonda,
+        responde: pasoRonda,
+        permiso: pasoRonda,
+        registra: pasoRonda,
+      }),
+      autorizar: localized,
+      ahoraNo: localized,
+      fuente: localized,
+      pendiente: localized,
+      autorizado: localized,
+      noAutorizado: localized,
+      nota: localized,
+      casos: z
+        .array(
+          z.object({
+            area: localized,
+            pregunta: localized,
+            documentos: z.array(localized).min(1),
+            respuesta: localized,
+            /** Documento del que sale la respuesta (posición en la lista). */
+            fuente: z.number().int().min(0),
+            permiso: localized,
+            hecho: localized,
+          }),
+        )
+        .min(1),
+    }),
+    control: z.object({
       titulo: localized,
       texto: localized,
-      items: z
-        .array(z.object({ letra: z.string(), nombre: localized, texto: localized }))
+      resumen: localized,
+      cambiar: localized,
+      niveles: z.array(z.object({ nombre: localized, dice: localized })).length(3),
+      fuentes: z
+        .array(
+          z.object({
+            nombre: localized,
+            enFrase: localized,
+            nivel: z.number().int().min(0).max(2),
+          }),
+        )
+        .length(6),
+      promesas: z.array(localized).length(3),
+    }),
+    crea: z.object({
+      titulo: localized,
+      texto: localized,
+      nombre: localized,
+      forma: localized,
+      color: localized,
+      trabajo: localized,
+      sinNombre: localized,
+      hola: localized,
+      recado: localized,
+      trae: localized,
+      quieroUno: localized,
+      datos: localized,
+      otro: localized,
+      nombres: z.array(z.string()).min(2),
+      formas: z.record(z.enum(FORMAS_AVATAR), localized),
+      colores: z.record(z.enum(COLORES_AVATAR), localized),
+      trabajos: z
+        .array(
+          z.object({
+            valor: z.string().regex(/^[a-z-]+$/),
+            nombre: localized,
+            dice: localized,
+            enFrase: localized,
+          }),
+        )
+        .min(2),
+    }),
+    camino: z.object({
+      titulo: localized,
+      descripcion: localized,
+      etapas: z
+        .array(z.object({ nombre: localized, texto: localized, rotulo: localized }))
         .length(4),
+      piezas: z.object({
+        tablero: localized,
+        guia: localized,
+        avatar: localized,
+        otroAvatar: localized,
+        equipo: localized,
+        sistema: localized,
+      }),
+      taller: z.object({
+        titulo: localized,
+        texto: localized,
+        quiero: localized,
+        datos: localized,
+      }),
     }),
-    temas: z.object({
-      eyebrow: localized,
+    propio: z.object({
       titulo: localized,
-      items: z.array(z.object({ nombre: localized, texto: localized })).min(1),
+      cifras: z.array(z.object({ valor: localized, texto: localized })).length(3),
     }),
-    etapas: z.object({
-      eyebrow: localized,
+    faq: z.object({
       titulo: localized,
-      items: z.array(z.object({ numero: z.string(), nombre: localized, texto: localized })).min(1),
+      items: z.array(z.object({ pregunta: localized, respuesta: localized })).min(1),
     }),
-    prueba: z.object({
-      eyebrow: localized,
-      titulo: localized,
-      texto: localized,
-      certificacionesEyebrow: localized,
-      certificaciones: z.array(reference('certificaciones')).min(1),
-      verificar: localized,
-    }),
-    empezar: z.object({
-      titulo: localized,
-      texto: localized,
-      agendar: localized,
-      llamada: localized,
-    }),
+    contacto: seccionContacto,
   }),
 });
 
