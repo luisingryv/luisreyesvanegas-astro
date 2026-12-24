@@ -159,6 +159,8 @@
   inset: auto max(1.125rem, env(safe-area-inset-right))
     calc(max(1.125rem, env(safe-area-inset-bottom)) + var(--barra-fija, 0px) + 6.75rem) auto;
   width: min(22.5rem, calc(100vw - 2.25rem));
+  max-height: calc(100dvh - var(--barra-fija, 0px) - 8.5rem);
+  overflow-y: auto;
   margin: 0;
   padding: 1.375rem;
   border: 0;
@@ -197,12 +199,16 @@
 .panel-mei[data-conversa] [data-sin-chat] {
   display: none;
 }
-/* Con el chat, WhatsApp y el formulario caben en una fila debajo. */
+/* Con el chat, WhatsApp y el formulario caben en una fila debajo. En pantallas bajas se acorta la
+   lista de mensajes, no lo demás. */
 .panel-mei[data-conversa] {
   width: min(26rem, calc(100vw - 2.25rem));
 }
+.panel-mei [data-mensajes-mei] {
+  max-height: clamp(9rem, 100dvh - 28rem, 26rem);
+}
 .panel-mei[data-conversa] .panel-mei-salidas {
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   gap: 0.5rem;
 }
 .panel-mei[data-conversa] .panel-mei-salidas .boton {

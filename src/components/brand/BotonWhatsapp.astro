@@ -32,6 +32,6 @@ const { texto, mensaje, size = 'lg', vivo = false, etiqueta, class: className } 
     class={className}
   >
     <IconoWhatsapp class="-my-1 mr-2.5 size-6 shrink-0" />
-    {texto}
+    <slot>{texto}</slot>
   </Button>
 )}

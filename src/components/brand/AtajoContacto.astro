@@ -75,7 +75,10 @@ const globos = { saludo, pagina: ruta, frases: (ruta && paginas[ruta]) ?? [] };
     <ChatMei locale={locale} />
   </div>
   <div class="panel-mei-salidas">
-    <BotonWhatsapp texto={t.atajo.escribir} mensaje={mensaje} size="md" vivo />
+    <BotonWhatsapp texto={t.atajo.escribir} mensaje={mensaje} size="md" vivo>
+      <span data-sin-chat>{t.atajo.escribir}</span>
+      <span data-con-chat>{t.atajo.whatsapp}</span>
+    </BotonWhatsapp>
     <Button href={formulario ?? localizedPath(locale, 'contacto', 'general')}>
       {t.atajo.datos}
     </Button>
