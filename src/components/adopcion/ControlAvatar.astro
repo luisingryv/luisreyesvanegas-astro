@@ -19,7 +19,7 @@ const { niveles, fuentes } = content;
   id="control"
   class="seccion-control"
   aria-labelledby="control-titulo"
-  data-control={JSON.stringify({ niveles, fuentes, cambiar: content.cambiar })}
+  data-control={JSON.stringify({ niveles, fuentes })}
 >
   <h2 id="control-titulo" class="max-w-[17em] text-heading-lg font-bold text-balance">
     {content.titulo}
@@ -39,10 +39,10 @@ const { niveles, fuentes } = content;
         class="red-fuente"
         data-nivel={f.nivel}
         data-lado={i < 3 ? 'izq' : 'der'}
-        aria-label={`${f.nombre}: ${niveles[f.nivel]!.nombre}. ${content.cambiar}`}
       >
         <b>{f.nombre}</b>
         <span data-permiso-nombre>{niveles[f.nivel]!.nombre}</span>
+        <span class="sr-only">{content.cambiar}</span>
       </button>
     ))}
   </div>

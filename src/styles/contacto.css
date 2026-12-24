@@ -240,6 +240,13 @@
   color: var(--color-white);
   background: linear-gradient(100deg, var(--color-blue-500), var(--color-boton-luz));
 }
+/* En el celular más angosto, "Sesión de arquitectura · US$450" cabe en una línea. */
+@media (max-width: 24rem) {
+  .opciones-pildora > :is(label, button) {
+    padding-inline: 0.875rem;
+    font-size: 0.9375rem;
+  }
+}
 .opciones-pildora input {
   position: absolute;
   inset: 0;

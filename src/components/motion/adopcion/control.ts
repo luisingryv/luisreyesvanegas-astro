@@ -6,7 +6,6 @@ import { llenar } from '../../../lib/whatsapp';
 interface Datos {
   niveles: { nombre: string; dice: string }[];
   fuentes: { nombre: string; enFrase: string; nivel: number }[];
-  cambiar: string;
 }
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -40,7 +39,6 @@ export function iniciarControl(mei: Acompanante) {
     const boton = botones[i]!;
     boton.dataset.nivel = String(fuente.nivel);
     boton.querySelector('[data-permiso-nombre]')!.textContent = nivel.nombre;
-    boton.setAttribute('aria-label', `${fuente.nombre}: ${nivel.nombre}. ${datos.cambiar}`);
     for (const trazo of trazos[i]!) trazo.dataset.nivel = String(fuente.nivel);
   };
 
