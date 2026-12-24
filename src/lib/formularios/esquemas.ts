@@ -183,6 +183,16 @@ export const formularioDemo = z.object({
   mensaje: opcional(3000),
 });
 
+/**
+ * Datos que un visitante deja en el chat de Mei (24 dic 2026). El mensaje es el resumen de lo que
+ * necesita: lo propone Mei y la persona lo ve y lo puede cambiar antes de enviarlo.
+ */
+export const formularioMei = z.object({
+  formulario: z.literal('mei', { error: 'invalido' }),
+  ...comunes,
+  mensaje: requerido(5, 3000),
+});
+
 export const solicitud = z.discriminatedUnion(
   'formulario',
   [
@@ -193,6 +203,7 @@ export const solicitud = z.discriminatedUnion(
     formularioProgramasAws,
     formularioProductos,
     formularioDemo,
+    formularioMei,
   ],
   { error: 'invalido' },
 );
