@@ -91,7 +91,13 @@ export function FormularioMei(p: Props) {
           className={clases.input}
         />
       </Campo>
-      <CampoTelefono prefijo="mei" textos={p.contacto} idioma={p.idioma} variante="raised" />
+      <CampoTelefono
+        prefijo="mei"
+        textos={p.contacto}
+        idioma={p.idioma}
+        variante="raised"
+        soloInicial
+      />
       <Autorizacion id="mei-acepta" textos={p.autorizacion} politicaHref={p.politicaHref} />
       <BotonEnviar texto={p.enviar} />
     </form>

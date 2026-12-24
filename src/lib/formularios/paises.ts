@@ -73,6 +73,9 @@ export function opcionesDePais(idioma: string): OpcionPais[] {
   })).sort((a, b) => a.nombre.localeCompare(b.nombre, idioma));
 }
 
+/** "🇨🇴 Colombia (+57)", como se lee en la lista. */
+export const textoDePais = (o: OpcionPais) => `${o.bandera} ${o.nombre} (+${o.indicativo})`;
+
 const SEPARADORES = /[\s().-]/g;
 
 /**

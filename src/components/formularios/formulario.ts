@@ -91,7 +91,12 @@ export function mejorarFormulario(form: HTMLFormElement) {
     const selector = caja.querySelector('select');
     const corto = caja.querySelector<HTMLElement>('[data-indicativo-corto]');
     if (!selector || !corto) continue;
-    const pintar = () => (corto.textContent = selector.selectedOptions[0]?.dataset.corto ?? '');
+    // "🇨🇴 Colombia (+57)" queda en "🇨🇴 +57".
+    const pintar = () => {
+      const [, bandera, indicativo] =
+        /^(\S+) .*\((\+\d+)\)$/.exec(selector.selectedOptions[0]?.text ?? '') ?? [];
+      corto.textContent = bandera ? `${bandera} ${indicativo}` : '';
+    };
     selector.addEventListener('change', pintar);
     // Al vaciar el formulario el selector vuelve al país inicial sin avisar.
     form.addEventListener('reset', () => setTimeout(pintar));

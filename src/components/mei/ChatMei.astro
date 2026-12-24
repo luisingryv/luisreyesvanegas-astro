@@ -126,6 +126,13 @@ const textos = {
 </div>
 
 <script>
-  import { iniciarChat } from './chat';
-  document.querySelectorAll<HTMLElement>('[data-chat-mei]').forEach(iniciarChat);
+  // El chat se descarga la primera vez que se ve: con Mei apagada, nunca.
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-chat-mei]')) {
+    const ojo = new IntersectionObserver((entradas) => {
+      if (!entradas.some((e) => e.isIntersecting)) return;
+      ojo.disconnect();
+      void import('./chat').then(({ iniciarChat }) => iniciarChat(raiz));
+    });
+    ojo.observe(raiz);
+  }
 </script>

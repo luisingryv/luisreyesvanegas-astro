@@ -3,6 +3,7 @@
 import type { EventoMei } from '../../lib/mei/responder';
 import { analizar, type Trozo } from '../../lib/mei/formato';
 import { leerLineas } from '../../lib/mei/lineas';
+import { opcionesDePais, textoDePais } from '../../lib/formularios/paises';
 import { cargarTurnstile, mejorarFormulario } from '../formularios/formulario';
 import {
   guardarEstado,
@@ -176,6 +177,15 @@ export function iniciarChat(raiz: HTMLElement) {
     lista.querySelector('form')?.remove();
     const copia = plantilla.content.cloneNode(true) as DocumentFragment;
     const form = copia.querySelector('form')!;
+    // La plantilla solo trae el país inicial: la lista pesa y casi nadie abre este formulario.
+    const paises = form.elements.namedItem('pais') as HTMLSelectElement;
+    const inicial = paises.value;
+    paises.replaceChildren(
+      ...opcionesDePais(idioma).map((o) => {
+        const elegido = o.valor === inicial;
+        return new Option(textoDePais(o), o.valor, elegido, elegido);
+      }),
+    );
     const llenar = (nombre: string, valor: string | undefined) => {
       const control = form.elements.namedItem(nombre) as HTMLInputElement | null;
       if (control && valor) control.value = valor;
@@ -399,21 +409,15 @@ export function iniciarChat(raiz: HTMLElement) {
     campo.focus();
   });
 
-  // Se pregunta si Mei está disponible la primera vez que el chat se ve, no en cada página.
   apagado.hidden = true;
-  const observador = new IntersectionObserver((entradas) => {
-    if (!entradas.some((e) => e.isIntersecting)) return;
-    observador.disconnect();
-    void meiActiva().then((activa) => {
-      apagado.hidden = activa;
-      activo.hidden = !activa;
-      if (activa) {
-        pintar();
-        tomarGlobo();
-        new MutationObserver(tomarGlobo).observe(contenedor, { attributeFilter: ['data-globo'] });
-      }
-      raiz.dataset.listo = '';
-    });
+  void meiActiva().then((activa) => {
+    apagado.hidden = activa;
+    activo.hidden = !activa;
+    if (activa) {
+      pintar();
+      tomarGlobo();
+      new MutationObserver(tomarGlobo).observe(contenedor, { attributeFilter: ['data-globo'] });
+    }
+    raiz.dataset.listo = '';
   });
-  observador.observe(raiz);
 }

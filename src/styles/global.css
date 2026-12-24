@@ -469,6 +469,10 @@ body {
 /* Indicativo del teléfono (27 nov 2026): sin JavaScript se ve el selector con el nombre de cada
    país. Con JavaScript (data-mejorado) se ve una caja compacta con bandera e indicativo, y el
    selector queda encima, transparente, para abrir la misma lista. */
+.campo-indicativo option {
+  color: CanvasText;
+  background: Canvas;
+}
 .campo-indicativo .indicativo-caja {
   display: none;
 }
