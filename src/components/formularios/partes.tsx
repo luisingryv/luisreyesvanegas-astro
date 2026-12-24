@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { ChevronDownIcon } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
+import { NativeSelect } from '@/components/ui/native-select';
 import { opcionesDePais, PAIS_INICIAL } from '@/lib/formularios/paises';
 import { NOMBRES_UTM } from '@/lib/utm';
 import { cn } from '@/lib/utils';
@@ -228,10 +228,11 @@ export function CampoTelefono({
             autoComplete="tel-country-code"
             className={clases.select}
           >
+            {/* <option> sin clases: son 240 y pesan en cada página (24 dic 2026). */}
             {opciones.map((o) => (
-              <NativeSelectOption key={o.valor} value={o.valor} data-corto={corto(o)}>
+              <option key={o.valor} value={o.valor}>
                 {`${o.bandera} ${o.nombre} (+${o.indicativo})`}
-              </NativeSelectOption>
+              </option>
             ))}
           </NativeSelect>
           <span
