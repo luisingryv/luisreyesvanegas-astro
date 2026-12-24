@@ -1,0 +1,144 @@
+---
+// "Del boceto a la operación": la sección se queda fija mientras el desplazamiento dibuja,
+// construye y enciende la misma arquitectura. Con reducir movimiento, sin JavaScript o en pantallas
+// bajas es una sección normal. El comportamiento está en motion/nube/pasos.ts.
+import Container from '../brand/Container.astro';
+import LienzoMaqueta from '../motion/LienzoMaqueta.astro';
+import type { PaginaConsultoria } from '../../lib/content';
+
+interface Props {
+  content: PaginaConsultoria['pasos'];
+}
+
+const { content } = Astro.props;
+---
+
+<section
+  id="pasos"
+  class="pasos-nube bg-surface"
+  data-theme="dark"
+  aria-labelledby="pasos-titulo"
+  data-pasos
+>
+  <div class="pasos-fijo" data-fijo>
+    <Container class="pasos-rejilla">
+      <h2 id="pasos-titulo" class="text-heading-lg font-bold text-balance">
+        {content.titulo}
+      </h2>
+      <LienzoMaqueta
+        nombre="pasos"
+        descripcion={content.descripcion}
+        class="solo-js max-lg:-mx-gutter"
+      />
+      <ol class="pasos-lista">
+        {content.items.map(({ titulo, texto }) => (
+          <li>
+            <button type="button">
+              <b>{titulo}</b>
+              <span>{texto}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </div>
+</section>
+
+<style is:global>
+  .pasos-nube {
+    height: 340vh;
+  }
+  .pasos-fijo {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-height: 1000px;
+    overflow-x: clip;
+    background: radial-gradient(56% 44% at 50% 48%, var(--color-blue-700), transparent);
+  }
+  .pasos-rejilla {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    box-sizing: border-box;
+    height: 100%;
+    max-width: calc(var(--width-container) + var(--spacing-gutter) * 2);
+    padding-block: clamp(24px, 3.4vw, 52px) 96px;
+  }
+  .pasos-lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 32px);
+  }
+  .pasos-lista button {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    padding-top: 20px;
+    text-align: start;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition: color 0.4s ease;
+  }
+  .pasos-lista button::before,
+  .pasos-lista button::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 4px;
+    border-radius: 9px;
+    background: var(--color-panel-borde);
+  }
+  .pasos-lista button::after {
+    background: linear-gradient(90deg, var(--color-blue-500), var(--color-accent));
+    transform: scaleX(var(--k, 1));
+    transform-origin: 0 0;
+  }
+  .pasos-lista b {
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.2;
+  }
+  .pasos-lista span {
+    font-size: clamp(0.9375rem, 1.1vw, 1rem);
+    line-height: 1.4;
+  }
+  .pasos-lista [data-actual] button {
+    color: var(--color-texto-azul);
+  }
+  .pasos-lista [data-actual] b {
+    color: var(--color-white);
+  }
+  @media (max-width: 63.99rem) {
+    .pasos-rejilla {
+      grid-template-rows: auto minmax(0, min(82vw, 440px)) auto;
+      align-content: center;
+      gap: 18px;
+    }
+    .pasos-lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 16px;
+    }
+  }
+  @media (max-height: 37.5rem), (prefers-reduced-motion: reduce) {
+    .pasos-nube,
+    .pasos-fijo,
+    .pasos-rejilla {
+      height: auto;
+    }
+    .pasos-fijo {
+      position: static;
+      max-height: none;
+    }
+    .pasos-rejilla {
+      grid-template-rows: auto minmax(0, min(82vw, 440px)) auto;
+      padding-block: var(--spacing-section-y);
+    }
+    .pasos-lista button {
+      transition: none;
+    }
+  }
+</style>

@@ -1,17 +1,19 @@
 ---
+// Nube (24 dic 2026): Consultoría se divide en Nube y Adopción de IA. Esta página conserva su
+// dirección (/consultoria) y el ancla #agenda, a donde llegan los botones de agendar del sitio.
 import type { GetStaticPaths, InferGetStaticParamsType } from 'astro';
-import BandaMarca from '../../../components/consultoria/BandaMarca.astro';
-import HeroServicio from '../../../components/consultoria/HeroServicio.astro';
-import SeccionAgenda from '../../../components/consultoria/SeccionAgenda.astro';
-import SeccionCasos from '../../../components/consultoria/SeccionCasos.astro';
-import SeccionCredenciales from '../../../components/consultoria/SeccionCredenciales.astro';
+import PuestoAvatar from '../../../components/adopcion/PuestoAvatar.astro';
 import SeccionFaq from '../../../components/consultoria/SeccionFaq.astro';
-import SeccionFormas from '../../../components/consultoria/SeccionFormas.astro';
-import SeccionPasos from '../../../components/consultoria/SeccionPasos.astro';
-import SeccionPuertas from '../../../components/consultoria/SeccionPuertas.astro';
+import CasosNube from '../../../components/nube/CasosNube.astro';
+import FormasNube from '../../../components/nube/FormasNube.astro';
+import FrancoNube from '../../../components/nube/FrancoNube.astro';
+import PasosNube from '../../../components/nube/PasosNube.astro';
+import ProblemasNube from '../../../components/nube/ProblemasNube.astro';
+import PuenteMei from '../../../components/nube/PuenteMei.astro';
+import RespaldoNube from '../../../components/nube/RespaldoNube.astro';
+import SeccionContacto from '../../../components/sections/SeccionContacto.astro';
 import { publishedLocales } from '../../../i18n/config';
 import { getDictionary } from '../../../i18n';
-import { localizedPath } from '../../../i18n/routes';
 import Base from '../../../layouts/Base.astro';
 import { getFormularioGeneral, getPaginaConsultoria, getPuertas } from '../../../lib/content';
 
@@ -32,29 +34,62 @@ const [pagina, puertas, formulario] = await Promise.all([
 <Base
   locale={lang}
   title={t.pages.consultoria.title}
-  description={pagina.hero.texto}
+  description={pagina.descripcion}
   route="consultoria"
   agendaLocal="#agenda"
 >
-  <HeroServicio locale={lang} principal {...pagina.hero} />
-  <SeccionPuertas locale={lang} content={pagina.puertas} puertas={puertas} />
-  <SeccionCasos content={pagina.casos} />
-  <SeccionPasos content={pagina.pasos} />
-  <SeccionFormas locale={lang} content={pagina.formas} />
-  <SeccionCredenciales credenciales={pagina.credenciales} noSoyParaTi={pagina.noSoyParaTi} />
-  <SeccionFaq
-    id="faq-titulo"
-    eyebrow={pagina.faq.eyebrow}
-    titulo={pagina.faq.titulo}
-    items={pagina.faq.items}
-  />
-  <BandaMarca
-    id="map"
-    compacta
-    eyebrow={pagina.map.eyebrow}
-    titulo={pagina.map.titulo}
-    texto={pagina.map.texto}
-    botones={[{ texto: pagina.map.boton, href: localizedPath(lang, 'programasAws'), flecha: true }]}
-  />
-  <SeccionAgenda locale={lang} content={pagina.agenda} comunes={formulario} />
+  <noscript slot="head">
+    <style is:inline>
+      .solo-js {
+        display: none !important;
+      }
+      .ficha {
+        grid-area: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        margin-bottom: 20px;
+      }
+      .pasos-nube,
+      .pasos-fijo,
+      .pasos-rejilla {
+        display: block !important;
+        position: static !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+      .pasos-lista {
+        margin-top: 24px;
+      }
+    </style>
+  </noscript>
+  <div data-nombres={JSON.stringify(pagina.piezas)}>
+    <ProblemasNube locale={lang} content={pagina.hero} puertas={puertas} />
+    <CasosNube locale={lang} content={pagina.casos} />
+    <PasosNube content={pagina.pasos} />
+    <FormasNube locale={lang} content={pagina.formas} />
+    <RespaldoNube content={pagina.respaldo} />
+    <FrancoNube content={pagina.noSoyParaTi} />
+    <SeccionFaq id="faq-titulo" titulo={pagina.faq.titulo} items={pagina.faq.items} />
+    <PuenteMei locale={lang} content={pagina.puente} />
+    <SeccionContacto
+      locale={lang}
+      id="agenda"
+      ruta="consultoria"
+      content={pagina.contacto}
+      comunes={formulario}
+    >
+      <PuestoAvatar
+        slot="compania"
+        nombre="contacto"
+        class="-my-2 -ml-3 w-[clamp(110px,13vw,190px)] shrink-0"
+      />
+    </SeccionContacto>
+  </div>
 </Base>
+
+<script>
+  import { iniciarNube } from '../../../components/motion/nube';
+
+  iniciarNube();
+</script>

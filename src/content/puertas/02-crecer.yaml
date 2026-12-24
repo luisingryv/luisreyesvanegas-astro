@@ -17,14 +17,18 @@ prueba:
   pt: '≈2.400 → ≈70.000 pedidos por mês'
 destino:
   ruta: escalarInfraestructura
-viz:
-  tipo: barras
-  antes: 3.4
-  despues: 100
-  leyenda:
-    - es: '≈2.400'
-      en: '≈2,400'
-      pt: '≈2.400'
-    - es: '≈70.000 · ×29'
-      en: '≈70,000 · ×29'
-      pt: '≈70.000 · ×29'
+maqueta:
+  escena: 'crecer'
+  descripcion:
+    es: 'Dos servidores se vuelven doce cuando entra un nuevo canal; los pedidos pasan de unos 2.400 a unos 70.000 al mes.'
+    en: 'Two servers become twelve when a new channel comes in; orders go from about 2,400 to about 70,000 a month.'
+    pt: 'Dois servidores viram doze quando entra um novo canal; os pedidos passam de cerca de 2.400 para cerca de 70.000 por mês.'
+  rotulos:
+    pedidos:
+      es: '{valor} pedidos al mes'
+      en: '{valor} orders a month'
+      pt: '{valor} pedidos por mês'
+    canal:
+      es: 'Entra iFood'
+      en: 'iFood joins'
+      pt: 'Entra o iFood'

@@ -1,0 +1,44 @@
+---
+// "Dos casos recientes": la maqueta de cada caso con su cifra. Al abrirlo, la maqueta crece a
+// pantalla completa y se recorre en cuatro tomas. Sin JavaScript, el botón lleva a la página del
+// caso. El comportamiento está en motion/nube/casos.ts.
+import DetalleCaso from './DetalleCaso.astro';
+import Button from '../brand/Button.astro';
+import Section from '../brand/Section.astro';
+import LienzoMaqueta from '../motion/LienzoMaqueta.astro';
+import type { PublishedLocale } from '../../i18n/config';
+import type { PaginaConsultoria } from '../../lib/content';
+import { resolverEnlace } from '../../lib/enlaces';
+import { llenar } from '../../lib/whatsapp';
+
+interface Props {
+  locale: PublishedLocale;
+  content: PaginaConsultoria['casos'];
+}
+
+const { locale, content } = Astro.props;
+---
+
+<Section tone="dark-raised" id="casos" class="overflow-x-clip" aria-labelledby="casos-titulo">
+  <h2 id="casos-titulo" class="text-heading-lg font-bold text-balance">
+    {content.titulo}
+  </h2>
+  <div class="mt-3 grid gap-x-[clamp(24px,4vw,72px)] gap-y-14 md:grid-cols-2">
+    {content.lista.map((caso) => (
+      <article class="min-w-0" data-caso={caso.id} data-rotulos={JSON.stringify(caso.rotulos)}>
+        <LienzoMaqueta
+          nombre={`caso-${caso.id}`}
+          class="solo-js -mx-gutter h-[62vw] md:mx-0 md:h-[clamp(260px,29vw,420px)]"
+        />
+        <p class="text-[clamp(52px,7vw,104px)] leading-[0.95] font-bold tracking-[-0.03em] whitespace-nowrap">
+          {caso.metrica}
+        </p>
+        <h3 class="mt-3 mb-5.5 max-w-[24em] text-title-md text-texto-azul">{caso.titulo}</h3>
+        <Button href={resolverEnlace(locale, { caso: caso.id }).href} data-abre-caso>
+          {llenar(content.ver, { cliente: caso.nombre })}
+        </Button>
+        <DetalleCaso locale={locale} caso={caso} content={content} />
+      </article>
+    ))}
+  </div>
+</Section>

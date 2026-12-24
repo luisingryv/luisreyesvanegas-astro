@@ -1,0 +1,33 @@
+---
+// Puente de Nube a Adopción de IA: Mei saluda y lleva a su página.
+import PuestoAvatar from '../adopcion/PuestoAvatar.astro';
+import Button from '../brand/Button.astro';
+import Section from '../brand/Section.astro';
+import type { PublishedLocale } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routes';
+import type { PaginaConsultoria } from '../../lib/content';
+
+interface Props {
+  locale: PublishedLocale;
+  content: PaginaConsultoria['puente'];
+}
+
+const { locale, content } = Astro.props;
+---
+
+<Section tone="dark-raised" class="overflow-x-clip" aria-labelledby="puente-titulo">
+  <div class="grid items-center gap-x-[clamp(20px,4vw,72px)] md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+    <PuestoAvatar nombre="puente" class="w-[min(56vw,360px)] max-md:-ml-6 md:w-full" />
+    <div class="flex flex-col items-start gap-6">
+      <h2
+        id="puente-titulo"
+        class="text-[clamp(30px,4.4vw,60px)] leading-[1.06] font-bold text-balance"
+      >
+        {content.titulo}
+      </h2>
+      <Button href={localizedPath(locale, 'adopcionIa')} variant="highlight" size="lg">
+        {content.boton}
+      </Button>
+    </div>
+  </div>
+</Section>

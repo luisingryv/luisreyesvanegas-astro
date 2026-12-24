@@ -72,8 +72,6 @@ consultoria:
         es: 'La cuenta crece con orden: créditos del programa MAP, tráfico por NAT Gateway 75–80% menor e ISO 27001 y SOC 2 logradas por el cliente, con mi contribución técnica.'
         en: 'The account grows in order: MAP program credits, 75–80% less NAT Gateway traffic, and ISO 27001 and SOC 2 achieved by the client with my technical contribution.'
         pt: 'A conta cresce com ordem: créditos do programa MAP, tráfego pelo NAT Gateway 75–80% menor e ISO 27001 e SOC 2 conquistadas pelo cliente, com minha contribuição técnica.'
-  viz:
-    tipo: 'anillo'
 pagina:
   titulo:
     es: 'Cómo Glasslake escala de forma segura en AWS'

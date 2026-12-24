@@ -19,13 +19,18 @@ prueba:
 destino:
   ruta: consultoria
   ancla: agenda
-viz:
-  tipo: ticks
-  cantidad: 13
-  leyenda:
-    - es: '2013'
-      en: '2013'
-      pt: '2013'
-    - es: '2026'
-      en: '2026'
-      pt: '2026'
+maqueta:
+  escena: 'buenas'
+  descripcion:
+    es: 'Una plataforma apoyada en columnas desiguales termina apoyada en seis columnas iguales.'
+    en: 'A platform resting on uneven columns ends up resting on six equal columns.'
+    pt: 'Uma plataforma apoiada em colunas desiguais termina apoiada em seis colunas iguais.'
+  rotulos:
+    pocos:
+      es: 'Funciona, pero se apoya en pocos pilares'
+      en: 'It works, but it rests on few pillars'
+      pt: 'Funciona, mas se apoia em poucos pilares'
+    seis:
+      es: 'Los seis pilares sostienen la carga'
+      en: 'The six pillars carry the load'
+      pt: 'Os seis pilares sustentam a carga'

@@ -600,10 +600,11 @@ export async function getPaginaConsultoria(locale: PublishedLocale) {
   if (!entry) throw new Error('Falta src/content/paginas/consultoria.yaml.');
   const pagina = resolveLocalized(entry.data, locale, 'paginas/consultoria');
   const casos = await Promise.all(
-    entry.data.casos.lista.map(async (ref) => {
+    pagina.casos.lista.map(async ({ caso: ref, ...propio }) => {
       const caso = await getCaso(ref.id, locale);
       if (!caso.consultoria) throw new Error(`El caso ${ref.id} necesita su versión con pasos.`);
-      return { id: caso.id, ...caso.consultoria };
+      const { titulo, metrica, pasos } = caso.consultoria;
+      return { id: caso.id, logo: caso.logoClaro ?? caso.logo, titulo, metrica, pasos, ...propio };
     }),
   );
   return { ...pagina, casos: { ...pagina.casos, lista: casos } };

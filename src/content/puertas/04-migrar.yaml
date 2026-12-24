@@ -17,7 +17,18 @@ prueba:
   pt: 'Trama: Google Cloud → AWS'
 destino:
   ruta: programasAws
-viz:
-  tipo: migrar
-  origen: 'Google Cloud'
-  destino: 'AWS'
+maqueta:
+  escena: 'migrar'
+  descripcion:
+    es: 'Las piezas saltan una por una de la nube actual a AWS.'
+    en: 'The pieces jump one by one from the current cloud to AWS.'
+    pt: 'As peças saltam uma a uma da nuvem atual para a AWS.'
+  rotulos:
+    actual:
+      es: 'Tu nube actual'
+      en: 'Your current cloud'
+      pt: 'Sua nuvem atual'
+    nueva:
+      es: 'AWS'
+      en: 'AWS'
+      pt: 'AWS'

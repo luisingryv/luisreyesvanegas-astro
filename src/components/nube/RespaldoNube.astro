@@ -1,0 +1,63 @@
+---
+// "Con qué respaldo llego": Luis en tarima y tres cifras de la sección 6 del documento madre.
+import { Image } from 'astro:assets';
+import type { PaginaConsultoria } from '../../lib/content';
+
+interface Props {
+  content: PaginaConsultoria['respaldo'];
+}
+
+const { content } = Astro.props;
+---
+
+<section class="respaldo bg-surface" data-theme="dark" aria-labelledby="respaldo-titulo">
+  <figure class="relative min-h-[70vw] lg:min-h-[clamp(320px,44vw,660px)]">
+    <Image
+      src={content.foto}
+      alt={content.alt}
+      widths={[480, 800, 1200, 1500]}
+      sizes="(min-width: 64rem) 50vw, 100vw"
+      class="absolute inset-0 h-full w-full object-cover object-[0_40%]"
+    />
+    <figcaption class="absolute bottom-3.5 left-4 rounded-pill bg-surface px-3.5 py-1 text-small">
+      {content.pie}
+    </figcaption>
+  </figure>
+  <div class="respaldo-datos" data-reveal>
+    <h2 id="respaldo-titulo" class="text-heading-lg font-bold text-balance">
+      {content.titulo}
+    </h2>
+    <dl class="grid gap-[clamp(14px,1.8vw,24px)]">
+      {content.cifras.map(({ valor, texto }) => (
+        <div class="grid grid-cols-[clamp(110px,12vw,180px)_minmax(0,1fr)] items-center gap-5">
+          <dt class="text-[clamp(42px,5vw,76px)] leading-none font-bold tracking-[-0.03em] text-accent">
+            {valor}
+          </dt>
+          <dd class="text-lead leading-snug">{texto}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="text-ink-muted">{content.texto}</p>
+  </div>
+</section>
+
+<style>
+  .respaldo {
+    display: grid;
+  }
+  .respaldo-datos {
+    display: grid;
+    align-content: center;
+    gap: clamp(20px, 2.6vw, 36px);
+    max-width: calc(var(--width-container) / 2 + var(--spacing-gutter));
+    padding: clamp(36px, 5vw, 80px) var(--spacing-gutter);
+  }
+  @media (min-width: 64rem) {
+    .respaldo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .respaldo-datos {
+      padding-left: clamp(16px, 4.5vw, 72px);
+    }
+  }
+</style>
