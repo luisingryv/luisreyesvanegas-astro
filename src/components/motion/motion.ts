@@ -83,7 +83,13 @@ async function importGsap() {
   return { gsap, ScrollTrigger, Flip };
 }
 
+const paginaCargada = () =>
+  document.readyState === 'complete'
+    ? Promise.resolve()
+    : new Promise((listo) => addEventListener('load', listo, { once: true }));
+
+/** Espera a que cargue la página: las animaciones no compiten con la foto principal ni el texto. */
 export function loadGsap() {
-  gsapPromise ??= importGsap();
+  gsapPromise ??= paginaCargada().then(importGsap);
   return gsapPromise;
 }
