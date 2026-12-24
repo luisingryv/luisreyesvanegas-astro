@@ -116,6 +116,38 @@ export const suscriptores = mysqlTable(
   ],
 );
 
+/**
+ * Reservas de la llamada gratis de 20 minutos (24 dic 2026). Una reserva empieza sin confirmar y no
+ * aparta la hora: la hora se toma cuando la persona abre el enlace que le llega al correo. Así un
+ * bot no puede llenar la agenda con correos inventados.
+ */
+export const reservas = mysqlTable(
+  'reservas',
+  {
+    id: clave(),
+    creadoEn: ahora(),
+    /** Solicitud con los datos de contacto y la autorización. */
+    solicitudId: bigint('solicitud_id', { mode: 'number', unsigned: true }).notNull(),
+    email: varchar({ length: 254 }).notNull(),
+    nombre: varchar({ length: 120 }).notNull(),
+    idioma: char({ length: 2 }).$type<Idioma>().notNull(),
+    inicio: datetime({ fsp: 3 }).notNull(),
+    /** SHA-256 del enlace de confirmación; el token en claro solo viaja en el correo. */
+    tokenHash: char('token_hash', { length: 64 }).notNull(),
+    venceEn: datetime('vence_en', { fsp: 3 }).notNull(),
+    /** Igual a `inicio` cuando la reserva toma la hora; único, para que nadie más la tome. */
+    cupo: datetime({ fsp: 3 }),
+    confirmadaEn: datetime('confirmada_en', { fsp: 3 }),
+  },
+  (t) => [
+    uniqueIndex('reservas_token_uq').on(t.tokenHash),
+    uniqueIndex('reservas_cupo_uq').on(t.cupo),
+    index('reservas_email_idx').on(t.email),
+    index('reservas_creado_en_idx').on(t.creadoEn),
+  ],
+);
+
+export type Reserva = typeof reservas.$inferSelect;
 export type Solicitud = typeof solicitudes.$inferSelect;
 export type NuevaSolicitud = typeof solicitudes.$inferInsert;
 export type Suscriptor = typeof suscriptores.$inferSelect;

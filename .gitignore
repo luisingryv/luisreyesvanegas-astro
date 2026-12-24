@@ -21,6 +21,8 @@ playwright-report/
 # environment variables
 .env
 .env.production
+.env.agenda
+client_secret*.json
 
 # macOS-specific files
 .DS_Store

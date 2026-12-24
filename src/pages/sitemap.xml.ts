@@ -21,7 +21,8 @@ const ultimaNoticia = noticias.reduce<Date | undefined>(
 );
 const paginas: PaginaSitemap[] = [
   ...slugsDePaginas(Object.keys(import.meta.glob('/src/pages/**/*.astro'))).filter(
-    (slug) => slug !== 'noticias',
+    // La confirmación de la llamada solo se abre desde el correo.
+    (slug) => slug !== 'noticias' && slug !== 'agenda/confirmar',
   ),
   ...(idiomasConNoticias.length > 0
     ? [{ slug: 'noticias', idiomas: idiomasConNoticias, lastmod: ultimaNoticia }]
