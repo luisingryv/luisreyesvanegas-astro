@@ -179,6 +179,8 @@ export const en: Dictionary = {
     revisa: 'Check the highlighted fields.',
     demasiadas: 'I already got several messages from this email. Try again in an hour.',
     verificacion: "We couldn't verify the submission. Try again in a few seconds.",
+    reserva: "I sent you an email. Open the link to confirm the time: it isn't held until you do.",
+    cupo: 'That time is no longer free. Pick another one.',
     errores: {
       requerido: 'Fill in this field.',
       invalido: 'Check this entry.',
@@ -187,6 +189,51 @@ export const en: Dictionary = {
       muyLargo: 'It is too long.',
       debeAceptar: 'To send the message, accept the privacy policy.',
     },
+  },
+  // Borrador de traducción: Luis no lo ha aprobado (24 dic 2026).
+  agenda: {
+    dia: 'Pick a day',
+    hora: 'Pick a time',
+    zona: 'Shown in your time zone: {zona}',
+    cargando: 'Looking for free times…',
+    sinCupos:
+      "There are no free times in the coming days. Send your details and I'll write to you to schedule.",
+    correoAsunto: 'Confirm your call with Luis Reyes Vanegas',
+    correoHola: 'You asked for a free 20-minute call with Luis Reyes Vanegas on {fecha}.',
+    correoPide: 'To confirm it, open this link and press the button:',
+    correoVence: 'The time is held once you confirm. The link works until {vence}.',
+    correoIgnora: "If you didn't ask for it, ignore this email: nothing gets scheduled.",
+    citaTitulo: 'Free call with Luis Reyes Vanegas · {nombre}',
+    citaDetalle:
+      "A 20-minute call to see whether I can help you and where it makes sense to start. If you can't make it, decline this invitation.",
+    tituloPagina: 'Confirm your call',
+    confirmar: {
+      titulo: 'Confirm your call',
+      texto:
+        "It's a free 20-minute call with Luis Reyes Vanegas. Once you confirm, you'll get the invitation with the Google Meet link.",
+      boton: 'Confirm the call',
+    },
+    confirmada: {
+      titulo: 'Your call is confirmed',
+      texto: 'The invitation with the Google Meet link is on its way to your email.',
+    },
+    ocupado: {
+      titulo: 'That time is no longer free',
+      texto: 'Someone else confirmed it first. Pick another time.',
+    },
+    vencido: {
+      titulo: 'This link no longer works',
+      texto: "It expired or is incomplete. Ask for another time and you'll get a new link.",
+    },
+    yaTiene: {
+      titulo: 'You already have a call scheduled',
+      texto: 'Look for the invitation in your email. If you need to change it, write to me.',
+    },
+    noDisponible: {
+      titulo: "I couldn't confirm the call",
+      texto: 'Something failed on my side. Open the link from the email again in a few minutes.',
+    },
+    otraHora: 'Pick another time',
   },
   contacto: {
     opciones: 'Contact options',

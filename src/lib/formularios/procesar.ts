@@ -110,7 +110,10 @@ export async function procesarSolicitud(
           datos: quitarVacios({ producto: datos.producto, empresa: datos.empresa }),
         };
       case 'rapido':
-        return { mensaje: datos.detalle, datos: quitarVacios({ interes: datos.interes }) };
+        return {
+          mensaje: datos.detalle,
+          datos: quitarVacios({ interes: datos.interes, cita: datos.inicio }),
+        };
     }
   })();
 

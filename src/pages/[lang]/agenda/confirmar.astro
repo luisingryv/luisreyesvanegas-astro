@@ -1,0 +1,61 @@
+---
+// Confirmación de la llamada gratis (24 dic 2026). Se llega desde el correo con ?t=…; el botón
+// confirma y vuelve aquí con ?estado=…. No se indexa ni está en el menú.
+import Button from '../../../components/brand/Button.astro';
+import Section from '../../../components/brand/Section.astro';
+import { getDictionary } from '../../../i18n';
+import { publishedLocales } from '../../../i18n/config';
+import { localizedPath } from '../../../i18n/routes';
+import Base from '../../../layouts/Base.astro';
+
+export const prerender = false;
+
+const lang = publishedLocales.find((l) => l === Astro.params.lang);
+if (!lang) return new Response(null, { status: 404 });
+
+const t = getDictionary(lang).agenda;
+const token = Astro.url.searchParams.get('t') ?? '';
+const estado = Astro.url.searchParams.get('estado');
+const pantallas = {
+  confirmada: t.confirmada,
+  ocupado: t.ocupado,
+  vencido: t.vencido,
+  'ya-tiene': t.yaTiene,
+  'no-disponible': t.noDisponible,
+};
+const pendiente = !estado && /^[\w-]{43}$/.test(token);
+const pantalla = pendiente
+  ? t.confirmar
+  : (pantallas[estado as keyof typeof pantallas] ?? t.vencido);
+const otraHora = !pendiente && (pantalla === t.ocupado || pantalla === t.vencido);
+
+// La dirección lleva el token: que no salga hacia otros sitios ni quede en cachés.
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<Base locale={lang} title={t.tituloPagina} route="confirmarLlamada" noindex>
+  <Section tone="dark" spacing="hero" aria-labelledby="confirmar-titulo">
+    <div class="flex max-w-[60ch] flex-col items-start gap-6">
+      <h1 id="confirmar-titulo" class="text-display font-bold text-balance">
+        {pantalla.titulo}
+      </h1>
+      <p class="text-lead text-text-secondary-on-dark">{pantalla.texto}</p>
+      {pendiente && (
+        <form method="post" action="/api/agenda/confirmar">
+          <input type="hidden" name="t" value={token} />
+          <input type="hidden" name="idioma" value={lang} />
+          <button
+            type="submit"
+            class="rounded-pill bg-primary px-6 py-4 font-bold text-on-primary transition-colors hover:bg-primary-hover"
+          >
+            {t.confirmar.boton}
+          </button>
+        </form>
+      )}
+      {otraHora && (
+        <Button href={localizedPath(lang, 'consultoria', 'agenda')}>{t.otraHora}</Button>
+      )}
+    </div>
+  </Section>
+</Base>

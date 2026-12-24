@@ -17,6 +17,8 @@ export const routes = {
   speaker: 'speaker',
   prensa: 'prensa',
   contacto: 'contacto',
+  // Confirmación de la llamada gratis: se llega desde el correo; no va en el menú ni en el sitemap.
+  confirmarLlamada: 'agenda/confirmar',
   cv: 'cv',
   // Noticias (21 nov 2026): índice; cada noticia vive en noticias/<id>.
   noticias: 'noticias',

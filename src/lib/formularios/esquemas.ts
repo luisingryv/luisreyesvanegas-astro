@@ -193,6 +193,8 @@ export const formularioRapido = z.object({
   ...comunes,
   interes: opcionDe(INTERESES),
   detalle: opcional(300),
+  // Hora elegida para la llamada gratis (src/lib/agenda). Sin ella, Luis escribe para agendar.
+  inicio: z.preprocess(vacioAusente, z.iso.datetime({ error: 'invalido' }).optional()),
 });
 
 export const solicitud = z.discriminatedUnion(

@@ -82,6 +82,7 @@ const datos = {
       idioma={locale}
       pagina={localizedPath(locale, ruta)}
       politicaHref={localizedPath(locale, 'privacidad')}
+      agenda={t.agenda}
     />
   </div>
 </Section>
@@ -96,10 +97,12 @@ const datos = {
 
 <script>
   import { mejorarFormulario } from '../formularios/formulario';
+  import { conectarAgenda } from '../formularios/agenda';
   import { conectarContacto } from '../formularios/contacto';
 
   for (const form of document.querySelectorAll<HTMLFormElement>('form[data-formulario]')) {
     mejorarFormulario(form);
   }
   conectarContacto();
+  conectarAgenda();
 </script>

@@ -181,6 +181,9 @@ export const es = {
     revisa: 'Revisa los campos marcados.',
     demasiadas: 'Ya recibí varios mensajes desde este correo. Vuelve a intentarlo en una hora.',
     verificacion: 'No pudimos verificar el envío. Vuelve a intentarlo en unos segundos.',
+    reserva:
+      'Te escribí al correo. Abre el enlace para confirmar la hora: hasta entonces no queda apartada.',
+    cupo: 'Esa hora ya no está libre. Elige otra.',
     errores: {
       requerido: 'Completa este campo.',
       invalido: 'Revisa este dato.',
@@ -189,6 +192,51 @@ export const es = {
       muyLargo: 'Es demasiado largo.',
       debeAceptar: 'Para enviar el mensaje, acepta la política de privacidad.',
     },
+  },
+  // Reserva de la llamada gratis de 20 minutos (24 dic 2026): selector, correo y confirmación.
+  agenda: {
+    dia: 'Elige el día',
+    hora: 'Elige la hora',
+    zona: 'Según tu zona: {zona}',
+    cargando: 'Buscando horas libres…',
+    sinCupos:
+      'No hay horas libres en los próximos días. Envía tus datos y te escribo para agendar.',
+    correoAsunto: 'Confirma tu llamada con Luis Reyes Vanegas',
+    correoHola: 'Pediste una llamada gratis de 20 minutos con Luis Reyes Vanegas para el {fecha}.',
+    correoPide: 'Para confirmarla, abre este enlace y pulsa el botón:',
+    correoVence: 'La hora se aparta cuando confirmas. El enlace funciona hasta el {vence}.',
+    correoIgnora: 'Si no la pediste, ignora este correo: no se agenda nada.',
+    citaTitulo: 'Llamada gratis con Luis Reyes Vanegas · {nombre}',
+    citaDetalle:
+      'Llamada de 20 minutos para saber si puedo ayudarte y por dónde conviene empezar. Si no puedes asistir, rechaza esta invitación.',
+    tituloPagina: 'Confirma tu llamada',
+    confirmar: {
+      titulo: 'Confirma tu llamada',
+      texto:
+        'Es una llamada gratis de 20 minutos con Luis Reyes Vanegas. Al confirmar, te llega la invitación con el enlace de Google Meet.',
+      boton: 'Confirmar la llamada',
+    },
+    confirmada: {
+      titulo: 'Tu llamada quedó confirmada',
+      texto: 'Te llega al correo la invitación con el enlace de Google Meet.',
+    },
+    ocupado: {
+      titulo: 'Esa hora ya no está libre',
+      texto: 'Otra persona la confirmó antes. Elige otra hora.',
+    },
+    vencido: {
+      titulo: 'El enlace ya no sirve',
+      texto: 'Venció o está incompleto. Pide otra hora y te llega un enlace nuevo.',
+    },
+    yaTiene: {
+      titulo: 'Ya tienes una llamada agendada',
+      texto: 'Busca la invitación en tu correo. Si necesitas cambiarla, escríbeme.',
+    },
+    noDisponible: {
+      titulo: 'No pude confirmar la llamada',
+      texto: 'Algo falló de mi lado. Vuelve a abrir el enlace del correo en unos minutos.',
+    },
+    otraHora: 'Elegir otra hora',
   },
   contacto: {
     opciones: 'Opciones de contacto',

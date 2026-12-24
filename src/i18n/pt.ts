@@ -182,6 +182,9 @@ export const pt: Dictionary = {
     revisa: 'Revise os campos marcados.',
     demasiadas: 'Já recebi várias mensagens deste e-mail. Tente novamente em uma hora.',
     verificacion: 'Não conseguimos verificar o envio. Tente novamente em alguns segundos.',
+    reserva:
+      'Enviei um e-mail para você. Abra o link para confirmar o horário: até lá ele não fica reservado.',
+    cupo: 'Esse horário não está mais livre. Escolha outro.',
     errores: {
       requerido: 'Preencha este campo.',
       invalido: 'Revise este dado.',
@@ -190,6 +193,52 @@ export const pt: Dictionary = {
       muyLargo: 'É longo demais.',
       debeAceptar: 'Para enviar a mensagem, aceite a política de privacidade.',
     },
+  },
+  // Borrador de traducción: Luis no lo ha aprobado (24 dic 2026).
+  agenda: {
+    dia: 'Escolha o dia',
+    hora: 'Escolha o horário',
+    zona: 'No seu fuso: {zona}',
+    cargando: 'Buscando horários livres…',
+    sinCupos:
+      'Não há horários livres nos próximos dias. Envie seus dados e eu escrevo para agendar.',
+    correoAsunto: 'Confirme sua ligação com Luis Reyes Vanegas',
+    correoHola:
+      'Você pediu uma ligação gratuita de 20 minutos com Luis Reyes Vanegas para {fecha}.',
+    correoPide: 'Para confirmar, abra este link e aperte o botão:',
+    correoVence: 'O horário fica reservado quando você confirma. O link funciona até {vence}.',
+    correoIgnora: 'Se não foi você, ignore este e-mail: nada será agendado.',
+    citaTitulo: 'Ligação gratuita com Luis Reyes Vanegas · {nombre}',
+    citaDetalle:
+      'Ligação de 20 minutos para saber se posso ajudar e por onde convém começar. Se não puder participar, recuse este convite.',
+    tituloPagina: 'Confirme sua ligação',
+    confirmar: {
+      titulo: 'Confirme sua ligação',
+      texto:
+        'É uma ligação gratuita de 20 minutos com Luis Reyes Vanegas. Ao confirmar, você recebe o convite com o link do Google Meet.',
+      boton: 'Confirmar a ligação',
+    },
+    confirmada: {
+      titulo: 'Sua ligação está confirmada',
+      texto: 'O convite com o link do Google Meet chega no seu e-mail.',
+    },
+    ocupado: {
+      titulo: 'Esse horário não está mais livre',
+      texto: 'Outra pessoa confirmou antes. Escolha outro horário.',
+    },
+    vencido: {
+      titulo: 'O link não funciona mais',
+      texto: 'Venceu ou está incompleto. Peça outro horário e você recebe um novo link.',
+    },
+    yaTiene: {
+      titulo: 'Você já tem uma ligação agendada',
+      texto: 'Procure o convite no seu e-mail. Se precisar mudar, escreva para mim.',
+    },
+    noDisponible: {
+      titulo: 'Não consegui confirmar a ligação',
+      texto: 'Algo falhou do meu lado. Abra o link do e-mail de novo em alguns minutos.',
+    },
+    otraHora: 'Escolher outro horário',
   },
   contacto: {
     opciones: 'Opções de contato',

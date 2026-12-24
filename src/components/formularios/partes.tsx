@@ -17,6 +17,9 @@ export interface MensajesFormulario {
   demasiadas: string;
   /** Turnstile no validó el envío (21 nov 2026). */
   verificacion: string;
+  /** Llamada gratis: falta confirmar por correo, o la hora ya se ocupó (24 dic 2026). */
+  reserva: string;
+  cupo: string;
   errores: {
     requerido: string;
     invalido: string;

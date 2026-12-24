@@ -165,6 +165,7 @@ export function mejorarFormulario(form: HTMLFormElement) {
 
   // Aviso de error: el general, o uno propio (p. ej. demasiados envíos).
   const textoError = avisoError.textContent ?? '';
+  const textoEnviado = avisoEnviado.textContent ?? '';
   const mostrarFalla = (texto = textoError) => {
     avisoError.textContent = texto;
     mostrarAviso(avisoError);
@@ -224,6 +225,8 @@ export function mejorarFormulario(form: HTMLFormElement) {
         errores?: Record<string, Codigo>;
         /** Agenda de Consultoría: página de reservas que se abre después de guardar. */
         agenda?: string;
+        /** Llamada gratis: se mandó el correo para confirmar la hora. */
+        reserva?: boolean;
       };
 
       // El token de Turnstile sirve una sola vez: el próximo envío pide uno nuevo.
@@ -233,6 +236,7 @@ export function mejorarFormulario(form: HTMLFormElement) {
         return;
       }
       if (respuesta.ok && cuerpo.ok) {
+        avisoEnviado.textContent = cuerpo.reserva ? mensajes.reserva : textoEnviado;
         form.reset();
         controles().forEach((c) => mostrarError(c, null));
         mostrarAviso(avisoEnviado);
@@ -251,12 +255,16 @@ export function mejorarFormulario(form: HTMLFormElement) {
           return;
         }
       }
+      // La hora se ocupó mientras llenaba el formulario: el selector vuelve a pedir las libres.
+      if (cuerpo.motivo === 'cupo') form.dispatchEvent(new CustomEvent('agenda:actualizar'));
       mostrarFalla(
         cuerpo.motivo === 'demasiadas'
           ? mensajes.demasiadas
           : cuerpo.motivo === 'verificacion'
             ? mensajes.verificacion
-            : undefined,
+            : cuerpo.motivo === 'cupo'
+              ? mensajes.cupo
+              : undefined,
       );
     } catch {
       mostrarFalla();

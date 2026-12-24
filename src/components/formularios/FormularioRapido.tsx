@@ -2,6 +2,7 @@
 // nombre, correo y WhatsApp con indicativo. `detalle` lo llena la página con lo que la persona
 // eligió ("optimizar costos", "Armé a Lupe, para soporte"); sin JavaScript va vacío.
 import { Input } from '@/components/ui/input';
+import type { Dictionary } from '@/i18n/es';
 import type { Interes } from '@/lib/formularios/opciones';
 import {
   Autorizacion,
@@ -34,6 +35,8 @@ interface Props {
   idioma: string;
   pagina: string;
   politicaHref: string;
+  /** Selector de hora de la llamada gratis; solo si la llamada está entre los intereses. */
+  agenda: Dictionary['agenda'];
 }
 
 export function FormularioRapido({
@@ -44,6 +47,7 @@ export function FormularioRapido({
   idioma,
   pagina,
   politicaHref,
+  agenda,
 }: Props) {
   const clases = clasesControles('raised');
   return (
@@ -69,6 +73,20 @@ export function FormularioRapido({
           ))}
         </div>
       </fieldset>
+      {/* Vacío y oculto hasta que agenda.ts confirma que hay horas (24 dic 2026). */}
+      {intereses.some(({ valor }) => valor === 'llamada') && (
+        <div
+          data-agenda={JSON.stringify({
+            dia: agenda.dia,
+            hora: agenda.hora,
+            zona: agenda.zona,
+            cargando: agenda.cargando,
+            sinCupos: agenda.sinCupos,
+          })}
+          className="flex flex-col gap-4.5"
+          hidden
+        />
+      )}
       <input type="hidden" name="detalle" value="" />
       <CampoNombre prefijo="rapido" etiqueta={contacto.nombre} variante="raised" />
       <Campo id="rapido-correo" etiqueta={textos.correo}>

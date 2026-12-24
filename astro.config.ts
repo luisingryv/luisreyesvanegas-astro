@@ -62,6 +62,24 @@ export default defineConfig({
         access: 'secret',
         optional: true,
       }),
+      // Agenda de la llamada gratis (24 dic 2026). Las crea scripts/agenda/conectar-google.mjs.
+      // Si falta una, o las llaves de Turnstile, el formulario sigue igual pero sin elegir hora.
+      GOOGLE_CLIENTE_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+      GOOGLE_CLIENTE_SECRETO: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      GOOGLE_TOKEN_RENOVACION: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      GOOGLE_CALENDARIO_LLAMADAS: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
       // Opcional: las páginas estáticas no la necesitan; getDb() avisa si falta.
       DATABASE_URL: envField.string({
         context: 'server',

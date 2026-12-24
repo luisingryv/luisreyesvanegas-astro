@@ -15,6 +15,13 @@
       "when": 1795190646128,
       "tag": "0001_nombre-opcional",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1798143136590,
+      "tag": "0002_reservas",
+      "breakpoints": true
     }
   ]
 }
