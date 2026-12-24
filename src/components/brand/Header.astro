@@ -37,7 +37,8 @@ const ctaTexto = minimo?.texto ?? cta?.texto ?? t.header.cta;
     {minimo ? (
       <div class="flex items-center gap-4">
         <LanguageSwitcher locale={locale} route={route} alternos={alternos} />
-        <Button href={ctaHref} size="sm">
+        {/* En el celular no cabe junto al logo y al idioma: el hero de la landing trae el mismo. */}
+        <Button href={ctaHref} size="sm" class="max-sm:hidden">
           {ctaTexto}
         </Button>
       </div>

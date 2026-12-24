@@ -27,8 +27,8 @@ interface Props {
 
 const { locale, ruta, mensaje, formulario } = Astro.props;
 const t = getDictionary(locale);
-const { saludo, general, ...porPagina } = t.atajo.globos;
-const globos = { saludo, frases: (ruta && porPagina[ruta]) ?? general };
+const { saludo, paginas } = t.atajo.globos;
+const globos = { saludo, pagina: ruta, frases: (ruta && paginas[ruta]) ?? [] };
 ---
 
 <div class="atajo" role="group" aria-label={t.atajo.grupo} data-atajo>
@@ -94,6 +94,13 @@ const globos = { saludo, frases: (ruta && porPagina[ruta]) ?? general };
       { threshold: 0.2 },
     );
     grandes.forEach((g) => ojo.observe(g));
+  }
+  // En una página con una barra fija abajo (Programas AWS), el atajo se para encima de ella.
+  const barra = document.querySelector<HTMLElement>('[data-barra-fija]');
+  if (barra) {
+    new ResizeObserver(() => {
+      document.body.style.setProperty('--barra-fija', `${barra.offsetHeight}px`);
+    }).observe(barra);
   }
   panel?.addEventListener('click', (e) => {
     if ((e.target as Element).closest('a')) panel.hidePopover();

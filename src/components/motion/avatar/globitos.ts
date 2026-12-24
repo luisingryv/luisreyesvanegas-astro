@@ -45,8 +45,9 @@ export function iniciarGlobitos(mei: Acompanante) {
   const texto = globo?.querySelector<HTMLElement>('[data-globo-texto]');
   const panel = document.getElementById('panel-mei');
   if (!atajo || !globo || !texto || !panel) return;
-  const { saludo, frases } = JSON.parse(globo.dataset.globo!) as {
+  const { saludo, pagina, frases } = JSON.parse(globo.dataset.globo!) as {
     saludo: string;
+    pagina: string;
     frases: string[];
   };
   if (frases.length === 0) return;
@@ -93,7 +94,10 @@ export function iniciarGlobitos(mei: Acompanante) {
       return;
     }
     const esSaludo = visita.dichos === 0;
-    texto.textContent = esSaludo ? saludo : frases[siguiente++ % frases.length]!;
+    const n = siguiente % frases.length;
+    if (!esSaludo) siguiente++;
+    texto.textContent = esSaludo ? saludo : frases[n]!;
+    texto.dataset.codigo = esSaludo ? 'saludo' : `${pagina}.${n}`;
     globo.toggleAttribute('data-a-la-vista', true);
     mei.hacer(esSaludo ? 'saludando' : GESTOS[visita.dichos % GESTOS.length]!);
     visita.dichos++;
@@ -109,6 +113,13 @@ export function iniciarGlobitos(mei: Acompanante) {
     reloj = setTimeout(decir, espera);
   }
 
+  // El chat sigue desde lo que ella dijo: recibe la frase y su código ("consultoria.0").
+  texto.addEventListener('click', () => {
+    const chat = document.getElementById('mei-chat');
+    if (!chat) return;
+    chat.dataset.globoTexto = texto.textContent!;
+    chat.dataset.globo = texto.dataset.codigo;
+  });
   globo.querySelector('[data-globo-cierra]')!.addEventListener('click', callar);
   panel.addEventListener('toggle', (e) => {
     const abierto = (e as ToggleEvent).newState === 'open';
