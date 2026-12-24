@@ -1,7 +1,8 @@
 // Globitos de Mei (Luis, 24 dic 2026): de vez en cuando dice algo corto según la página y, al
 // tocarlo, se abre su panel. "No muy seguido" es un límite de Luis: uno de saludo por visita, dos
-// por página, cinco por visita y siempre con pausa entre uno y otro. Si la persona cierra uno o ya
-// abrió el panel, no vuelve a decir nada en esa visita.
+// por página, cinco por visita y siempre con pausa entre uno y otro. Si la persona cierra uno, ya
+// abrió el panel o ya conversó con ella, no vuelve a decir nada en esa visita.
+import { yaConverso } from '../../mei/estado';
 import { ATAJO, type Acompanante } from './acompanante';
 import type { NombreGesto } from './gestos';
 
@@ -50,7 +51,7 @@ export function iniciarGlobitos(mei: Acompanante) {
     pagina: string;
     frases: string[];
   };
-  if (frases.length === 0) return;
+  if (frases.length === 0 || yaConverso()) return;
 
   const visita = leer();
   const guardar = () => {

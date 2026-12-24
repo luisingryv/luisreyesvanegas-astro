@@ -21,7 +21,7 @@ declare global {
 }
 
 let cargaTurnstile: Promise<Turnstile> | undefined;
-function cargarTurnstile(): Promise<Turnstile> {
+export function cargarTurnstile(): Promise<Turnstile> {
   cargaTurnstile ??= new Promise<Turnstile>((resolve, reject) => {
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';

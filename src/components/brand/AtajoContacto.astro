@@ -4,14 +4,15 @@
 // y sus globitos están en motion/avatar. Reemplaza la burbuja verde de WhatsApp del
 // 27 nov 2026. El panel es un popover del navegador: abre, cierra con Escape y al tocar fuera sin
 // JavaScript propio.
-// #mei-chat es el lugar del agente de Mei (hilo "Poner a Mei a atender en mi sitio"): recibe el
-// idioma, la ruta y el tema, y sigue oculto hasta que ella pueda responder.
+// #mei-chat es el chat con Mei: sigue oculto hasta que ella pueda responder (meiActiva), y entonces
+// WhatsApp y el formulario pasan a una fila debajo.
 // Los estilos van en src/styles/contacto.css y no aquí: WHATSAPP_NUMERO se lee al construir, y con
 // el estilo dentro del componente el build de producción lo dejaba sin estilos (27 nov 2026).
 import BotonWhatsapp from './BotonWhatsapp.astro';
 import Button from './Button.astro';
 import Cerrar from './Cerrar.astro';
 import DibujoAvatar from './DibujoAvatar.astro';
+import ChatMei from '../mei/ChatMei.astro';
 import type { PublishedLocale } from '../../i18n/config';
 import { getDictionary } from '../../i18n';
 import { localizedPath, type RouteKey } from '../../i18n/routes';
@@ -64,21 +65,30 @@ const globos = { saludo, pagina: ruta, frases: (ruta && paginas[ruta]) ?? [] };
     <Cerrar />
   </button>
   <p id="panel-mei-titulo" class="pr-11 text-title-md font-bold">
-    {t.atajo.hola}
+    <span data-sin-chat>{t.atajo.hola}</span>
+    <span data-con-chat>{t.mei.conversacion}</span>
   </p>
-  <p class="text-texto-azul">{t.atajo.pregunta}</p>
-  <BotonWhatsapp texto={t.atajo.escribir} mensaje={mensaje} size="md" vivo />
-  <Button href={formulario ?? localizedPath(locale, 'contacto', 'general')} data-cierra-mei>
-    {t.atajo.datos}
-  </Button>
-  <div id="mei-chat" data-idioma={locale} data-ruta={ruta} hidden></div>
+  <p class="text-texto-azul" data-sin-chat>
+    {t.atajo.pregunta}
+  </p>
+  <div id="mei-chat" hidden>
+    <ChatMei locale={locale} />
+  </div>
+  <div class="panel-mei-salidas">
+    <BotonWhatsapp texto={t.atajo.escribir} mensaje={mensaje} size="md" vivo />
+    <Button href={formulario ?? localizedPath(locale, 'contacto', 'general')}>
+      {t.atajo.datos}
+    </Button>
+  </div>
 </div>
 
 <script>
   import { acompanante } from '../motion/avatar/acompanante';
   import { iniciarGlobitos } from '../motion/avatar/globitos';
+  import { meiActiva } from '../mei/estado';
 
-  iniciarGlobitos(acompanante());
+  const mei = acompanante();
+  iniciarGlobitos(mei);
 
   // El atajo se guarda cuando ya hay un botón grande de contacto a la vista (data-guarda-atajo).
   const atajo = document.querySelector<HTMLElement>('[data-atajo]');
@@ -102,6 +112,21 @@ const globos = { saludo, pagina: ruta, frases: (ruta && paginas[ruta]) ?? [] };
       document.body.style.setProperty('--barra-fija', `${barra.offsetHeight}px`);
     }).observe(barra);
   }
+  // La primera vez que se abre el panel se pregunta si Mei puede conversar.
+  panel?.addEventListener(
+    'beforetoggle',
+    () => {
+      void meiActiva().then((activa) => {
+        document.getElementById('mei-chat')!.hidden = !activa;
+        panel.toggleAttribute('data-conversa', activa);
+      });
+    },
+    { once: true },
+  );
+  // Mientras ella contesta en el chat, la figura piensa y habla.
+  panel?.addEventListener('mei:estado', (e) => {
+    mei.estado((e as CustomEvent<'pensando' | 'hablando' | 'escuchando'>).detail);
+  });
   panel?.addEventListener('click', (e) => {
     if ((e.target as Element).closest('a')) panel.hidePopover();
   });

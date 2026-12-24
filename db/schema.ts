@@ -1,14 +1,18 @@
 // Esquema de la base de datos (MariaDB 10.11 en Hostinger, MySQL en Drizzle).
-// Solo datos dinámicos: solicitudes de los formularios y suscriptores del boletín.
+// Solo datos dinámicos: solicitudes de los formularios, suscriptores del boletín y las
+// conversaciones de los visitantes con Mei.
 // El contenido del sitio vive en las colecciones de src/content.
 import { sql } from 'drizzle-orm';
 import {
   bigint,
+  boolean,
   char,
   datetime,
   index,
+  int,
   json,
   mysqlTable,
+  smallint,
   text,
   tinyint,
   uniqueIndex,
@@ -27,6 +31,8 @@ export const FORMULARIOS = [
   'demo',
   // Formulario corto de Nube y Adopción de IA (24 dic 2026): nombre, correo, WhatsApp e interés.
   'rapido',
+  // Datos que un visitante deja conversando con Mei (24 dic 2026).
+  'mei',
 ] as const;
 export type Formulario = (typeof FORMULARIOS)[number];
 
@@ -148,6 +154,95 @@ export const reservas = mysqlTable(
 );
 
 export type Reserva = typeof reservas.$inferSelect;
+
+// ─── Mei atiende a los visitantes (Luis, 24 dic 2026) ─────────
+// Luis revisa lo que la gente conversa con Mei para corregirla. No se guarda la IP. Las
+// conversaciones se borran al cumplir el plazo de la política de datos (src/lib/mei/retencion.ts).
+
+export const ROLES_MEI = ['visitante', 'mei', 'sistema'] as const;
+export type RolMei = (typeof ROLES_MEI)[number];
+
+export const REVISIONES_MEI = ['pendiente', 'bien', 'mal'] as const;
+export type RevisionMei = (typeof REVISIONES_MEI)[number];
+
+export const meiConversaciones = mysqlTable(
+  'mei_conversaciones',
+  {
+    id: clave(),
+    creadoEn: ahora(),
+    /** SHA-256 de la clave que guarda el navegador del visitante; en claro no se guarda. */
+    claveHash: char('clave_hash', { length: 64 }).notNull(),
+    idioma: char({ length: 2 }).$type<Idioma>().notNull(),
+    pagina: varchar({ length: 255 }),
+    ...autorizacion,
+    ultimoMensajeEn: datetime('ultimo_mensaje_en', { fsp: 3 }).notNull(),
+    /** Mensajes del visitante, para el máximo por conversación. */
+    mensajes: smallint({ unsigned: true }).notNull().default(0),
+    modelo: varchar({ length: 60 }),
+    // Consumo acumulado de la API, para calcular el costo.
+    tokensEntrada: int('tokens_entrada', { unsigned: true }).notNull().default(0),
+    tokensSalida: int('tokens_salida', { unsigned: true }).notNull().default(0),
+    tokensCacheLeidos: int('tokens_cache_leidos', { unsigned: true }).notNull().default(0),
+    tokensCacheEscritos: int('tokens_cache_escritos', { unsigned: true }).notNull().default(0),
+    /** La solicitud que dejó el visitante, si dejó sus datos. */
+    solicitudId: bigint('solicitud_id', { mode: 'number', unsigned: true }),
+    revision: varchar({ length: 10 }).$type<RevisionMei>().notNull().default('pendiente'),
+    nota: text(),
+    revisadaEn: datetime('revisada_en', { fsp: 3 }),
+  },
+  (t) => [
+    uniqueIndex('mei_conversaciones_clave_uq').on(t.claveHash),
+    index('mei_conversaciones_ultimo_idx').on(t.ultimoMensajeEn),
+  ],
+);
+
+export const meiMensajes = mysqlTable(
+  'mei_mensajes',
+  {
+    id: clave(),
+    creadoEn: ahora(),
+    conversacionId: bigint('conversacion_id', { mode: 'number', unsigned: true })
+      .notNull()
+      .references(() => meiConversaciones.id, { onDelete: 'cascade' }),
+    rol: varchar({ length: 10 }).$type<RolMei>().notNull(),
+    /** Lo que se leyó en el chat. */
+    texto: text().notNull(),
+    /** Solo Mei: los mensajes tal como los devolvió la API; se reenvían sin cambios. */
+    bloques: json().$type<unknown[]>(),
+    /** Solo Mei: por qué terminó la respuesta (end_turn, refusal…). */
+    fin: varchar({ length: 40 }),
+    /** Solo Mei: la pregunta que no supo responder con la información del sitio. */
+    duda: text(),
+    /** Solo Mei: opinión del visitante sobre la respuesta. */
+    opinion: varchar({ length: 4 }).$type<'bien' | 'mal'>(),
+  },
+  (t) => [
+    index('mei_mensajes_conversacion_idx').on(t.conversacionId),
+    index('mei_mensajes_creado_en_idx').on(t.creadoEn),
+  ],
+);
+
+/** Lo que Luis corrige: entra en las instrucciones de Mei en el siguiente mensaje. */
+export const meiCorrecciones = mysqlTable('mei_correcciones', {
+  id: clave(),
+  creadoEn: ahora(),
+  conversacionId: bigint('conversacion_id', { mode: 'number', unsigned: true }),
+  pregunta: varchar({ length: 500 }).notNull(),
+  respuesta: text().notNull(),
+  activa: boolean().notNull().default(true),
+});
+
+/** Las reglas de Mei. Cada cambio es una fila nueva: vale la última y las demás son el historial. */
+export const meiInstrucciones = mysqlTable('mei_instrucciones', {
+  id: clave(),
+  creadoEn: ahora(),
+  texto: text().notNull(),
+});
+
+export type ConversacionMei = typeof meiConversaciones.$inferSelect;
+export type MensajeMei = typeof meiMensajes.$inferSelect;
+export type CorreccionMei = typeof meiCorrecciones.$inferSelect;
+
 export type Solicitud = typeof solicitudes.$inferSelect;
 export type NuevaSolicitud = typeof solicitudes.$inferInsert;
 export type Suscriptor = typeof suscriptores.$inferSelect;

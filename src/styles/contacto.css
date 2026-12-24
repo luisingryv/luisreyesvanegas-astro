@@ -189,6 +189,26 @@
     transform: translateY(14px) scale(0.94);
   }
 }
+.panel-mei-salidas {
+  display: grid;
+  gap: 0.75rem;
+}
+.panel-mei:not([data-conversa]) [data-con-chat],
+.panel-mei[data-conversa] [data-sin-chat] {
+  display: none;
+}
+/* Con el chat, WhatsApp y el formulario caben en una fila debajo. */
+.panel-mei[data-conversa] {
+  width: min(26rem, calc(100vw - 2.25rem));
+}
+.panel-mei[data-conversa] .panel-mei-salidas {
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+}
+.panel-mei[data-conversa] .panel-mei-salidas .boton {
+  padding: 0.875rem 0.75rem;
+  font-size: 0.875rem;
+}
 .panel-mei-cierra {
   position: absolute;
   top: 0.75rem;

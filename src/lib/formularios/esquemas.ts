@@ -197,6 +197,16 @@ export const formularioRapido = z.object({
   inicio: z.preprocess(vacioAusente, z.iso.datetime({ error: 'invalido' }).optional()),
 });
 
+/**
+ * Datos que un visitante deja en el chat de Mei (24 dic 2026). El mensaje es el resumen de lo que
+ * necesita: lo propone Mei y la persona lo ve y lo puede cambiar antes de enviarlo.
+ */
+export const formularioMei = z.object({
+  formulario: z.literal('mei', { error: 'invalido' }),
+  ...comunes,
+  mensaje: requerido(5, 3000),
+});
+
 export const solicitud = z.discriminatedUnion(
   'formulario',
   [
@@ -208,6 +218,7 @@ export const solicitud = z.discriminatedUnion(
     formularioProductos,
     formularioDemo,
     formularioRapido,
+    formularioMei,
   ],
   { error: 'invalido' },
 );
