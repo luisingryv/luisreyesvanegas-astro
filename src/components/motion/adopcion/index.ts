@@ -1,5 +1,5 @@
 // Une las piezas de Adopción de IA (24 dic 2026).
-import { Acompanante } from './acompanante';
+import { acompanante } from '../avatar/acompanante';
 import { iniciarCamino } from './camino';
 import { iniciarControl } from './control';
 import { iniciarCrea } from './crea';
@@ -9,7 +9,8 @@ import type { NombreGesto } from '../avatar/gestos';
 export function iniciarAdopcion() {
   const invita = document.querySelector<HTMLElement>('[data-gestos]');
   if (!invita) return;
-  const mei = new Acompanante(invita.textContent!.trim());
+  const mei = acompanante();
+  mei.etiquetaMei = invita.textContent!.trim();
   const ronda = iniciarRonda(mei);
   iniciarControl(mei);
   const camino = iniciarCamino();

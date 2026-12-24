@@ -3,6 +3,7 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 /* Atajo de contacto, panel de Mei y formulario corto */
+@import './avatar.css';
 @import './contacto.css';
 
 /* dark: de shadcn sigue a nuestro tema oscuro por bloque */

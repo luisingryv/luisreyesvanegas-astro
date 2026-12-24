@@ -3,7 +3,7 @@ import { iniciarCasos } from './casos';
 import type { Nombres } from './escenas';
 import { iniciarPasos } from './pasos';
 import { iniciarProblemas } from './problemas';
-import { Acompanante } from '../adopcion/acompanante';
+import { acompanante } from '../avatar/acompanante';
 
 export function iniciarNube() {
   const datos = document.querySelector<HTMLElement>('[data-nombres]')?.dataset.nombres;
@@ -12,7 +12,7 @@ export function iniciarNube() {
   iniciarProblemas(nombres);
   iniciarCasos(nombres);
   iniciarPasos(nombres);
-  const mei = new Acompanante('Mei');
+  const mei = acompanante();
   mei.alTocar = () => mei.hacer('saludando');
   document.addEventListener('formulario:enviado', () => mei.hacer('celebrando'));
 }

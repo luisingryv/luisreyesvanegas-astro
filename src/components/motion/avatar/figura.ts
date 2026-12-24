@@ -182,6 +182,8 @@ export class Avatar {
   readonly caja = document.createElement('button');
   forma: NombreForma = 'estrella';
   color: NombreColor = 'azul';
+  /** En reposo se queda quieta a los pocos segundos y solo parpadea (atajo de contacto). */
+  calma = false;
 
   private readonly lienzo = document.createElement('canvas');
   private readonly puntos = document.createElement('span');
@@ -213,6 +215,8 @@ export class Avatar {
   private muda: Muda | null = null;
   private pose: Pose | null = null;
   private t = 0;
+  /** Último momento en que hizo un gesto o miró a la persona. */
+  private activa = 0;
   private lado = 0;
   /** Resumen de lo último que se dibujó: si no cambia, no se vuelve a dibujar. */
   private firma = '';
@@ -449,8 +453,10 @@ export class Avatar {
       this.vestir(1 - (1 - k) ** 3);
       if (k === 1) this.muda = null;
     }
+    if (this.gesto || atento || this.estadoActual) this.activa = this.t;
+    const quieta = this.calma && this.t - this.activa > 4;
     let objetivo = calcularPose(this.estadoActual ?? (atento ? 'atenta' : 'reposo'), this.t, {
-      reducirMovimiento: reducir,
+      reducirMovimiento: reducir || quieta,
       mirada: atento ? this.mira : undefined,
     });
     if (this.gesto && !reducir) {

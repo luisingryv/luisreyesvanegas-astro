@@ -1,6 +1,6 @@
 // "Tu empresa decide qué ve y qué puede hacer" (24 dic 2026): traza las líneas entre las fuentes y
 // el avatar, y cambia el permiso de cada una al tocarla (sin acceso, consulta, actúa con permiso).
-import type { Acompanante } from './acompanante';
+import type { Acompanante } from '../avatar/acompanante';
 import { llenar } from '../../../lib/whatsapp';
 
 interface Datos {

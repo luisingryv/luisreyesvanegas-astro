@@ -1,6 +1,6 @@
 // "Empezamos por las personas" (24 dic 2026): una sala en la maqueta. Taller, prueba con un equipo,
 // conectado a los sistemas y más avatares. Avanza sola la primera vez que se ve.
-import type { Aspecto } from './acompanante';
+import type { Aspecto } from '../avatar/acompanante';
 import { COLORES, contorno, type NombreColor, type NombreForma } from '../avatar/formas';
 import { Maqueta, type Colocada, type Escena, type Linea, type Pieza } from '../maqueta/maqueta';
 import { prefersReducedMotion } from '../motion';

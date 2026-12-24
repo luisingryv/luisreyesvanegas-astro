@@ -1,3 +1,7 @@
+import type { RouteKey } from './routes';
+
+type GlobosDeMei = { saludo: string; general: string[] } & Partial<Record<RouteKey, string[]>>;
+
 export const es = {
   meta: {
     siteName: 'Luis Reyes Vanegas',
@@ -40,6 +44,33 @@ export const es = {
     pregunta: '¿Cómo quieres seguir?',
     escribir: 'Escribirle a Luis',
     datos: 'Dejar mis datos',
+    cerrarGlobo: 'Cerrar el mensaje de Mei',
+    // Globitos de Mei (Luis, 24 dic 2026): invitan a escribirle, pocas veces y según la página.
+    // `saludo` sale una vez por visita; una lista vacía deja la página sin globitos.
+    globos: {
+      saludo: '¡Hola! Soy Mei. ¿Puedo ayudarte con algo?',
+      general: ['¿Puedo ayudarte con algo?'],
+      home: ['¿Buscas ayuda con tu nube o con IA?', '¿Te ayudo a encontrar algo?'],
+      consultoria: ['¿Quieres saber más de la consultoría?', '¿Tu factura de nube está subiendo?'],
+      sesionArquitectura: ['¿Tienes dudas sobre la sesión?'],
+      optimizarCostos: ['¿Tu factura de nube está subiendo?'],
+      escalarInfraestructura: ['¿Vas a crecer y quieres prepararte?'],
+      retainers: ['¿Quieres saber cómo es el acompañamiento?'],
+      adopcionIa: ['¿Te gustaría un avatar en tu empresa?', '¿Quieres un taller para tu equipo?'],
+      productos: ['¿Quieres saber más de Trama?'],
+      programasAws: ['¿Quieres saber si tu empresa califica?'],
+      casos: ['¿Tu caso se parece a alguno de estos?'],
+      eventos: ['¿Quieres a Luis en tu evento?'],
+      speaker: ['¿Quieres a Luis en tu evento?'],
+      prensa: ['¿Necesitas algo para tu nota?'],
+      sobreMi: ['¿Quieres saber más de Luis?'],
+      noticias: ['¿Te ayudo con algo de nube o de IA?'],
+      contacto: ['¿Te ayudo a elegir por dónde empezar?'],
+      cv: [],
+      galerias: [],
+      privacidad: [],
+      terminos: [],
+    } as GlobosDeMei,
   },
   // Formulario corto: nombre, correo y WhatsApp con indicativo (24 dic 2026).
   rapido: {

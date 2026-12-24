@@ -1,6 +1,6 @@
 // "Así trabaja con tu equipo" (24 dic 2026): corre la conversación paso a paso la primera vez que
 // el avatar llega, y otra vez al cambiar de área. En el permiso se detiene: decide la persona.
-import type { Acompanante } from './acompanante';
+import type { Acompanante } from '../avatar/acompanante';
 import { prefersReducedMotion } from '../motion';
 
 interface Caso {

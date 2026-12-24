@@ -1,6 +1,7 @@
 ---
-// Atajo fijo de contacto (Luis, 24 dic 2026): WhatsApp con el mensaje de la página y la cara de
-// Mei, que abre un panel con las dos formas de seguir. Reemplaza la burbuja verde de WhatsApp del
+// Atajo fijo de contacto (Luis, 24 dic 2026): WhatsApp con el mensaje de la página y Mei en 3D, que
+// saluda al entrar, a veces dice algo corto y abre un panel con las dos formas de seguir. La figura
+// y sus globitos están en motion/avatar. Reemplaza la burbuja verde de WhatsApp del
 // 27 nov 2026. El panel es un popover del navegador: abre, cierra con Escape y al tocar fuera sin
 // JavaScript propio.
 // #mei-chat es el lugar del agente de Mei (hilo "Poner a Mei a atender en mi sitio"): recibe el
@@ -9,6 +10,7 @@
 // el estilo dentro del componente el build de producción lo dejaba sin estilos (27 nov 2026).
 import BotonWhatsapp from './BotonWhatsapp.astro';
 import Button from './Button.astro';
+import Cerrar from './Cerrar.astro';
 import DibujoAvatar from './DibujoAvatar.astro';
 import type { PublishedLocale } from '../../i18n/config';
 import { getDictionary } from '../../i18n';
@@ -25,6 +27,8 @@ interface Props {
 
 const { locale, ruta, mensaje, formulario } = Astro.props;
 const t = getDictionary(locale);
+const { saludo, general, ...porPagina } = t.atajo.globos;
+const globos = { saludo, frases: (ruta && porPagina[ruta]) ?? general };
 ---
 
 <div class="atajo" role="group" aria-label={t.atajo.grupo} data-atajo>
@@ -35,15 +39,18 @@ const t = getDictionary(locale);
     size="md"
     vivo
   />
-  <button
-    type="button"
-    class="atajo-mei"
-    popovertarget="panel-mei"
-    aria-label={t.atajo.abrirMei}
-    data-abre-mei
-  >
-    <DibujoAvatar />
-  </button>
+  <div class="atajo-lugar">
+    <button type="button" class="atajo-mei" popovertarget="panel-mei" aria-label={t.atajo.abrirMei}>
+      <DibujoAvatar />
+    </button>
+    <div class="atajo-puesto" data-puesto="atajo"></div>
+  </div>
+  <div class="globo" data-globo={JSON.stringify(globos)}>
+    <button type="button" class="globo-texto" popovertarget="panel-mei" data-globo-texto></button>
+    <button type="button" class="globo-cierra" aria-label={t.atajo.cerrarGlobo} data-globo-cierra>
+      <Cerrar />
+    </button>
+  </div>
 </div>
 
 <div id="panel-mei" class="panel-mei" popover role="dialog" aria-labelledby="panel-mei-titulo">
@@ -54,16 +61,7 @@ const t = getDictionary(locale);
     popovertargetaction="hide"
     aria-label={t.atajo.cerrar}
   >
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.4"
-      stroke-linecap="round"
-    >
-      <path d="M5 5l14 14M19 5 5 19"></path>
-    </svg>
+    <Cerrar />
   </button>
   <p id="panel-mei-titulo" class="pr-11 text-title-md font-bold">
     {t.atajo.hola}
@@ -77,6 +75,11 @@ const t = getDictionary(locale);
 </div>
 
 <script>
+  import { acompanante } from '../motion/avatar/acompanante';
+  import { iniciarGlobitos } from '../motion/avatar/globitos';
+
+  iniciarGlobitos(acompanante());
+
   // El atajo se guarda cuando ya hay un botón grande de contacto a la vista (data-guarda-atajo).
   const atajo = document.querySelector<HTMLElement>('[data-atajo]');
   const panel = document.getElementById('panel-mei');

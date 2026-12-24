@@ -1,6 +1,6 @@
 // "¿Cómo sería el de tu empresa?" (24 dic 2026): lo que la persona arma se ve en el avatar, en la
 // maqueta del camino, en el mensaje de WhatsApp y en el formulario.
-import type { Acompanante, Aspecto } from './acompanante';
+import type { Acompanante, Aspecto } from '../avatar/acompanante';
 import { traer } from '../../formularios/contacto';
 import { COLORES, contorno, type NombreColor, type NombreForma } from '../avatar/formas';
 import type { NombreGesto } from '../avatar/gestos';
