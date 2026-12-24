@@ -31,6 +31,8 @@ test.describe('Mei en el atajo', () => {
     );
     await page.goto('/es/consultoria');
     await expect(page.locator(globo)).toHaveCount(0);
+    // Un punto de la página sin botones donde sale el globito, en celular y en computador.
+    await page.evaluate(() => scrollTo({ top: 640, behavior: 'instant' }));
     await page.clock.fastForward(20_000);
     await expect(page.locator(globo)).toContainText('¿Quieres saber más de la consultoría?');
     await page.getByRole('button', { name: 'Cerrar el mensaje de Mei' }).click();
@@ -39,6 +41,19 @@ test.describe('Mei en el atajo', () => {
     await page.goto('/es/casos');
     await page.clock.fastForward(120_000);
     await expect(page.locator(globo)).toHaveCount(0);
+  });
+
+  test('el globito espera si taparía un botón', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 860 });
+    await page.clock.install();
+    await page.goto('/es/consultoria');
+    // Arriba, el botón «Hablemos de esto» queda justo donde sale el globito.
+    await page.clock.fastForward(20_000);
+    await expect(page.locator('[data-globo-texto]')).toContainText('¿Puedo ayudarte con algo?');
+    await expect(page.locator(globo)).toHaveCount(0);
+    await page.evaluate(() => scrollTo({ top: 480, behavior: 'instant' }));
+    await page.clock.fastForward(5_000);
+    await expect(page.locator(globo)).toContainText('¿Puedo ayudarte con algo?');
   });
 
   test('el WhatsApp de cada página lleva su propio mensaje', async ({ page }) => {

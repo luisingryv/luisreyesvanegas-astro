@@ -22,6 +22,8 @@ const POR_PAGINA = 2;
 const POR_VISITA = 5;
 const GESTOS: NombreGesto[] = ['saludando', 'asintiendo', 'sorprendida'];
 const GUARDADO = 'mei-globitos';
+/** Aire entre el globito y un botón, en px. También cubre que, guardado, mide un poco menos. */
+const MARGEN = 12;
 
 interface Visita {
   dichos: number;
@@ -80,6 +82,23 @@ export function iniciarGlobitos(mei: Acompanante) {
       programar(TIEMPOS.pausa);
     }
   };
+  /** Un botón o enlace quedaría debajo. Una tarjeta entera no cuenta: solo le tapa una esquina. */
+  const taparia = () => {
+    const g = globo.getBoundingClientRect();
+    return [...document.querySelectorAll('main :is(a, button, input, select, textarea)')].some(
+      (e) => {
+        const r = e.getBoundingClientRect();
+        const pequeno = r.width > 0 && r.height > 0 && r.height < g.height * 2;
+        return (
+          pequeno &&
+          r.left < g.right &&
+          r.right > g.left &&
+          r.top < g.bottom + MARGEN &&
+          r.bottom > g.top - MARGEN
+        );
+      },
+    );
+  };
   const buenMomento = () =>
     document.visibilityState === 'visible' &&
     !panel.matches(':popover-open') &&
@@ -90,14 +109,15 @@ export function iniciarGlobitos(mei: Acompanante) {
     (mei.en === null || mei.en === ATAJO);
 
   const decir = () => {
-    if (!buenMomento()) {
+    const esSaludo = visita.dichos === 0;
+    const n = siguiente % frases.length;
+    // Se escribe antes de mirar: el tamaño del globito depende de la frase.
+    texto.textContent = esSaludo ? saludo : frases[n]!;
+    if (!buenMomento() || taparia()) {
       programar(TIEMPOS.reintento);
       return;
     }
-    const esSaludo = visita.dichos === 0;
-    const n = siguiente % frases.length;
     if (!esSaludo) siguiente++;
-    texto.textContent = esSaludo ? saludo : frases[n]!;
     texto.dataset.codigo = esSaludo ? 'saludo' : `${pagina}.${n}`;
     globo.toggleAttribute('data-a-la-vista', true);
     mei.hacer(esSaludo ? 'saludando' : GESTOS[visita.dichos % GESTOS.length]!);
