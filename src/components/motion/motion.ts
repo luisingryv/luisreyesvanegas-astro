@@ -21,6 +21,28 @@ export function hayWebGL(): boolean {
   }
 }
 
+/**
+ * Armar una escena de Three.js ocupa el hilo principal. En escritorio se hace cuando el navegador
+ * queda libre; en pantallas táctiles, después de la primera interacción, para que la carga de la
+ * página siga liviana. Mientras tanto se ve el dibujo plano.
+ */
+export function cuandoConvenga(montar: () => void) {
+  const enReposo = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(montar, { timeout: 2000 });
+    } else {
+      setTimeout(montar, 200);
+    }
+  };
+  if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) return enReposo();
+  const eventos = ['pointerdown', 'touchstart', 'scroll', 'keydown'] as const;
+  const primera = () => {
+    for (const e of eventos) window.removeEventListener(e, primera);
+    enReposo();
+  };
+  for (const e of eventos) window.addEventListener(e, primera, { passive: true });
+}
+
 export const isBelowFold = (el: Element, ratio = 1): boolean =>
   el.getBoundingClientRect().top > window.innerHeight * ratio;
 

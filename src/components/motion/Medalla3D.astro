@@ -71,28 +71,8 @@ const { etiqueta, caras, class: className } = Astro.props;
 </style>
 
 <script>
-  import { hayWebGL, onceNearViewport, prefersReducedMotion } from './motion';
+  import { cuandoConvenga, hayWebGL, onceNearViewport, prefersReducedMotion } from './motion';
   import type { CarasMedalla } from './medalla3d/scene';
-
-  // Armar la escena de Three.js ocupa el hilo principal. En escritorio se hace cuando el navegador
-  // queda libre; en pantallas táctiles, después de la primera interacción, para que la carga de
-  // la página siga liviana. Mientras tanto se ve la medalla plana.
-  const cuandoConvenga = (montar: () => void) => {
-    const enReposo = () => {
-      if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(montar, { timeout: 2000 });
-      } else {
-        setTimeout(montar, 200);
-      }
-    };
-    if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) return enReposo();
-    const eventos = ['pointerdown', 'touchstart', 'scroll', 'keydown'] as const;
-    const primera = () => {
-      for (const e of eventos) window.removeEventListener(e, primera);
-      enReposo();
-    };
-    for (const e of eventos) window.addEventListener(e, primera, { passive: true });
-  };
 
   for (const host of document.querySelectorAll<HTMLElement>('[data-medalla3d]')) {
     if (prefersReducedMotion()) continue;
