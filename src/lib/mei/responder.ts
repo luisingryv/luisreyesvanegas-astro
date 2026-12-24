@@ -31,7 +31,7 @@ export interface Turno {
   instrucciones: string;
   conversacion: ConversacionMei;
   texto: string;
-  /** Aviso del sitio con la página y la fecha; solo en el primer mensaje. */
+  /** Avisos del sitio para este mensaje: la página y la fecha en el primero, el globito tocado. */
   contexto?: string;
   emitir: (evento: EventoMei) => void;
   ahora?: () => Date;

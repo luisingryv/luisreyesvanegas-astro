@@ -52,6 +52,10 @@ export function contextoDeLaVisita({
   return `Aviso del sitio: hoy es ${dia}. La persona abrió el chat en la página «${pagina}», en ${NOMBRE_IDIOMA[idioma] ?? 'español'}.`;
 }
 
+/** La persona llegó por un globito: sin esto, un «sí» suelto no se entiende. */
+export const avisoDelGlobo = (frase: string) =>
+  `Aviso del sitio: antes de este mensaje le mostraste a la persona esta invitación: «${frase}». Si contesta algo corto, como «sí», responde a eso.`;
+
 const NOMBRE_IDIOMA: Record<string, string> = { es: 'español', en: 'inglés', pt: 'portugués' };
 
 export const AVISO_CONTACTO_ENVIADO =

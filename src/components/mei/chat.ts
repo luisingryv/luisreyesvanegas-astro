@@ -4,6 +4,14 @@ import type { EventoMei } from '../../lib/mei/responder';
 import { analizar, type Trozo } from '../../lib/mei/formato';
 import { leerLineas } from '../../lib/mei/lineas';
 import { cargarTurnstile, mejorarFormulario } from '../formularios/formulario';
+import {
+  guardarEstado,
+  leerEstado,
+  meiActiva,
+  type DatosContacto,
+  type Estado,
+  type Mensaje,
+} from './estado';
 
 interface Textos {
   escribiendo: string;
@@ -14,33 +22,6 @@ interface Textos {
   graciasOpinion: string;
   saludo: string;
   errores: Record<string, string> & { general: string };
-}
-type DatosContacto = Extract<EventoMei, { t: 'contacto' }>['datos'];
-type Opinion = 'bien' | 'mal';
-interface Mensaje {
-  de: 'tu' | 'mei';
-  v: string;
-  /** Número de la respuesta en la conversación; sin él no se puede opinar. */
-  n?: number;
-  opinion?: Opinion;
-}
-interface Estado {
-  clave?: string;
-  mensajes: Mensaje[];
-  /** Formulario abierto que la persona todavía no envía. */
-  contacto?: DatosContacto;
-}
-
-const GUARDADO = 'mei';
-
-function leerEstado(): Estado {
-  try {
-    const estado = JSON.parse(sessionStorage.getItem(GUARDADO) ?? 'null') as Estado | null;
-    if (Array.isArray(estado?.mensajes)) return estado;
-  } catch {
-    // Sin almacenamiento (modo privado) o con algo ilegible: se empieza de cero.
-  }
-  return { mensajes: [] };
 }
 
 function nodos(trozos: Trozo[]): Node[] {
@@ -104,16 +85,10 @@ export function iniciarChat(raiz: HTMLElement) {
   const nueva = buscar<HTMLButtonElement>('[data-nueva]');
   const plantilla = raiz.querySelector<HTMLTemplateElement>('[data-contacto-mei]')!;
 
-  let estado = leerEstado();
+  let estado: Estado = leerEstado();
   let ocupado = false;
 
-  const guardar = () => {
-    try {
-      sessionStorage.setItem(GUARDADO, JSON.stringify(estado));
-    } catch {
-      // Sin almacenamiento, la conversación dura lo que dure la página.
-    }
-  };
+  const guardar = () => guardarEstado(estado);
   const anunciar = (texto: string) => {
     anuncio.textContent = '';
     requestAnimationFrame(() => (anuncio.textContent = texto));
@@ -301,6 +276,7 @@ export function iniciarChat(raiz: HTMLElement) {
           clave: estado.clave,
           idioma,
           pagina: window.location.pathname,
+          globo: estado.globo,
           ...(turnstile && { 'cf-turnstile-response': turnstile }),
         }),
       });
@@ -335,6 +311,7 @@ export function iniciarChat(raiz: HTMLElement) {
       pintarTexto(cuerpo, recibido);
       opiniones(caja, suyo);
       estado.mensajes.push(mio, suyo);
+      delete estado.globo;
       if (contacto) {
         estado.contacto = contacto;
         abrirContacto(contacto);
@@ -351,6 +328,7 @@ export function iniciarChat(raiz: HTMLElement) {
     } finally {
       ocupado = false;
       boton.disabled = false;
+      tomarGlobo();
     }
   };
 
@@ -362,12 +340,34 @@ export function iniciarChat(raiz: HTMLElement) {
 
   function pintar() {
     lista.replaceChildren();
-    pintarMensaje({ de: 'mei', v: textos.saludo });
+    // Si la persona llegó por un globito, su frase hace de saludo.
+    if (estado.mensajes[0]?.de !== 'mei') pintarMensaje({ de: 'mei', v: textos.saludo });
     estado.mensajes.forEach(pintarMensaje);
     if (estado.contacto) abrirContacto(estado.contacto);
-    ejemplos.hidden = estado.mensajes.length > 0;
-    nueva.hidden = estado.mensajes.length === 0;
+    const empezada = estado.mensajes.some((m) => m.de === 'tu');
+    ejemplos.hidden = empezada;
+    nueva.hidden = !empezada;
     alFinal();
+  }
+
+  // ─── Globito ────────────────────────────────────────────────
+  // El atajo flotante deja en #mei-chat cuál tocó la persona (data-globo) y lo que decía
+  // (data-globo-texto). Al servidor solo va lo primero: allá se busca la frase para Mei.
+
+  const contenedor = raiz.closest<HTMLElement>('#mei-chat') ?? raiz;
+  function tomarGlobo() {
+    const { globo, globoTexto } = contenedor.dataset;
+    if (!globo || !globoTexto || ocupado) return;
+    delete contenedor.dataset.globo;
+    delete contenedor.dataset.globoTexto;
+    // Con el formulario a medio llenar no se interrumpe.
+    if (estado.contacto) return;
+    // Uno sin contestar se reemplaza: no se acumulan.
+    if (estado.globo) estado.mensajes.pop();
+    estado.globo = globo;
+    estado.mensajes.push({ de: 'mei', v: globoTexto });
+    guardar();
+    pintar();
   }
 
   formulario.addEventListener('submit', (e) => {
@@ -398,15 +398,16 @@ export function iniciarChat(raiz: HTMLElement) {
   const observador = new IntersectionObserver((entradas) => {
     if (!entradas.some((e) => e.isIntersecting)) return;
     observador.disconnect();
-    void fetch('/api/mei')
-      .then((r) => r.json() as Promise<{ activa: boolean }>)
-      .catch(() => ({ activa: false }))
-      .then(({ activa }) => {
-        apagado.hidden = activa;
-        activo.hidden = !activa;
-        if (activa) pintar();
-        raiz.dataset.listo = '';
-      });
+    void meiActiva().then((activa) => {
+      apagado.hidden = activa;
+      activo.hidden = !activa;
+      if (activa) {
+        pintar();
+        tomarGlobo();
+        new MutationObserver(tomarGlobo).observe(contenedor, { attributeFilter: ['data-globo'] });
+      }
+      raiz.dataset.listo = '';
+    });
   });
   observador.observe(raiz);
 }

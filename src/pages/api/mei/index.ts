@@ -18,7 +18,8 @@ import {
   instruccionesVigentes,
 } from '../../../lib/db/mei';
 import { CAMPO_TURNSTILE, verificarTurnstile } from '../../../lib/formularios/turnstile';
-import { contextoDeLaVisita } from '../../../lib/mei/instrucciones';
+import { fraseDelGlobo, globosDe } from '../../../lib/mei/globos';
+import { avisoDelGlobo, contextoDeLaVisita } from '../../../lib/mei/instrucciones';
 import { crearFreno } from '../../../lib/mei/limites';
 import { nombreDePagina } from '../../../lib/mei/paginas';
 import { responder, type EventoMei } from '../../../lib/mei/responder';
@@ -43,6 +44,8 @@ const entrada = z.object({
     .regex(/^\/(?![/\\])/)
     .optional()
     .catch(undefined),
+  /** Cuál globito tocó la persona (ver globos.ts). */
+  globo: z.string().max(40).optional().catch(undefined),
   [CAMPO_TURNSTILE]: z.string().optional(),
 });
 
@@ -73,7 +76,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
   const datos = entrada.safeParse(await request.json().catch(() => null));
   if (!datos.success) return falla('formato', 400);
-  const { mensaje, clave, idioma, pagina } = datos.data;
+  const { mensaje, clave, idioma, pagina, globo } = datos.data;
 
   if (!mensajesPorVisitante.permitir(clientAddress)) return falla('demasiadas', 429);
 
@@ -119,6 +122,19 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Sin esperas entre la revisión y la marca: dos envíos a la vez no pasan los dos.
   if (ocupadas.has(conversacion.id)) return falla('ocupada', 409);
   ocupadas.add(conversacion.id);
+  const frase = globo ? fraseDelGlobo(globosDe(idioma), globo) : null;
+  const avisos = [
+    ...(claveNueva
+      ? [
+          contextoDeLaVisita({
+            pagina: nombreDePagina(pagina ?? '/'),
+            idioma,
+            fecha: new Date(),
+          }),
+        ]
+      : []),
+    ...(frase ? [avisoDelGlobo(frase)] : []),
+  ];
   const codificador = new TextEncoder();
   const cuerpo = new ReadableStream<Uint8Array>({
     async start(control) {
@@ -141,13 +157,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
           instrucciones,
           conversacion,
           texto: mensaje,
-          ...(claveNueva && {
-            contexto: contextoDeLaVisita({
-              pagina: nombreDePagina(pagina ?? '/'),
-              idioma,
-              fecha: new Date(),
-            }),
-          }),
+          ...(avisos.length > 0 && { contexto: avisos.join('\n') }),
           emitir,
         });
         emitir({
