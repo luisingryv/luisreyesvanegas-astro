@@ -30,6 +30,13 @@ describe('formato del chat', () => {
     ]);
   });
 
+  it('corrige el «Qte» que a veces escribe el modelo', () => {
+    expect(analizar('Sí.\n\n¿Qte gustaría resolver?')).toEqual([
+      { t: 'parrafo', trozos: [{ t: 'texto', v: 'Sí.' }] },
+      { t: 'parrafo', trozos: [{ t: 'texto', v: '¿Qué te gustaría resolver?' }] },
+    ]);
+  });
+
   it('un enlace a otro sitio se queda en texto', () => {
     expect(analizar('[clic](https://malo.example/x)')).toEqual([
       { t: 'parrafo', trozos: [{ t: 'texto', v: 'clic' }] },

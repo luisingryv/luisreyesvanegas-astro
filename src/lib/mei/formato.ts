@@ -25,6 +25,13 @@ export function enlacePermitido(href: string): boolean {
   );
 }
 
+/**
+ * A veces el modelo escribe «¿Qte gustaría…?» por «¿Qué te gustaría…?» (24 dic 2026: en la mayoría
+ * de las pruebas de una misma pregunta, y pedirle buena ortografía no lo evita). Se corrige en lo
+ * que se muestra y se guarda para leer; lo que vuelve a la API queda como Mei lo escribió.
+ */
+export const corregir = (texto: string) => texto.replace(/\bQte\b/g, 'Qué te');
+
 const MARCAS = /\*\*([^*\n]+)\*\*|\[([^\]\n]+)\]\(([^)\s]+)\)/g;
 
 function trozos(linea: string): Trozo[] {
@@ -49,7 +56,7 @@ export function analizar(texto: string): Parte[] {
     if (parrafo.length > 0) partes.push({ t: 'parrafo', trozos: trozos(parrafo.join('\n')) });
     parrafo = [];
   };
-  for (const linea of texto.replace(/\r/g, '').split('\n')) {
+  for (const linea of corregir(texto).replace(/\r/g, '').split('\n')) {
     const item = /^\s*(?:[-*•]|\d+[.)])\s+(.+)$/.exec(linea);
     if (item) {
       cerrar();

@@ -3,6 +3,8 @@
 // el CV (no está enlazado) ni nada que no se lea en una página pública.
 import { evoluteccUrl, whatsapp } from '../../config/site';
 import { localizedPath, type RouteKey } from '../../i18n/routes';
+import { getAgenda } from '../agenda';
+import { HORARIO } from '../agenda/horario';
 import {
   getBio,
   getCasos,
@@ -10,6 +12,7 @@ import {
   getPaginaAdopcionIa,
   getPaginaConsultoria,
   getPaginaHome,
+  getPaginaPrensa,
   getPaginaProductos,
   getPaginaProgramasAws,
   getPaginaSpeaker,
@@ -44,6 +47,7 @@ async function escribir(): Promise<string> {
     casos,
     speaker,
     eventos,
+    prensa,
   ] = await Promise.all([
     getBio(IDIOMA),
     getPaginaHome(IDIOMA),
@@ -57,6 +61,7 @@ async function escribir(): Promise<string> {
     getCasos(IDIOMA),
     getPaginaSpeaker(IDIOMA),
     getEventos(IDIOMA),
+    getPaginaPrensa(IDIOMA),
   ]);
   const trama = productos.portafolio.productos[0];
 
@@ -74,11 +79,18 @@ async function escribir(): Promise<string> {
     'Cómo trabaja:',
     ...consultoria.pasos.items.map((p) => `- ${p.titulo}: ${p.texto}`),
     'Formas de trabajar:',
+    // Un tramo con texto propio solo trae enlaces en su lista: no son parte de lo que incluye.
     ...consultoria.formas.tramos.map((f) => {
-      const incluye = f.items.map((i) => i.texto).join(', ');
-      return `- ${[`${f.titulo}, ${f.bajada.toLowerCase()}`, f.texto, incluye].filter(Boolean).join('. ')}.`;
+      const incluye = f.texto ?? `${f.items.map((i) => i.texto).join(', ')}.`;
+      return `- ${f.titulo}, ${f.bajada.toLowerCase()}. ${incluye}`;
     }),
     `Para agendar (${ruta('consultoria', 'agenda')}): ${consultoria.contacto.intereses.map((i) => i.texto).join('; ')}.`,
+    // Solo cuando la reserva está encendida: si no, el formulario no ofrece horas.
+    ...(getAgenda()
+      ? [
+          `La llamada gratis se reserva ahí mismo: lunes y viernes, de ${HORARIO.desde}:00 a ${HORARIO.hasta}:00, hora de Colombia. La persona elige la hora y la confirma desde su correo.`,
+        ]
+      : []),
     `${consultoria.noSoyParaTi.titulo}`,
     ...consultoria.noSoyParaTi.items.map((i) => `- ${i}`),
     'Preguntas frecuentes:',
@@ -102,6 +114,7 @@ async function escribir(): Promise<string> {
     `${adopcion.camino.taller.titulo}: ${adopcion.camino.taller.texto}`,
     'Preguntas frecuentes:',
     ...preguntas(adopcion.faq.items),
+    `Para empezar (${ruta('adopcionIa', 'contacto')}): ${adopcion.contacto.intereses.map((i) => i.quiero ?? i.texto).join(' ')}`,
     '',
     `## Programa MAP de AWS (${ruta('programasAws')})`,
     programas.hero.texto,
@@ -151,11 +164,16 @@ async function escribir(): Promise<string> {
     `Para invitarlo: ${ruta('speaker', 'invitar')}. Eventos recientes (todos en ${ruta('eventos')}):`,
     ...eventos.slice(0, 5).map((e) => `- ${e.evento} · ${e.cuando}`),
     '',
+    `## Prensa (${ruta('prensa')})`,
+    prensa.hero.texto,
+    `Fotos: ${prensa.fotos.texto}`,
+    ...(bio.largos[0] ? [`Bio corta, para usar tal cual: ${bio.largos[0].texto}`] : []),
+    `Para una nota (${ruta('prensa', 'contacto-prensa')}): ${prensa.contacto.texto}`,
+    '',
     '## Contacto y otras páginas',
     ...(whatsapp ? [`- WhatsApp: ${whatsapp.url}`] : []),
     `- Formulario de contacto: ${ruta('contacto')}`,
     `- Historia de Luis: ${ruta('sobreMi')}`,
-    `- Prensa: ${ruta('prensa')}`,
     `- Noticias de nube e IA, en español: ${ruta('noticias')}`,
     `- Política de datos personales: ${ruta('privacidad')}. Para conocer, corregir o borrar tus datos, el correo está en esa página.`,
   ].join('\n');

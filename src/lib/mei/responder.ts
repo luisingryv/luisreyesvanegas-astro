@@ -6,6 +6,7 @@ import type { ConversacionMei } from '../../../db/schema';
 import { MAX_TOKENS, MAX_VUELTAS } from '../../config/mei';
 import type { Db } from '../db/cliente';
 import { guardarMensaje, mensajesDe, sumarConsumo } from '../db/mei';
+import { corregir } from './formato';
 import { entradaContacto, entradaDuda, HERRAMIENTAS, type DatosContacto } from './herramientas';
 import { armarHistoria } from './historia';
 import { RESPALDO } from './textos';
@@ -42,7 +43,7 @@ function pedir(
   messages: Mensaje[],
   alEscribir: (texto: string) => void,
 ): Promise<Respuesta> {
-  // Haiku no tiene modelo de respaldo cuando sus filtros rechazan un mensaje; Opus y Sonnet, sí.
+  // Cuando los filtros rechazan un mensaje, no todos los modelos tienen uno de respaldo.
   const conRespaldo = !modelo.startsWith('claude-haiku');
   const stream = cliente.beta.messages.stream({
     model: modelo,
@@ -79,10 +80,7 @@ export function paraReenviar(contenido: Bloque[]): Bloque[] {
 }
 
 const textoDe = (contenido: Bloque[]) =>
-  contenido
-    .flatMap((b) => (b.type === 'text' ? [b.text] : []))
-    .join('')
-    .trim();
+  corregir(contenido.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('')).trim();
 
 /**
  * Lanza el error de la API si no hubo respuesta; el mensaje del visitante ya quedó guardado.
