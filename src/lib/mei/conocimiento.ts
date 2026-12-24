@@ -1,0 +1,171 @@
+// Lo que Mei sabe: solo textos aprobados y publicados en el sitio, tomados de las colecciones de
+// contenido (la misma idea de llms.txt). Si un texto del sitio cambia, Mei cambia con él. No entra
+// el CV (no está enlazado) ni nada que no se lea en una página pública.
+import { evoluteccUrl, whatsapp } from '../../config/site';
+import { localizedPath, type RouteKey } from '../../i18n/routes';
+import {
+  getBio,
+  getCasos,
+  getEventos,
+  getPaginaAdopcionIa,
+  getPaginaConsultoria,
+  getPaginaHome,
+  getPaginaProductos,
+  getPaginaProgramasAws,
+  getPaginaSpeaker,
+  getPrincipios,
+  getPuertas,
+  getServicio,
+} from '../content';
+
+const IDIOMA = 'es';
+const SERVICIOS = [
+  'sesion-de-arquitectura',
+  'optimizar-costos',
+  'escalar-infraestructura',
+  'retainers',
+] as const;
+
+const ruta = (r: RouteKey, ancla?: string) => localizedPath(IDIOMA, r, ancla);
+const preguntas = (lista: { pregunta: string; respuesta: string }[]) =>
+  lista.map((p) => `- ${p.pregunta} ${p.respuesta}`);
+
+async function escribir(): Promise<string> {
+  const [
+    bio,
+    home,
+    principios,
+    puertas,
+    consultoria,
+    servicios,
+    adopcion,
+    programas,
+    productos,
+    casos,
+    speaker,
+    eventos,
+  ] = await Promise.all([
+    getBio(IDIOMA),
+    getPaginaHome(IDIOMA),
+    getPrincipios(IDIOMA),
+    getPuertas(IDIOMA),
+    getPaginaConsultoria(IDIOMA),
+    Promise.all(SERVICIOS.map((id) => getServicio(id, IDIOMA))),
+    getPaginaAdopcionIa(IDIOMA),
+    getPaginaProgramasAws(IDIOMA),
+    getPaginaProductos(IDIOMA),
+    getCasos(IDIOMA),
+    getPaginaSpeaker(IDIOMA),
+    getEventos(IDIOMA),
+  ]);
+  const trama = productos.portafolio.productos[0];
+
+  return [
+    'Los textos vienen de las páginas del sitio y están en primera persona porque ahí habla Luis.',
+    '',
+    '## Quién es Luis',
+    bio.largos.at(-1)?.texto ?? home.hero.bajada,
+    ...principios.map((p) => `- ${p}`),
+    '',
+    `## Consultoría (${ruta('consultoria')})`,
+    consultoria.hero.texto,
+    'Siete formas de empezar:',
+    ...puertas.map((p) => `- ${p.etiqueta}: ${p.oferta} (${p.prueba})`),
+    'Cómo trabaja:',
+    ...consultoria.pasos.items.map((p) => `- ${p.titulo}: ${p.texto}`),
+    'Formas de trabajar:',
+    ...consultoria.formas.items.map((f) => `- ${f.nombre}: ${f.texto}`),
+    consultoria.formas.nota,
+    `Para agendar (${ruta('consultoria', 'agenda')}):`,
+    ...consultoria.agenda.opciones.map((o) => `- ${o.titulo}: ${o.texto}`),
+    `${consultoria.noSoyParaTi.titulo}`,
+    ...consultoria.noSoyParaTi.items.map((i) => `- ${i}`),
+    'Preguntas frecuentes:',
+    ...preguntas(consultoria.faq.items),
+    '',
+    ...servicios.flatMap((s) => [
+      `## ${s.titulo} (${ruta(s.ruta)})`,
+      s.hero.texto,
+      ...s.entregables.items.map((e) => `- ${e.titulo}: ${e.texto}`),
+      ...(s.proceso.nota ? [s.proceso.nota] : []),
+      s.empezar.texto,
+      ...preguntas(s.faq.items),
+      '',
+    ]),
+    `## Adopción de IA (${ruta('adopcionIa')})`,
+    adopcion.hero.texto,
+    `${adopcion.cuatroD.titulo}: ${adopcion.cuatroD.items.map((i) => i.nombre).join(', ')}.`,
+    'Lo que aprende el equipo:',
+    ...adopcion.temas.items.map((t) => `- ${t.nombre}: ${t.texto}`),
+    'Etapas:',
+    ...adopcion.etapas.items.map((e) => `- ${e.nombre}: ${e.texto}`),
+    adopcion.empezar.texto,
+    '',
+    `## Programa MAP de AWS (${ruta('programasAws')})`,
+    programas.hero.texto,
+    programas.idea.texto,
+    'Para quién es:',
+    ...programas.rutas.lista.map((r) => `- ${r.titulo}: ${r.texto} ${r.umbral}.`),
+    programas.rutas.nota,
+    'Antes de migrar:',
+    `- ${programas.inicio.assessment.titulo}: ${programas.inicio.assessment.texto} ${programas.inicio.assessment.sello}. ${programas.inicio.assessment.aplica}`,
+    `- ${programas.inicio.prueba.titulo}: ${programas.inicio.prueba.texto} ${programas.inicio.prueba.aplica}`,
+    `${programas.costo.titulo} Cubre:`,
+    ...programas.costo.cubre.map((c) => `- ${c}`),
+    'Va por aparte:',
+    ...programas.costo.aparte.map((a) => `- ${a}`),
+    programas.costo.aviso,
+    `${programas.nexa.nombre}: ${programas.nexa.texto}`,
+    ...preguntas(programas.faq.lista),
+    programas.evaluar.condiciones,
+    '',
+    `## Productos (${ruta('productos')})`,
+    ...(trama ? [`${trama.nombre} (${trama.estado.toLowerCase()}): ${trama.texto}`] : []),
+    productos.hero.texto,
+    ...productos.logros.lista.map((l) => `- ${l.metrica}: ${l.texto}`),
+    // Los productos de aliados, sin nombrar a sus dueños: eso solo va en la página de Productos.
+    ...productos.portafolio.productos
+      .slice(1)
+      .map((p) => `Producto de un aliado: ${p.nombre} (${p.estado.toLowerCase()}): ${p.texto}`),
+    `Demo: ${productos.caminos.empresas.texto}`,
+    `Inversionistas: ${productos.caminos.inversionistas.texto} ${productos.caminos.inversionistas.aviso}`,
+    '',
+    `## Casos (${ruta('casos')})`,
+    ...casos.map((c) => {
+      const cifras = c.pagina?.cifras.map((x) => `${x.metrica} ${x.texto}`).join(' ');
+      const donde = c.pagina ? ` (${ruta('casos')}/${c.id})` : '';
+      const metrica = c.tarjeta.metrica ? `${c.tarjeta.metrica}. ` : '';
+      return `- ${c.tarjeta.titulo}${donde}. ${metrica}${c.tarjeta.quien}.${c.pagina ? ` ${c.pagina.resumen} ${cifras}` : ''}`;
+    }),
+    '',
+    `## EvolutecC: desarrollo de software a la medida (${evoluteccUrl('mei')})`,
+    home.evolutecc.texto,
+    '',
+    `## Charlas (${ruta('speaker')})`,
+    speaker.hero.texto,
+    `Temáticas: ${[...speaker.tematicas.filaA, ...speaker.tematicas.filaB].join(', ')}.`,
+    ...speaker.formatos.lista.map((f) => `- ${f.nombre}: ${f.texto}`),
+    speaker.formatos.honorarios,
+    `Para invitarlo: ${ruta('speaker', 'invitar')}. Eventos recientes (todos en ${ruta('eventos')}):`,
+    ...eventos.slice(0, 5).map((e) => `- ${e.evento} · ${e.cuando}`),
+    '',
+    '## Contacto y otras páginas',
+    ...(whatsapp ? [`- WhatsApp: ${whatsapp.url}`] : []),
+    `- Formulario de contacto: ${ruta('contacto')}`,
+    `- Historia de Luis: ${ruta('sobreMi')}`,
+    `- Prensa: ${ruta('prensa')}`,
+    `- Noticias de nube e IA, en español: ${ruta('noticias')}`,
+    `- Política de datos personales: ${ruta('privacidad')}. Para conocer, corregir o borrar tus datos, el correo está en esa página.`,
+  ].join('\n');
+}
+
+let guardado: Promise<string> | undefined;
+
+/** Se arma una vez por proceso: el contenido no cambia hasta el siguiente despliegue. */
+export function conocimientoDelSitio(): Promise<string> {
+  guardado ??= escribir().catch((error: unknown) => {
+    guardado = undefined;
+    throw error;
+  });
+  return guardado;
+}

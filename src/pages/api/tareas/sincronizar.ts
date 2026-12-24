@@ -4,6 +4,7 @@ import type { APIRoute } from 'astro';
 import { TAREAS_TOKEN } from 'astro:env/server';
 import { timingSafeEqual } from 'node:crypto';
 import { getDb } from '../../../lib/db';
+import { borrarVencidas } from '../../../lib/mei/retencion';
 import { getIntegraciones } from '../../../lib/servicios';
 import { sincronizarPendientes } from '../../../lib/servicios/sincronizar';
 
@@ -21,8 +22,11 @@ export const POST: APIRoute = async ({ request }) => {
     return Response.json({ ok: false }, { status: 401 });
   }
   try {
-    const resumen = await sincronizarPendientes(getDb(), getIntegraciones());
-    return Response.json({ ok: true, ...resumen });
+    const db = getDb();
+    const resumen = await sincronizarPendientes(db, getIntegraciones());
+    // Las conversaciones con Mei que cumplieron el plazo de la política de datos.
+    const conversacionesBorradas = await borrarVencidas(db);
+    return Response.json({ ok: true, ...resumen, conversacionesBorradas });
   } catch (error) {
     console.error('[tareas] no se pudo sincronizar:', (error as Error).message);
     return Response.json({ ok: false }, { status: 503 });

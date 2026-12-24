@@ -41,6 +41,7 @@
     "i18n:faltantes": "node scripts/i18n/faltantes.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@astrojs/node": "^11.1.14",
     "@astrojs/react": "^7.1.9",
     "@tailwindcss/vite": "^4.3.5",
