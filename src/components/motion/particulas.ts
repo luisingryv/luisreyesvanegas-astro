@@ -1,6 +1,6 @@
-// Transición de partículas hacia la sección clara de Casos (Home): el night de la sección
+// Transición de partículas hacia la sección azul de Casos (Home): el night de la sección
 // anterior continúa en una franja de celdas que se deshacen con el scroll hasta dejar el
-// blanco. Al volver a subir se rearma. Sin JavaScript o con "reducir movimiento", el corte
+// azul profundo. Al volver a subir se rearma. Sin JavaScript o con "reducir movimiento", el corte
 // queda recto, como en el prototipo.
 import { isBelowFold, loadGsap, onceNearViewport, prefersReducedMotion } from './motion';
 
@@ -20,7 +20,7 @@ export function iniciarParticulas(canvas: HTMLCanvasElement) {
   let filas = 0;
   let progreso = 0;
 
-  // Cada celda se deshace en su umbral: primero las de abajo (más cerca del blanco).
+  // Cada celda se deshace en su umbral: primero las de abajo (más cerca del azul).
   const medir = () => {
     const r = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);

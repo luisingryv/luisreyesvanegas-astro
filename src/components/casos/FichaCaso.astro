@@ -11,7 +11,7 @@ interface Props {
 const { pagina, etiquetaFicha } = Astro.props;
 ---
 
-<Section tone="light" reveal aria-label={etiquetaFicha}>
+<Section tone="dark" reveal aria-label={etiquetaFicha}>
   <div class="flex flex-wrap items-start gap-12">
     <aside
       aria-label={etiquetaFicha}
@@ -19,8 +19,8 @@ const { pagina, etiquetaFicha } = Astro.props;
     >
       <dl>
         {pagina.ficha.map((dato) => (
-          <div class="flex flex-col gap-0.5 border-b border-blue-300 py-2.5 last:border-b-0">
-            <dt class="text-label font-bold text-blue-600 uppercase">{dato.clave}</dt>
+          <div class="flex flex-col gap-0.5 border-b border-line py-2.5 last:border-b-0">
+            <dt class="text-label font-bold text-meta uppercase">{dato.clave}</dt>
             <dd class="text-[15px]">{dato.valor}</dd>
           </div>
         ))}

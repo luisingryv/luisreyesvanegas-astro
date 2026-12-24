@@ -21,13 +21,13 @@ const {
 } = Astro.props;
 
 const variants = {
-  primary: 'border-transparent bg-primary text-on-primary hover:bg-primary-hover',
-  secondary: 'border-gray-700 text-ink hover:bg-surface-raised',
-  accent: 'border-accent text-link hover:bg-surface-raised',
-  // Relleno cyan con texto night: acción de un logro (XPRIZE).
-  highlight: 'border-transparent bg-accent text-night hover:bg-cyan-400',
-  // Borde y texto del color principal del tema ("Llamada de 20 min gratis").
-  outline: 'border-primary text-link hover:bg-surface-raised',
+  primary: 'boton-lleno border-transparent text-on-primary',
+  secondary: 'boton-linea border-gray-700 text-ink',
+  accent: 'boton-linea border-accent text-link',
+  // Relleno celeste con texto night: la acción principal de la página (WhatsApp) o de un logro.
+  highlight: 'boton-lleno boton-celeste border-transparent text-night',
+  // Borde azul y texto de enlace ("Llamada de 20 min gratis").
+  outline: 'boton-linea border-blue-400 text-link',
 } as const;
 
 const sizes = {
@@ -39,8 +39,7 @@ const sizes = {
 
 <a
   class:list={[
-    'inline-flex items-center justify-center rounded-pill border leading-none font-bold',
-    'transition-colors duration-150',
+    'boton inline-flex items-center justify-center rounded-pill border leading-none font-bold',
     variants[variant],
     sizes[size],
     className,

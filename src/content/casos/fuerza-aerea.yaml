@@ -4,8 +4,7 @@ cliente: 'Fuerza Aérea Colombiana'
 # Logo de TIVIT: el caso de la Fuerza Aérea se hizo con TIVIT; no hay logo de la Fuerza Aérea.
 logo: ../../assets/casos/tivit-almaviva_color.svg
 logoAlt: 'TIVIT'
-caja:
-  fondo: '#ffffff'
+logoClaro: ../../assets/clientes/tivit-almaviva_claro.svg
 tipo: 'evolutecc'
 temas:
   - 'migracion'

@@ -25,7 +25,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
   data-mision
 >
   <span class="mision-luz pointer-events-none absolute inset-0" aria-hidden="true"></span>
-  <span class="relative flex items-center justify-between gap-2 text-label font-bold text-blue-600 uppercase">
+  <span class="relative flex items-center justify-between gap-2 text-label font-bold text-meta uppercase">
     <span>{puerta.etiqueta}</span>
     <span>
       {dos(puerta.numero)} / {dos(total)}
@@ -33,7 +33,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
   </span>
   <h3 class="relative text-[22px] leading-[1.22] font-bold text-balance">{puerta.dolor}</h3>
   <p class="relative grow text-[15px] text-ink-muted">{puerta.oferta}</p>
-  <div class="relative grid gap-2.5 border-t border-blue-300 pt-3">
+  <div class="relative grid gap-2.5 border-t border-line pt-3">
     <Viz viz={puerta.viz} />
     <span class="justify-self-start rounded-sm bg-primary px-2.5 py-1.75 text-[12px] leading-tight font-bold text-on-primary">
       {puerta.prueba}

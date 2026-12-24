@@ -31,13 +31,7 @@ const t = getDictionary(lang);
 const servicio = await getServicio(id, lang);
 ---
 
-<Base
-  locale={lang}
-  title={servicio.titulo}
-  description={servicio.hero.texto}
-  route={servicio.ruta}
-  tema="light"
->
+<Base locale={lang} title={servicio.titulo} description={servicio.hero.texto} route={servicio.ruta}>
   <HeroServicio
     locale={lang}
     volver={{ texto: t.nav.consultoria, href: localizedPath(lang, 'consultoria') }}

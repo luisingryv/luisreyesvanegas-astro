@@ -311,7 +311,7 @@ export function BotonEnviar({ texto }: { texto: string }) {
       <div data-turnstile className="empty:hidden" />
       <button
         type="submit"
-        className="mt-1 rounded-pill bg-primary px-6 py-4 font-bold text-on-primary transition-colors hover:bg-primary-hover disabled:cursor-wait disabled:opacity-80"
+        className="boton boton-lleno mt-1 rounded-pill px-6 py-4 font-bold text-on-primary disabled:cursor-wait disabled:opacity-80"
       >
         {texto}
       </button>

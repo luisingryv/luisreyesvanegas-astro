@@ -17,22 +17,19 @@ interface Props {
 const { locale, caso, textos } = Astro.props;
 const Tag = caso.pagina ? 'a' : 'article';
 const temas = caso.temas.map((t) => textos.filtros.temas[t]).join(' · ');
-const logo = caso.caja?.logo ?? caso.logo;
+const logo = caso.logoClaro ?? caso.logo;
 ---
 
 <Tag
   href={caso.pagina ? `${localizedPath(locale, 'casos')}/${caso.id}` : undefined}
   class:list={[
-    'tarjeta group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-blue-200 bg-surface-raised text-ink',
+    'tarjeta group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-surface-raised text-ink',
     caso.pagina && 'enlazada',
   ]}
   data-cifra-protagonista
 >
   {logo && (
-    <div
-      class="caja grid aspect-[16/7] place-items-center border-b border-black/5 px-8"
-      style={`background: ${caso.caja?.fondo ?? '#ffffff'}`}
-    >
+    <div class="caja fondo-caja grid aspect-[16/7] place-items-center border-b border-hairline px-8">
       <Image
         src={logo}
         alt={caso.logoAlt ?? caso.cliente}
@@ -47,7 +44,7 @@ const logo = caso.caja?.logo ?? caso.logo;
       <span class="rounded-pill bg-primary px-2.25 py-1.25 text-label font-bold text-on-primary uppercase">
         {textos.filtros.tipos[caso.tipo]}
       </span>
-      <span class="rounded-pill border border-primary px-2.25 py-1.25 text-label font-bold tracking-normal text-blue-600">
+      <span class="rounded-pill border border-primary px-2.25 py-1.25 text-label font-bold tracking-normal text-meta">
         {temas}
       </span>
     </div>
@@ -84,7 +81,7 @@ const logo = caso.caja?.logo ?? caso.logo;
   .enlazada:focus-visible {
     border-color: var(--color-primary);
     transform: translateY(-3px);
-    box-shadow: 0 16px 36px color-mix(in oklab, var(--color-night) 12%, transparent);
+    box-shadow: 0 16px 36px color-mix(in oklab, var(--color-primary) 42%, transparent);
   }
   .enlazada:hover .logo,
   .enlazada:focus-visible .logo {

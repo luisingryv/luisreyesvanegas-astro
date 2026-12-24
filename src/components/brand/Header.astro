@@ -18,29 +18,20 @@ interface Props {
   minimo?: { texto: string; href: string };
   /** Botón de la derecha propio de la página (Eventos y Charlas, Prensa, Programas AWS). */
   cta?: { texto: string; href: string };
-  /** Fondo night con logo blanco, o blanco con logo azul en páginas claras. */
-  tema?: 'dark' | 'light';
   /** Enlace de cada idioma a esta misma página (lo calcula Base). */
   alternos?: Partial<Record<PublishedLocale, string>>;
 }
 
-const { locale, route, agendaLocal, tema = 'dark', minimo, cta, alternos } = Astro.props;
-const claro = tema === 'light';
+const { locale, route, agendaLocal, minimo, cta, alternos } = Astro.props;
 const t = getDictionary(locale);
 const ctaHref = minimo?.href ?? cta?.href ?? bookingUrl(locale, agendaLocal);
 const ctaTexto = minimo?.texto ?? cta?.texto ?? t.header.cta;
 ---
 
-<header
-  data-theme={claro ? undefined : 'dark'}
-  class:list={[
-    'relative border-b bg-surface text-ink',
-    claro ? 'border-blue-200' : 'border-hairline',
-  ]}
->
+<header data-theme="dark" class="relative border-b border-hairline bg-surface text-ink">
   <Container class="flex items-center justify-between gap-6 py-4">
     <a href={localizedPath(locale, 'home')} class="shrink-0">
-      <Logo alt={t.meta.siteName} version={claro ? 'color' : 'blanco'} />
+      <Logo alt={t.meta.siteName} version="blanco" />
     </a>
 
     {minimo ? (
@@ -75,12 +66,7 @@ const ctaTexto = minimo?.texto ?? cta?.texto ?? t.header.cta;
               <span class="absolute top-3 left-0 h-0.5 w-5 rounded-full bg-current transition-transform duration-300 ease-brand group-open:-translate-y-1.5 group-open:-rotate-45" />
             </span>
           </summary>
-          <div
-            class:list={[
-              'absolute inset-x-0 top-full z-40 border-b bg-surface',
-              claro ? 'border-blue-200' : 'border-hairline',
-            ]}
-          >
+          <div class="absolute inset-x-0 top-full z-40 border-b border-hairline bg-surface">
             <Container class="flex flex-col gap-6 py-6">
               <NavLinks locale={locale} current={route} orientation="vertical" />
               <LanguageSwitcher

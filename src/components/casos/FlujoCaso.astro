@@ -20,7 +20,7 @@ const cifra = (valor: number) => `${diagrama.prefijo}${formato.format(valor)}`;
 ---
 
 <figure
-  class="flujo @container grid gap-5 rounded-lg border border-blue-200 bg-surface p-[clamp(18px,3vw,36px)]"
+  class="flujo @container grid gap-5 rounded-lg border border-line bg-surface p-[clamp(18px,3vw,36px)]"
   data-flujo
   data-etapas={JSON.stringify({ prefijo: diagrama.prefijo, antes: diagrama.antes, despues })}
 >
@@ -40,7 +40,7 @@ const cifra = (valor: number) => `${diagrama.prefijo}${formato.format(valor)}`;
   </div>
 
   <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
-    <span class="basis-full text-label font-bold text-blue-600 uppercase">{diagrama.etiqueta}</span>
+    <span class="basis-full text-label font-bold text-meta uppercase">{diagrama.etiqueta}</span>
     <span
       class="text-[clamp(36px,5vw,56px)] leading-none font-bold tracking-[-0.02em] tabular-nums"
       data-cifra
@@ -138,7 +138,7 @@ const cifra = (valor: number) => `${diagrama.prefijo}${formato.format(valor)}`;
     inset: 50% 0 auto 0;
     height: 2px;
     margin-top: -1px;
-    background: var(--color-line-on-light);
+    background: var(--color-line);
   }
 
   .flujo-cable :global(.paquete) {
@@ -152,7 +152,7 @@ const cifra = (valor: number) => `${diagrama.prefijo}${formato.format(valor)}`;
   }
 
   .flujo-momento {
-    border: 1px solid var(--color-line-on-light);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-pill);
     padding: 8px 14px;
     font-size: 13px;

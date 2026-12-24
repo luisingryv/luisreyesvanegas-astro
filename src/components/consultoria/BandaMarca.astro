@@ -48,7 +48,7 @@ const conLogo = visual === 'logo3d';
     id={id}
     data-theme="dark"
     aria-labelledby={`${id}-titulo`}
-    class="banda-3d bg-surface py-[clamp(48px,6vw,88px)]"
+    class="banda-3d fondo-cierre bg-surface py-[clamp(48px,6vw,88px)]"
   >
     <Container
       data-reveal
@@ -138,25 +138,8 @@ const conLogo = visual === 'logo3d';
 )}
 
 <style>
-  /* Mismo fondo que el cierre de Sobre mí: night con resplandor azul detrás del logo. */
   .banda-3d {
     --color-link: var(--color-cyan-300);
-    background-image: radial-gradient(
-      120% 70% at 50% 85%,
-      var(--color-glow-core) 0%,
-      var(--color-glow-edge) 55%,
-      var(--color-night) 100%
-    );
-  }
-  @media (min-width: 48rem) {
-    .banda-3d {
-      background-image: radial-gradient(
-        90% 120% at 78% 50%,
-        var(--color-glow-core) 0%,
-        var(--color-glow-edge) 55%,
-        var(--color-night) 100%
-      );
-    }
   }
   @media print {
     .banda-3d :global([data-logo3d]) {

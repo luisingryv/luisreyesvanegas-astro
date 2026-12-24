@@ -11,7 +11,7 @@ interface Props {
 const { credenciales, noSoyParaTi } = Astro.props;
 ---
 
-<Section tone="light-raised" spacing="section" aria-labelledby="credenciales-titulo">
+<Section tone="dark-raised" spacing="section" aria-labelledby="credenciales-titulo">
   <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-10">
     <div class="flex min-w-0 flex-col gap-4">
       <Eyebrow>{credenciales.eyebrow}</Eyebrow>
@@ -20,7 +20,7 @@ const { credenciales, noSoyParaTi } = Astro.props;
       </h2>
       <ul class="flex flex-wrap gap-2">
         {credenciales.items.map((c) => (
-          <li class="rounded-pill border border-blue-300 bg-surface px-3.5 py-2.25 text-small font-bold">
+          <li class="rounded-pill border border-line bg-surface px-3.5 py-2.25 text-small font-bold">
             {c}
           </li>
         ))}
@@ -31,7 +31,7 @@ const { credenciales, noSoyParaTi } = Astro.props;
       <h2 class="text-heading font-bold">{noSoyParaTi.titulo}</h2>
       <ul class="flex flex-col gap-2.5 text-[17px]">
         {noSoyParaTi.items.map((item) => (
-          <li class="border-t border-blue-300 pt-2.5">{item}</li>
+          <li class="border-t border-line pt-2.5">{item}</li>
         ))}
       </ul>
     </div>

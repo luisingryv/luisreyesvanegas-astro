@@ -11,14 +11,14 @@ interface Props {
 const { content } = Astro.props;
 ---
 
-<Section tone="light" aria-labelledby="pasos-titulo">
+<Section tone="dark" aria-labelledby="pasos-titulo">
   <SectionHeader id="pasos-titulo" eyebrow={content.eyebrow} title={content.titulo} />
   <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4" data-pasos-linea>
     {content.items.map((paso) => (
       <li class="relative flex flex-col gap-2.5 pt-4">
-        <span class="absolute inset-x-0 top-0 h-0.75 bg-blue-200" aria-hidden="true" />
+        <span class="absolute inset-x-0 top-0 h-0.75 bg-line" aria-hidden="true" />
         <span
-          class="absolute inset-x-0 top-0 h-0.75 origin-left bg-primary"
+          class="absolute inset-x-0 top-0 h-0.75 origin-left bg-linear-to-r from-primary to-accent"
           aria-hidden="true"
           data-tramo
         />

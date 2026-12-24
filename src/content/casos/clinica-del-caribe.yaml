@@ -2,8 +2,7 @@
 orden: 3
 cliente: 'Clínica del Caribe'
 logo: ../../assets/casos/clinica-del-caribe_color.png
-caja:
-  fondo: '#ffffff'
+logoClaro: ../../assets/clientes/clinica-del-caribe_claro.png
 tipo: 'startup-producto'
 temas:
   - 'buenas-practicas'

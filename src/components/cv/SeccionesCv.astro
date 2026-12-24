@@ -32,22 +32,22 @@ const logros: Logro[] = textos.logros.lista.map((l, i) => ({
 }));
 ---
 
-<Section tone="light" class="py-[clamp(48px,6vw,80px)]!" aria-labelledby="logros-titulo" reveal>
+<Section tone="dark" class="py-[clamp(48px,6vw,80px)]!" aria-labelledby="logros-titulo" reveal>
   <div class="flex flex-col gap-6">
     <h2 id="logros-titulo" class={h2}>
       {textos.logros.titulo}
     </h2>
     <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-3.5" data-logros>
       {logros.map((logro) => (
-        <AchievementCard logro={logro} as="li" tono="claro" bloqueado={t.logros.bloqueado} />
+        <AchievementCard logro={logro} as="li" bloqueado={t.logros.bloqueado} />
       ))}
     </ol>
   </div>
 </Section>
 
 <Section
-  tone="light"
-  class="bg-blue-100! py-[clamp(48px,6vw,80px)]!"
+  tone="dark"
+  class="fondo-profundo py-[clamp(48px,6vw,80px)]!"
   aria-labelledby="experiencia-titulo"
   reveal
 >
@@ -57,8 +57,8 @@ const logros: Logro[] = textos.logros.lista.map((l, i) => ({
     </h2>
     <ol>
       {textos.experiencia.lista.map((puesto) => (
-        <li class="experiencia grid grid-cols-[minmax(110px,160px)_minmax(0,1fr)] gap-x-6 gap-y-2 border-t border-blue-300 py-5">
-          <span class="text-[14px] font-bold text-blue-600">{puesto.anios}</span>
+        <li class="experiencia grid grid-cols-[minmax(110px,160px)_minmax(0,1fr)] gap-x-6 gap-y-2 border-t border-line py-5">
+          <span class="text-[14px] font-bold text-meta">{puesto.anios}</span>
           <div class="flex min-w-0 flex-col gap-1">
             <h3 class="text-[18px] font-bold">{puesto.rol}</h3>
             <span class="text-[15px] font-bold text-link">{puesto.org}</span>
@@ -74,7 +74,7 @@ const logros: Logro[] = textos.logros.lista.map((l, i) => ({
   </div>
 </Section>
 
-<Section tone="light" class="py-[clamp(48px,6vw,80px)]!" aria-labelledby="stack-titulo">
+<Section tone="dark" class="py-[clamp(48px,6vw,80px)]!" aria-labelledby="stack-titulo">
   <div class="flex flex-col gap-12">
     <div class="flex flex-col gap-4">
       <h2 id="stack-titulo" class={h2}>
@@ -90,8 +90,8 @@ const logros: Logro[] = textos.logros.lista.map((l, i) => ({
 </Section>
 
 <Section
-  tone="light"
-  class="bg-blue-100! py-[clamp(48px,6vw,80px)]!"
+  tone="dark"
+  class="fondo-profundo py-[clamp(48px,6vw,80px)]!"
   aria-labelledby="comunidad-titulo"
   reveal
 >

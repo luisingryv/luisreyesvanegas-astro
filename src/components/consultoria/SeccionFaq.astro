@@ -13,7 +13,7 @@ interface Props {
 const { id, eyebrow, titulo, items } = Astro.props;
 ---
 
-<Section tone="light" aria-labelledby={id}>
+<Section tone="dark" aria-labelledby={id}>
   <SectionHeader id={id} eyebrow={eyebrow} title={titulo} />
   <ListaFaq items={items} />
 </Section>

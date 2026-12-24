@@ -29,7 +29,7 @@ const actual = documentos.find((d) => d.id === documento)!;
 const descripcion = `${t.legal.bajada.split('. ')[0]}.`;
 ---
 
-<Base locale={lang} title={actual.titulo} description={descripcion} route={documento} tema="light">
+<Base locale={lang} title={actual.titulo} description={descripcion} route={documento}>
   <section aria-labelledby="legal-titulo" class="bg-surface pt-hero-y pb-8">
     <Container class="max-w-225">
       <div class="flex flex-col gap-4.5">
@@ -71,7 +71,7 @@ const descripcion = `${t.legal.bajada.split('. ')[0]}.`;
     aria-label={actual.titulo}
     class:list={[
       'pb-[clamp(48px,6vw,80px)]',
-      documento === 'terminos' ? 'bg-blue-100 pt-[clamp(48px,6vw,80px)]' : 'bg-surface pt-6',
+      documento === 'terminos' ? 'fondo-profundo pt-[clamp(48px,6vw,80px)]' : 'bg-surface pt-6',
     ]}
   >
     <Container class="max-w-225">

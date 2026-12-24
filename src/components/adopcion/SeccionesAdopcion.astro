@@ -46,7 +46,7 @@ const { cuatroD, temas, etapas, prueba } = Astro.props.content;
   </ul>
 </Section>
 
-<Section tone="light" reveal aria-labelledby="etapas-titulo">
+<Section tone="dark" reveal aria-labelledby="etapas-titulo">
   <SectionHeader id="etapas-titulo" eyebrow={etapas.eyebrow} title={etapas.titulo} />
   <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
     {etapas.items.map((etapa) => (

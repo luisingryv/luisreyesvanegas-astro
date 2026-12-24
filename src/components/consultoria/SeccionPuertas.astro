@@ -14,7 +14,7 @@ interface Props {
 const { locale, content, puertas } = Astro.props;
 ---
 
-<Section tone="light" aria-labelledby="puertas-titulo">
+<Section tone="dark" aria-labelledby="puertas-titulo">
   <SectionHeader id="puertas-titulo" eyebrow={content.eyebrow} title={content.titulo} />
   <ul
     class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-4 [perspective:1000px]"

@@ -20,13 +20,7 @@ const t = getDictionary(lang);
 const [textos, casos] = await Promise.all([getPaginaCasos(lang), getCasos(lang)]);
 ---
 
-<Base
-  locale={lang}
-  title={t.pages.casos.title}
-  description={textos.hero.texto}
-  route="casos"
-  tema="light"
->
+<Base locale={lang} title={t.pages.casos.title} description={textos.hero.texto} route="casos">
   {/* Sin JavaScript los filtros no funcionan: se ocultan desde el <head>, sin mover nada. */}
   <noscript slot="head">
     <style is:inline>
@@ -36,7 +30,7 @@ const [textos, casos] = await Promise.all([getPaginaCasos(lang), getCasos(lang)]
     </style>
   </noscript>
   <Section
-    tone="light"
+    tone="dark"
     spacing="hero"
     class="pb-[clamp(32px,4vw,48px)]!"
     aria-labelledby="casos-titulo"

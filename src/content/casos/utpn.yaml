@@ -2,8 +2,7 @@
 orden: 4
 cliente: 'UTPN / KMA'
 logo: ../../assets/casos/utpn_color.svg
-caja:
-  fondo: '#ffffff'
+logoClaro: ../../assets/clientes/utpn_claro.svg
 tipo: 'consultoria-propia'
 temas:
   - 'costos'

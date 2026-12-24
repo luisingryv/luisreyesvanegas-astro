@@ -341,13 +341,8 @@ const casos = defineCollection({
         logo: image().optional(),
         /** Texto alternativo si el logo no es el del cliente (Fuerza Aérea usa el de TIVIT). */
         logoAlt: z.string().min(1).optional(),
-        /**
-         * Caja del logo en la tarjeta del índice (Luis, 22 nov 2026): el color que favorece al logo y,
-         * si hace falta, otra versión del logo para ese fondo (por ejemplo, la blanca sobre su color).
-         */
-        caja: z
-          .object({ fondo: z.string().regex(/^#[0-9a-f]{6}$/i), logo: image().optional() })
-          .optional(),
+        /** Versión blanca o clara del logo: el sitio es oscuro (Luis, 24 dic 2026). */
+        logoClaro: image().optional(),
         tipo: z.enum(TIPOS_CASO),
         temas: z.array(z.enum(TEMAS_CASO)).min(1),
         /** Permiso de publicación del cliente (o caso propio). Sin permiso, no se publica. */
