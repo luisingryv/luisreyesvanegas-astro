@@ -11,6 +11,16 @@ export function formatoDeLaPagina(): Intl.NumberFormat {
 export const prefersReducedMotion = (): boolean =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Se pregunta antes de descargar Three.js: sin WebGL quedan los dibujos planos. */
+export function hayWebGL(): boolean {
+  try {
+    const canvas = document.createElement('canvas');
+    return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
 export const isBelowFold = (el: Element, ratio = 1): boolean =>
   el.getBoundingClientRect().top > window.innerHeight * ratio;
 

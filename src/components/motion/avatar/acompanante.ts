@@ -1,12 +1,13 @@
 // El avatar que acompaña cada página (24 dic 2026): una sola figura en 3D. Vive en el atajo de
 // contacto, saluda al entrar y, cuando se ve un puesto de la página (data-puesto), salta a él.
 // Three.js se descarga cuando la página ya cargó y el navegador está libre, para no retrasar el
-// contenido. Sin WebGL o con ahorro de datos, se quedan los dibujos planos.
+// contenido. Sin WebGL, con ahorro de datos o con movimiento reducido (si la página no tiene más
+// puestos que el atajo), se quedan los dibujos planos.
 import type { Avatar } from './figura';
 import type { NombreColor, NombreForma } from './formas';
 import type { NombreGesto } from './gestos';
 import type { EstadoAvatar } from './pose';
-import { prefersReducedMotion } from '../motion';
+import { hayWebGL, prefersReducedMotion } from '../motion';
 
 export interface Aspecto {
   forma: NombreForma;
@@ -41,8 +42,11 @@ export class Acompanante {
 
   constructor() {
     const conexion = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if ((!this.atajo && this.puestos.length === 0) || conexion?.saveData) return;
-    const cargar = () => void this.cargar();
+    const soloAtajo = this.puestos.length === 0;
+    if (conexion?.saveData || (soloAtajo && (!this.atajo || prefersReducedMotion()))) return;
+    const cargar = () => {
+      if (hayWebGL()) void this.cargar();
+    };
     const libre = () =>
       'requestIdleCallback' in window
         ? requestIdleCallback(cargar, { timeout: 1500 })

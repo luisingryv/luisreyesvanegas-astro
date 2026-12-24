@@ -71,17 +71,8 @@ const { etiqueta, caras, class: className } = Astro.props;
 </style>
 
 <script>
-  import { onceNearViewport, prefersReducedMotion } from './motion';
+  import { hayWebGL, onceNearViewport, prefersReducedMotion } from './motion';
   import type { CarasMedalla } from './medalla3d/scene';
-
-  const hayWebGL = () => {
-    try {
-      const canvas = document.createElement('canvas');
-      return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'));
-    } catch {
-      return false;
-    }
-  };
 
   // Armar la escena de Three.js ocupa el hilo principal. En escritorio se hace cuando el navegador
   // queda libre; en pantallas táctiles, después de la primera interacción, para que la carga de

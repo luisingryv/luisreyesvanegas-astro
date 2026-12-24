@@ -74,22 +74,13 @@ const { class: className, assemble = true, sizes = '(min-width: 768px) 40vw, 80v
 </style>
 
 <script>
-  import { onceNearViewport, prefersReducedMotion } from './motion';
-
-  const hasWebGL = () => {
-    try {
-      const canvas = document.createElement('canvas');
-      return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'));
-    } catch {
-      return false;
-    }
-  };
+  import { hayWebGL, onceNearViewport, prefersReducedMotion } from './motion';
 
   for (const host of document.querySelectorAll<HTMLElement>('[data-logo3d]')) {
     if (prefersReducedMotion()) continue;
     onceNearViewport(host, () => {
       // Sin WebGL no se descarga Three.js: queda el render estático.
-      if (!hasWebGL()) return;
+      if (!hayWebGL()) return;
       import('./logo3d/scene')
         .then(({ mountLogo3D }) =>
           mountLogo3D(host, { assemble: host.dataset.assemble !== 'false' }),
