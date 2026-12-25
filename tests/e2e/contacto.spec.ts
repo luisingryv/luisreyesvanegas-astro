@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { datosLegales } from '../../src/config/legal';
 
 const PAGE = '/es/contacto';
 const WCAG_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -83,7 +84,7 @@ test.describe('Legal y tareas', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Política de tratamiento de datos personales',
     );
-    await expect(page.getByText('Vigente desde 20 de noviembre de 2026.')).toBeVisible();
+    await expect(page.getByText(`Vigente desde ${datosLegales.vigencia}.`)).toBeVisible();
     await expect(
       page.getByText(/persona natural, con domicilio en Barranquilla, Colombia/),
     ).toBeVisible();

@@ -1,5 +1,6 @@
 # Política de tratamiento de datos personales (prototipo aprobado, Legal). Sin las menciones a
 # analítica y datos de navegación ni el documento de identidad (Luis, 20 nov 2026). {clave}: dato de src/config/legal.ts.
+# El chat con Mei entró el 24 dic 2026 con textos aprobados por Luis.
 orden: 1
 eyebrow:
   es: 'Legal'
@@ -27,25 +28,25 @@ secciones:
       en: 'What data we collect and why'
       pt: 'Quais dados coletamos e para quê'
     texto:
-      es: 'Los que nos das en los formularios de contacto, agenda, charlas e información de productos, y por WhatsApp, para responderte, agendar sesiones, evaluar invitaciones y enviarte la información que pediste.'
-      en: 'The data you give us in the contact, booking, talks and product information forms, and on WhatsApp, to reply to you, book sessions, evaluate invitations and send you the information you requested.'
-      pt: 'Os que você nos fornece nos formulários de contato, agenda, palestras e informações de produtos, e pelo WhatsApp, para responder, agendar sessões, avaliar convites e enviar as informações que você pediu.'
+      es: 'Los que nos das en los formularios de contacto, agenda, charlas e información de productos, y por WhatsApp, para responderte, agendar sesiones, evaluar invitaciones y enviarte la información que pediste. También guardamos lo que escribes en el chat con Mei, la asistente de inteligencia artificial del sitio, para responderte, revisar y mejorar sus respuestas y prevenir abusos. Mei puede equivocarse y no toma decisiones sobre ti. No escribas contraseñas ni datos sensibles.'
+      en: 'The data you give us in the contact, booking, talks and product information forms, and on WhatsApp, to reply to you, book sessions, evaluate invitations and send you the information you requested. We also save what you write in the chat with Mei, the site’s artificial intelligence assistant, to reply to you, review and improve her answers and prevent abuse. Mei can make mistakes and does not make decisions about you. Do not share passwords or sensitive data.'
+      pt: 'Os que você nos fornece nos formulários de contato, agenda, palestras e informações de produtos, e pelo WhatsApp, para responder, agendar sessões, avaliar convites e enviar as informações que você pediu. Também guardamos o que você escreve no chat com a Mei, a assistente de inteligência artificial do site, para responder, revisar e melhorar as respostas dela e prevenir abusos. A Mei pode errar e não toma decisões sobre você. Não escreva senhas nem dados sensíveis.'
   - titulo:
       es: 'Autorización'
       en: 'Authorization'
       pt: 'Autorização'
     texto:
-      es: 'Cada formulario te pide aceptar esta política antes de enviarlo. Guardamos prueba de esa autorización.'
-      en: 'Every form asks you to accept this policy before sending it. We keep proof of that authorization.'
-      pt: 'Cada formulário pede que você aceite esta política antes de enviá-lo. Guardamos prova dessa autorização.'
+      es: 'Cada formulario te pide aceptar esta política antes de enviarlo. Guardamos prueba de esa autorización. Antes de escribirle a Mei ves un aviso con el enlace a esta política. Tus datos de contacto solo nos llegan si llenas su formulario y aceptas la política.'
+      en: 'Every form asks you to accept this policy before sending it. We keep proof of that authorization. Before you write to Mei you see a notice with a link to this policy. We only receive your contact details if you fill in her form and accept the policy.'
+      pt: 'Cada formulário pede que você aceite esta política antes de enviá-lo. Guardamos prova dessa autorização. Antes de escrever para a Mei, você vê um aviso com o link para esta política. Seus dados de contato só chegam até nós se você preencher o formulário dela e aceitar a política.'
   - titulo:
       es: 'Quién más accede'
       en: 'Who else has access'
       pt: 'Quem mais tem acesso'
     texto:
-      es: 'Proveedores que operan el sitio por cuenta nuestra (alojamiento, agenda, CRM y mensajería), solo con lo necesario. No vendemos tus datos.'
-      en: 'Providers that operate the site on our behalf (hosting, booking, CRM and messaging), only with what is necessary. We do not sell your data.'
-      pt: 'Fornecedores que operam o site em nosso nome (hospedagem, agenda, CRM e mensagens), apenas com o necessário. Não vendemos seus dados.'
+      es: 'Proveedores que operan el sitio por cuenta nuestra (alojamiento, agenda, CRM, mensajería e inteligencia artificial), solo con lo necesario. No vendemos tus datos.'
+      en: 'Providers that operate the site on our behalf (hosting, booking, CRM, messaging and artificial intelligence), only with what is necessary. We do not sell your data.'
+      pt: 'Fornecedores que operam o site em nosso nome (hospedagem, agenda, CRM, mensagens e inteligência artificial), apenas com o necessário. Não vendemos seus dados.'
   - titulo:
       es: 'Datos fuera de Colombia'
       en: 'Data outside Colombia'
@@ -75,9 +76,9 @@ secciones:
       en: 'How long we keep it'
       pt: 'Por quanto tempo guardamos'
     texto:
-      es: 'Mientras sean necesarios para la finalidad y, sin relación activa, hasta {conservacion} desde el último contacto, salvo obligación legal.'
-      en: 'As long as it is needed for its purpose and, without an active relationship, up to {conservacion} from the last contact, unless the law requires otherwise.'
-      pt: 'Enquanto forem necessários para a finalidade e, sem relação ativa, até {conservacion} desde o último contato, salvo obrigação legal.'
+      es: 'Mientras sean necesarios para la finalidad y, sin relación activa, hasta {conservacion} desde el último contacto, salvo obligación legal. Las conversaciones con Mei se borran cuando cumplen 24 meses sin actividad, o antes si nos lo pides.'
+      en: 'As long as it is needed for its purpose and, without an active relationship, up to {conservacion} from the last contact, unless the law requires otherwise. Conversations with Mei are deleted after 24 months without activity, or earlier if you ask us to.'
+      pt: 'Enquanto forem necessários para a finalidade e, sem relação ativa, até {conservacion} desde o último contato, salvo obrigação legal. As conversas com a Mei são apagadas após 24 meses sem atividade, ou antes, se você pedir.'
   - titulo:
       es: 'Seguridad'
       en: 'Security'
