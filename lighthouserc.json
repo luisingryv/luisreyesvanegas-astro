@@ -1,8 +1,8 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "HOST=127.0.0.1 PORT=4399 node dist/server/entry.mjs",
-      "startServerReadyPattern": "Server listening",
+      "startServerCommand": "node scripts/calidad/servir-comprimido.mjs",
+      "startServerReadyPattern": "Sitio comprimido",
       "url": [
         "http://127.0.0.1:4399/es",
         "http://127.0.0.1:4399/en",
