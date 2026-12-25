@@ -1,7 +1,7 @@
 // Aplica las migraciones pendientes de db/migraciones. Corre con Node 22 (tipos borrables):
 //   pnpm db:migrate               → usa DATABASE_URL
 //   pnpm db:migrate -- --pruebas  → usa DATABASE_URL_TEST
-// En Hostinger se ejecuta al desplegar, después de pnpm build.
+// Hostinger no las corre al desplegar (solo hace pnpm build): se aplican aparte, antes de publicar.
 import { drizzle } from 'drizzle-orm/mysql2';
 import { migrate } from 'drizzle-orm/mysql2/migrator';
 import { fileURLToPath } from 'node:url';

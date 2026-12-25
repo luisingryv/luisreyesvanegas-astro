@@ -79,4 +79,6 @@ jobs:
             playwright-report/
             test-results/
             .lighthouseci/
+          # .lighthouseci empieza con punto: sin esto no se guarda.
+          include-hidden-files: true
           retention-days: 14
