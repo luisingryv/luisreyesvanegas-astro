@@ -1,9 +1,11 @@
 // "Empezamos por las personas" (24 dic 2026): una sala en la maqueta. Taller, prueba con un equipo,
-// conectado a los sistemas y más avatares. Avanza sola la primera vez que se ve.
+// conectado a los sistemas y más avatares. Avanza con el desplazamiento; en pantallas bajas, donde la
+// sección no se queda fija, avanza sola la primera vez que se ve.
 import type { Aspecto } from '../avatar/acompanante';
 import { COLORES, contorno, type NombreColor, type NombreForma } from '../avatar/formas';
 import { Maqueta, type Colocada, type Escena, type Linea, type Pieza } from '../maqueta/maqueta';
 import { prefersReducedMotion } from '../motion';
+import { deEtapa, enEtapas, recorrer } from '../recorrido';
 
 interface Datos {
   rotulos: string[];
@@ -170,11 +172,13 @@ export function iniciarCamino() {
   let visto = false;
   let reloj: ReturnType<typeof setTimeout> | undefined;
 
-  const ir = (n: number) => {
+  const marcar = (n: number) =>
     etapas.forEach((li, i) => {
       li.toggleAttribute('data-actual', i === n);
       li.toggleAttribute('data-hecha', i <= n);
     });
+  const ir = (n: number) => {
+    marcar(n);
     maqueta.reproducir(n, 0, 1000 + 250 * Math.abs(n - maqueta.t));
   };
   const avanzar = (n: number) => {
@@ -193,14 +197,26 @@ export function iniciarCamino() {
       piso: 0.5,
       rapidez: 8,
       alVer: () => {
-        if (visto) return;
+        if (visto || recorrido?.fijo()) return;
         visto = true;
         if (!prefersReducedMotion()) avanzar(1);
       },
     },
   );
+  const recorrido = recorrer(seccion, (k) => {
+    if (k === null) return;
+    clearTimeout(reloj);
+    maqueta.parar();
+    const t = enEtapas(k, etapas.length);
+    maqueta.poner(0, t);
+    marcar(Math.round(t));
+  });
   etapas.forEach((li, i) =>
     li.querySelector('button')!.addEventListener('click', () => {
+      if (recorrido?.fijo()) {
+        recorrido.irA(deEtapa(i, etapas.length));
+        return;
+      }
       clearTimeout(reloj);
       visto = true;
       ir(i);

@@ -1,9 +1,12 @@
 ---
 // "Así trabaja con tu equipo": una conversación de principio a fin (escucha, consulta, responde,
-// pide permiso y registra). Sin JavaScript se lee completa con el primer ejemplo; con JavaScript
-// (motion/adopcion/ronda.ts) se cambia de área, corre paso a paso y la persona decide el permiso.
+// pide permiso y registra). La sección se queda fija mientras el desplazamiento recorre los cinco
+// pasos (Luis, 24 dic 2026: no se va hasta terminar); donde no cabe la lista completa se ve un paso
+// a la vez. Sin JavaScript se lee completa con el primer ejemplo; con JavaScript
+// (motion/adopcion/ronda.ts) se cambia de área y la persona decide el permiso.
 import PuestoAvatar from './PuestoAvatar.astro';
-import Section from '../brand/Section.astro';
+import Container from '../brand/Container.astro';
+import Recorrido from '../motion/Recorrido.astro';
 import type { PaginaAdopcionIa } from '../../lib/content';
 
 interface Props {
@@ -22,96 +25,112 @@ const datos = {
 };
 ---
 
-<Section
-  tone="dark"
+<section
   id="trabaja"
-  class="seccion-ronda"
+  class="bg-surface"
+  data-theme="dark"
   aria-labelledby="trabaja-titulo"
   data-ronda={JSON.stringify(datos)}
 >
-  <div class="grid items-center gap-x-[clamp(24px,4vw,72px)] gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
-    <div class="min-w-0">
-      <h2 id="trabaja-titulo" class="text-heading-lg font-bold text-balance">
-        {content.titulo}
-      </h2>
-      <div class="opciones-pildora solo-js mt-5" role="group" aria-label={content.areas}>
-        {casos.map((c, i) => (
-          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-caso={i}>
-            {c.area}
-          </button>
-        ))}
-      </div>
-      <PuestoAvatar nombre="trabaja" class="mx-auto w-full max-w-[400px]" />
-    </div>
-    <ol class="ronda">
-      <li>
-        <div>
-          <h3>{pasos.escucha.titulo}</h3>
-          <p>{pasos.escucha.texto}</p>
-        </div>
-        <p class="burbuja burbuja-tuya" data-pregunta>
-          {caso.pregunta}
-        </p>
-      </li>
-      <li>
-        <div>
-          <h3>{pasos.consulta.titulo}</h3>
-          <p>{pasos.consulta.texto}</p>
-        </div>
-        <ul class="documentos" data-documentos>
-          {caso.documentos.map((d) => (
-            <li>{d}</li>
+  <Recorrido pantallas={4} class="ronda-fijo">
+    <Container class="ronda-rejilla">
+      <div class="ronda-lado">
+        <h2 id="trabaja-titulo" class="text-heading-lg font-bold text-balance">
+          {content.titulo}
+        </h2>
+        <div class="opciones-pildora ronda-areas solo-js" role="group" aria-label={content.areas}>
+          {casos.map((c, i) => (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-caso={i}>
+              {c.area}
+            </button>
           ))}
-        </ul>
-      </li>
-      <li>
-        <div>
-          <h3>{pasos.responde.titulo}</h3>
-          <p>{pasos.responde.texto}</p>
         </div>
-        <p class="burbuja">
-          <span data-respuesta>{caso.respuesta}</span>
-          <small data-fuente>
-            {content.fuente} {caso.documentos[caso.fuente]}
-          </small>
-        </p>
-      </li>
-      <li>
-        <div>
-          <h3>{pasos.permiso.titulo}</h3>
-          <p>{pasos.permiso.texto}</p>
-        </div>
-        <div class="permiso" data-permiso>
-          <b data-pide>{caso.permiso}</b>
-          <span class="solo-js flex gap-2">
-            <button type="button" class="boton boton-lleno" data-si>
-              {content.autorizar}
-            </button>
-            <button type="button" class="boton boton-linea" data-no>
-              {content.ahoraNo}
-            </button>
-          </span>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>{pasos.registra.titulo}</h3>
-          <p>{pasos.registra.texto}</p>
-        </div>
-        <p aria-live="polite" data-registro>
-          {content.pendiente}
-        </p>
-      </li>
-    </ol>
-    <p class="text-small text-ink-muted lg:col-span-2">{content.nota}</p>
-  </div>
-</Section>
+        <PuestoAvatar nombre="trabaja" />
+      </div>
+      <ol class="ronda">
+        <li>
+          <div>
+            <h3>{pasos.escucha.titulo}</h3>
+            <p>{pasos.escucha.texto}</p>
+          </div>
+          <p class="burbuja burbuja-tuya" data-pregunta>
+            {caso.pregunta}
+          </p>
+        </li>
+        <li>
+          <div>
+            <h3>{pasos.consulta.titulo}</h3>
+            <p>{pasos.consulta.texto}</p>
+          </div>
+          <ul class="documentos" data-documentos>
+            {caso.documentos.map((d) => (
+              <li>{d}</li>
+            ))}
+          </ul>
+        </li>
+        <li>
+          <div>
+            <h3>{pasos.responde.titulo}</h3>
+            <p>{pasos.responde.texto}</p>
+          </div>
+          <p class="burbuja">
+            <span data-respuesta>{caso.respuesta}</span>
+            <small data-fuente>
+              {content.fuente} {caso.documentos[caso.fuente]}
+            </small>
+          </p>
+        </li>
+        <li>
+          <div>
+            <h3>{pasos.permiso.titulo}</h3>
+            <p>{pasos.permiso.texto}</p>
+          </div>
+          <div class="permiso" data-permiso>
+            <b data-pide>{caso.permiso}</b>
+            <span class="solo-js flex gap-2">
+              <button type="button" class="boton boton-lleno" data-si>
+                {content.autorizar}
+              </button>
+              <button type="button" class="boton boton-linea" data-no>
+                {content.ahoraNo}
+              </button>
+            </span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>{pasos.registra.titulo}</h3>
+            <p>{pasos.registra.texto}</p>
+          </div>
+          <p aria-live="polite" data-registro>
+            {content.pendiente}
+          </p>
+        </li>
+      </ol>
+      <p class="ronda-nota text-small text-ink-muted">{content.nota}</p>
+    </Container>
+  </Recorrido>
+</section>
 
 <style is:global>
-  .seccion-ronda {
-    background:
-      linear-gradient(var(--color-night), transparent 24% 74%, var(--color-night)),
-      radial-gradient(36% 46% at 20% 62%, var(--color-blue-700), transparent), var(--color-night);
+  .ronda-fijo {
+    background: radial-gradient(36% 46% at 20% 58%, var(--color-blue-700), transparent);
+  }
+  .ronda-rejilla {
+    display: grid;
+    gap: 2rem clamp(24px, 4vw, 72px);
+    align-items: center;
+    padding-block: var(--spacing-section-y);
+  }
+  .ronda-lado {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+  .ronda-lado .puesto {
+    justify-self: center;
+    width: 100%;
+    max-width: 400px;
   }
   .ronda {
     display: grid;
@@ -170,6 +189,7 @@ const datos = {
   .ronda > li[data-falta] > :nth-child(2) {
     opacity: 0.2;
     transform: translateY(8px);
+    pointer-events: none;
   }
   .ronda > li[data-falta]::before {
     background: var(--color-panel-borde);
@@ -274,6 +294,96 @@ const datos = {
     .ronda > li:not(:last-child)::after {
       top: 2.7rem;
       height: calc(100% - 1.7rem);
+    }
+  }
+  @media (min-width: 64rem) {
+    .ronda-rejilla {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    }
+    .ronda-nota {
+      grid-column: 1 / -1;
+    }
+  }
+  /* Fija: ocupa la pantalla. Abajo, la nota queda a la altura del atajo de contacto. */
+  @media (min-height: 37.501rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .ronda-rejilla {
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: clamp(8px, 1.6vh, 20px) clamp(24px, 4vw, 72px);
+      box-sizing: border-box;
+      height: 100%;
+      max-width: calc(var(--width-container) + var(--spacing-gutter) * 2);
+      padding-block: clamp(20px, 4vh, 52px) 0;
+    }
+    .ronda-lado {
+      grid-template-rows: auto auto minmax(0, 1fr);
+      height: 100%;
+      min-height: 0;
+    }
+    .ronda-lado .puesto {
+      align-self: center;
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      max-height: 400px;
+    }
+    .ronda-nota {
+      display: flex;
+      align-items: center;
+      min-height: 72px;
+      padding-right: 9rem;
+    }
+  }
+  @media (min-width: 80rem) and (min-height: 37.501rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .ronda > li {
+      min-height: 0;
+      padding-block: clamp(4px, 2.4vh - 10px, 20px);
+    }
+  }
+  /* Un paso a la vez, con el avance arriba. */
+  @media (max-width: 79.99rem) and (min-height: 37.501rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .opciones-pildora.ronda-areas {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(var(--spacing-gutter) * -1);
+      padding-inline: var(--spacing-gutter);
+      scrollbar-width: none;
+    }
+    .ronda-areas > button {
+      flex: none;
+    }
+    .ronda {
+      row-gap: 1.25rem;
+    }
+    .ronda::before {
+      content: '';
+      height: 4px;
+      background: linear-gradient(
+        90deg,
+        var(--color-accent) calc(var(--avance, 0.2) * 100%),
+        var(--color-panel-borde) 0
+      );
+      mask: linear-gradient(90deg, black calc(100% - 8px), transparent 0) 0 0 /
+        calc((100% + 8px) / 5) 100%;
+    }
+    .ronda > li {
+      grid-area: 2 / 1;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 0.875rem;
+      padding: 0;
+      transition:
+        opacity 0.35s ease,
+        transform 0.5s var(--ease-brand);
+    }
+    .ronda > li::before,
+    .ronda > li::after {
+      display: none;
+    }
+    .ronda:has([data-ahora]) > li:not([data-ahora]),
+    .ronda:not(:has([data-ahora])) > li:not(:first-child) {
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,35 @@
+---
+// Tramo que se queda fijo en la pantalla mientras el desplazamiento lo recorre (Luis, 24 dic 2026:
+// no se va hasta terminar). `pantallas` es su largo total. Con reducir movimiento, sin JavaScript o
+// en pantallas bajas es un bloque normal. El avance lo lleva motion/recorrido.ts.
+interface Props {
+  pantallas: number;
+  class?: string;
+}
+
+const { pantallas, class: className } = Astro.props;
+---
+
+<div class="recorrido" style={`--pantallas:${pantallas}`} data-recorrido>
+  <div class:list={['recorrido-fijo', className]} data-fijo>
+    <slot />
+  </div>
+</div>
+
+<style is:global>
+  .recorrido-fijo {
+    overflow-x: clip;
+  }
+  /* La misma condición la usan los bloques que van adentro. */
+  @media (min-height: 37.501rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .recorrido {
+      height: calc(var(--pantallas) * 100vh);
+    }
+    .recorrido-fijo {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      max-height: 1000px;
+    }
+  }
+</style>

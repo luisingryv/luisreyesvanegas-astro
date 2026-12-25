@@ -1,7 +1,9 @@
-// "Así trabaja con tu equipo" (24 dic 2026): corre la conversación paso a paso la primera vez que
-// el avatar llega, y otra vez al cambiar de área. En el permiso se detiene: decide la persona.
+// "Así trabaja con tu equipo" (24 dic 2026): el desplazamiento recorre la conversación paso a paso
+// y la sección no se va hasta terminar. En pantallas bajas, donde no se queda fija, corre sola la
+// primera vez que el avatar llega y se detiene en el permiso. Siempre decide la persona.
 import type { Acompanante } from '../avatar/acompanante';
 import { prefersReducedMotion } from '../motion';
+import { recorrer } from '../recorrido';
 
 interface Caso {
   area: string;
@@ -20,12 +22,17 @@ interface Datos {
   noAutorizado: string;
 }
 
+const ESTADOS = ['escuchando', 'pensando', 'hablando', 'escuchando', null] as const;
+const PERMISO = 3;
+const REGISTRA = 4;
+
 export function iniciarRonda(mei: Acompanante) {
   const seccion = document.querySelector<HTMLElement>('[data-ronda]');
   if (!seccion) return;
   const datos = JSON.parse(seccion.dataset.ronda!) as Datos;
   const $ = <T extends HTMLElement>(q: string) => seccion.querySelector<T>(q)!;
-  const filas = [...seccion.querySelectorAll<HTMLElement>('.ronda > li')];
+  const lista = $('.ronda');
+  const filas = [...lista.children] as HTMLElement[];
   const areas = [...seccion.querySelectorAll<HTMLButtonElement>('button[data-caso]')];
   const documentos = $('[data-documentos]');
   const permiso = $('[data-permiso]');
@@ -37,6 +44,8 @@ export function iniciarRonda(mei: Acompanante) {
   let turno = 0;
   let corrio = false;
   let actual = 0;
+  /** Paso que se ve cuando el desplazamiento lleva la conversación. */
+  let visto = -1;
 
   const activar = (activos: boolean) => {
     si.disabled = !activos;
@@ -100,9 +109,34 @@ export function iniciarRonda(mei: Acompanante) {
     permiso.setAttribute('data-late', '');
   };
 
+  /** Con el tramo fijo, el avance `k` dice en qué paso va y qué documento lee. */
+  const recorrido = recorrer(seccion, (k) => {
+    if (k === null) {
+      if (visto < 0) return;
+      visto = -1;
+      filas.forEach((fila) => {
+        fila.removeAttribute('data-ahora');
+        fila.removeAttribute('data-falta');
+      });
+      return;
+    }
+    const avance = Math.min(k * filas.length, filas.length - 0.001);
+    const n = Math.floor(avance);
+    lista.style.setProperty('--avance', String(k));
+    const lee = n === 1 ? Math.floor((avance - 1) * documentos.children.length) : -1;
+    [...documentos.children].forEach((d, i) => d.toggleAttribute('data-lee', i === lee));
+    if (n === visto) return;
+    visto = n;
+    paso(n);
+    permiso.toggleAttribute('data-late', n === PERMISO);
+    if (mei.en === 'trabaja') mei.estado(ESTADOS[n]!);
+  });
+  const irAlPaso = (n: number) => recorrido!.irA((n + 0.4) / filas.length);
+
   const decidir = (autoriza: boolean) => {
     turno++;
-    paso(4);
+    if (!recorrido?.fijo()) paso(REGISTRA);
+    else if (visto < REGISTRA) irAlPaso(REGISTRA);
     permiso.removeAttribute('data-late');
     const hora = new Date().toLocaleTimeString(document.documentElement.lang, {
       hour: 'numeric',
@@ -120,13 +154,31 @@ export function iniciarRonda(mei: Acompanante) {
     mei.hacer(autoriza ? 'celebrando' : 'asintiendo');
   };
 
-  areas.forEach((b, i) => b.addEventListener('click', () => void correr(i)));
+  areas.forEach((b, i) =>
+    b.addEventListener('click', () => {
+      if (!recorrido?.fijo()) {
+        void correr(i);
+        return;
+      }
+      // Otra área, otra conversación: empieza de nuevo.
+      poner(i);
+      if (visto > 0) irAlPaso(0);
+    }),
+  );
+  // Con el teclado se llega a los botones antes de que toque su paso: la página va hasta él.
+  permiso.addEventListener('focusin', () => {
+    if (recorrido?.fijo() && visto < PERMISO) irAlPaso(PERMISO);
+  });
   si.addEventListener('click', () => decidir(true));
   no.addEventListener('click', () => decidir(false));
 
   return {
-    /** La primera vez que se ve, corre sola. */
+    /** El avatar llegó: sigue el paso que se ve o, si la sección no se queda fija, corre sola. */
     llegar() {
+      if (recorrido?.fijo()) {
+        mei.estado(ESTADOS[Math.max(visto, 0)]!);
+        return;
+      }
       if (!corrio) setTimeout(() => mei.en === 'trabaja' && !corrio && void correr(0), 700);
     },
   };

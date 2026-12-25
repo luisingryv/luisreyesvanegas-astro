@@ -1,10 +1,12 @@
 ---
 // "Empezamos por las personas": las cuatro etapas sobre la maqueta de una sala, y el taller. Las
-// etapas se leen sin JavaScript; con él, cada una mueve la maqueta (motion/adopcion/camino.ts).
+// etapas se leen sin JavaScript; con él, la sección se queda fija mientras el desplazamiento las
+// recorre y mueve la maqueta (motion/adopcion/camino.ts).
 import BotonWhatsapp from '../brand/BotonWhatsapp.astro';
 import Button from '../brand/Button.astro';
-import Section from '../brand/Section.astro';
+import Container from '../brand/Container.astro';
 import LienzoMaqueta from '../motion/LienzoMaqueta.astro';
+import Recorrido from '../motion/Recorrido.astro';
 import type { PaginaAdopcionIa } from '../../lib/content';
 
 interface Props {
@@ -17,53 +19,64 @@ const { content, mensajeTaller } = Astro.props;
 const datos = { rotulos: content.etapas.map((e) => e.rotulo), piezas: content.piezas };
 ---
 
-<Section
-  tone="dark"
+<section
   id="camino"
-  class="seccion-camino"
+  class="seccion-camino bg-surface"
+  data-theme="dark"
   aria-labelledby="camino-titulo"
   data-camino={JSON.stringify(datos)}
 >
-  <h2 id="camino-titulo" class="text-heading-lg font-bold text-balance">
-    {content.titulo}
-  </h2>
-  <LienzoMaqueta nombre="camino" descripcion={content.descripcion} class="solo-js camino-maqueta" />
-  <ol class="etapas" data-etapas>
-    {content.etapas.map((etapa, i) => (
-      <li data-actual={i === 0 ? '' : undefined} data-hecha={i === 0 ? '' : undefined}>
-        <button type="button">
-          <b>{etapa.nombre}</b>
-          <span>{etapa.texto}</span>
-        </button>
-      </li>
-    ))}
-  </ol>
-  <div class="taller" id="taller">
-    <h3 class="text-heading font-bold text-balance">{content.taller.titulo}</h3>
-    <p class="text-lead leading-snug">{content.taller.texto}</p>
-    <div class="flex flex-wrap gap-3">
-      <BotonWhatsapp texto={content.taller.quiero} mensaje={mensajeTaller} size="md" />
-      <Button href="#contacto" variant="secondary" class="border-white!" data-interes="taller">
-        {content.taller.datos}
-      </Button>
+  <Recorrido pantallas={3.4} class="camino-fijo">
+    <Container class="camino-rejilla">
+      <h2 id="camino-titulo" class="text-heading-lg font-bold text-balance">
+        {content.titulo}
+      </h2>
+      <LienzoMaqueta
+        nombre="camino"
+        descripcion={content.descripcion}
+        class="solo-js max-lg:-mx-gutter"
+      />
+      <ol class="etapas" data-etapas>
+        {content.etapas.map((etapa, i) => (
+          <li data-actual={i === 0 ? '' : undefined} data-hecha={i === 0 ? '' : undefined}>
+            <button type="button">
+              <b>{etapa.nombre}</b>
+              <span>{etapa.texto}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </Recorrido>
+  <Container class="pb-section-y">
+    <div class="taller" id="taller">
+      <h3 class="text-heading font-bold text-balance">{content.taller.titulo}</h3>
+      <p class="text-lead leading-snug">{content.taller.texto}</p>
+      <div class="flex flex-wrap gap-3">
+        <BotonWhatsapp texto={content.taller.quiero} mensaje={mensajeTaller} size="md" />
+        <Button href="#contacto" variant="secondary" class="border-white!" data-interes="taller">
+          {content.taller.datos}
+        </Button>
+      </div>
     </div>
-  </div>
-</Section>
+  </Container>
+</section>
 
 <style is:global>
-  .seccion-camino {
-    overflow-x: clip;
-    background:
-      linear-gradient(var(--color-night), transparent 24% 74%, var(--color-night)),
-      radial-gradient(56% 420px at 50% 36%, var(--color-blue-700), transparent), var(--color-night);
+  .camino-fijo {
+    background: radial-gradient(56% 420px at 50% 46%, var(--color-blue-700), transparent);
   }
-  .camino-maqueta {
-    height: min(80vw, 460px);
-    margin-inline: calc(var(--spacing-gutter) * -1);
+  .camino-rejilla {
+    display: grid;
+    grid-template-rows: auto minmax(0, min(82vw, 440px)) auto;
+    align-content: center;
+    gap: 12px;
+    box-sizing: border-box;
+    max-width: calc(var(--width-container) + var(--spacing-gutter) * 2);
+    padding-block: var(--spacing-section-y) clamp(32px, 4vw, 56px);
   }
   .etapas {
     display: grid;
-    margin-top: 12px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px clamp(12px, 2vw, 32px);
   }
@@ -119,21 +132,27 @@ const datos = { rotulos: content.etapas.map((e) => e.rotulo), piezas: content.pi
     gap: 16px clamp(20px, 3vw, 48px);
     align-items: center;
     justify-items: start;
-    margin-top: clamp(32px, 4vw, 56px);
     padding: clamp(24px, 2.6vw, 40px);
     border-radius: 24px;
     background: linear-gradient(110deg, var(--color-blue-500), var(--color-blue-700));
   }
   @media (min-width: 54rem) {
-    .camino-maqueta {
-      height: clamp(320px, 38vw, 520px);
-      margin-inline: 0;
-    }
     .etapas {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
     .taller {
       grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) auto;
+    }
+  }
+  @media (min-height: 37.501rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .camino-rejilla {
+      height: 100%;
+      padding-block: clamp(24px, 3.4vw, 52px) 96px;
+    }
+    @media (min-width: 64rem) {
+      .camino-rejilla {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+      }
     }
   }
   @media (prefers-reduced-motion: reduce) {

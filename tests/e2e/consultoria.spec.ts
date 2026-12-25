@@ -243,6 +243,61 @@ test.describe('Adopción de IA', () => {
       .toContain('Lupe');
   });
 
+  // Luis, 24 dic 2026: la sección se queda en la pantalla hasta terminar, como en Nube.
+  test('las secciones por pasos no se van hasta terminar', async ({ page }) => {
+    await page.goto('/es/consultoria/adopcion-ia');
+    const alAvance = (id: string, k: number) =>
+      page.evaluate(
+        ([id, k]) => {
+          const tramo = document.querySelector<HTMLElement>(`#${id} [data-recorrido]`)!;
+          const largo = tramo.offsetHeight - (tramo.firstElementChild as HTMLElement).offsetHeight;
+          const top = tramo.getBoundingClientRect().top + scrollY + largo * Number(k);
+          scrollTo({ top, behavior: 'instant' });
+        },
+        [id, k] as const,
+      );
+    for (const [id, marca, pasos] of [
+      ['trabaja', 'data-ahora', 5],
+      ['camino', 'data-actual', 4],
+    ] as const) {
+      const titulo = page.locator(`#${id} h2`);
+      for (let i = 0; i < pasos; i++) {
+        await alAvance(id, (i + 0.4) / (pasos - 0.1));
+        await expect(titulo).toBeInViewport({ ratio: 1 });
+        await expect(page.locator(`#${id} ol > li`).nth(i)).toHaveAttribute(marca, '');
+      }
+    }
+  });
+
+  test('la persona autoriza y queda registrado; otra área empieza de nuevo', async ({ page }) => {
+    await page.goto('/es/consultoria/adopcion-ia');
+    const pasos = page.locator('#trabaja ol > li');
+    // Con el teclado: la página va sola hasta el paso del permiso.
+    await page.getByRole('button', { name: 'Autorizar' }).focus();
+    await expect(pasos.nth(3)).toHaveAttribute('data-ahora', '');
+    await page.keyboard.press('Enter');
+    await expect(pasos.nth(4)).toHaveAttribute('data-ahora', '');
+    await expect(pasos.nth(4)).toContainText('Transporte reservado. Lo autorizaste tú.');
+    await page.getByRole('button', { name: 'Soporte' }).click();
+    await expect(pasos.nth(0)).toHaveAttribute('data-ahora', '');
+    await expect(pasos.nth(0)).toContainText('garantía');
+    await expect(pasos.nth(4)).toContainText('Aquí queda lo que decidas.');
+  });
+
+  test('con reducir movimiento los pasos se ven completos, sin quedarse fijos', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto('/es/consultoria/adopcion-ia');
+    for (const fijo of await page.locator('[data-fijo]').all()) {
+      await expect(fijo).toHaveCSS('position', 'static');
+    }
+    await page.locator('#trabaja').scrollIntoViewIfNeeded();
+    await expect(page.locator('#trabaja li[data-falta]')).toHaveCount(0);
+    await context.close();
+  });
+
   test('sin errores de accesibilidad', async ({ page }) => {
     await page.goto('/es/consultoria/adopcion-ia');
     const { violations } = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
