@@ -23,6 +23,7 @@ import { avisoDelGlobo, contextoDeLaVisita } from '../../../lib/mei/instruccione
 import { crearFreno } from '../../../lib/mei/limites';
 import { nombreDePagina } from '../../../lib/mei/paginas';
 import { responder, type EventoMei } from '../../../lib/mei/responder';
+import { borrarVencidasUnaVezAlDia } from '../../../lib/mei/retencion';
 import {
   clienteDeMei,
   instruccionesActuales,
@@ -113,6 +114,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       });
       conversacion = nueva.conversacion;
       claveNueva = nueva.clave;
+      // En segundo plano: la respuesta no la espera.
+      void borrarVencidasUnaVezAlDia(db).catch(registrar);
     }
   } catch (error) {
     registrar(error);

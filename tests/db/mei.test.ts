@@ -26,7 +26,7 @@ import { obtenerSolicitud } from '../../src/lib/db/solicitudes';
 import { procesarSolicitud } from '../../src/lib/formularios/procesar';
 import { AVISO_CONTACTO_ENVIADO } from '../../src/lib/mei/instrucciones';
 import { responder, type EventoMei } from '../../src/lib/mei/responder';
-import { borrarVencidas } from '../../src/lib/mei/retencion';
+import { borrarVencidas, borrarVencidasUnaVezAlDia } from '../../src/lib/mei/retencion';
 import { avisoDesactivado, crmDesactivado } from '../../src/lib/servicios/integraciones';
 import { crearAnthropicFalso } from '../apoyo/anthropic-falso';
 
@@ -320,5 +320,18 @@ describe('revisión', () => {
     ).toHaveLength(0);
     expect(await borrarConversacion(db, nueva.conversacion.id)).toBe(true);
     expect(await buscarConversacion(db, nueva.clave)).toBeUndefined();
+  });
+
+  it('la limpieza al conversar corre una vez al día', async () => {
+    const antigua = () => nuevaConversacion(new Date('2024-01-01T12:00:00Z'));
+    const hoy = new Date();
+    const primera = await antigua();
+    await borrarVencidasUnaVezAlDia(db, hoy);
+    expect(await buscarConversacion(db, primera.clave)).toBeUndefined();
+    const segunda = await antigua();
+    await borrarVencidasUnaVezAlDia(db, hoy);
+    expect(await buscarConversacion(db, segunda.clave)).toBeDefined();
+    await borrarVencidasUnaVezAlDia(db, new Date(hoy.getTime() + 86_400_000));
+    expect(await buscarConversacion(db, segunda.clave)).toBeUndefined();
   });
 });

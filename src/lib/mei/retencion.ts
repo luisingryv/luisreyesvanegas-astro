@@ -8,3 +8,16 @@ export async function borrarVencidas(db: Db, ahora = new Date()): Promise<number
   limite.setUTCMonth(limite.getUTCMonth() - MESES_CONSERVACION);
   return borrarConversacionesAntesDe(db, limite);
 }
+
+const DIA = 24 * 60 * 60 * 1000;
+let ultima = 0;
+
+/**
+ * Lo mismo, como mucho una vez al día y mientras la gente conversa: así el plazo se cumple aunque
+ * la tarea programada (TAREAS_TOKEN) no esté configurada.
+ */
+export async function borrarVencidasUnaVezAlDia(db: Db, ahora = new Date()): Promise<void> {
+  if (ahora.getTime() - ultima < DIA) return;
+  ultima = ahora.getTime();
+  await borrarVencidas(db, ahora);
+}

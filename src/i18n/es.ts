@@ -273,7 +273,7 @@ export const es = {
     },
     otraHora: 'Elegir otra hora',
   },
-  // Mei atiende a los visitantes (24 dic 2026). Borrador: falta la aprobación de Luis.
+  // Mei atiende a los visitantes. Textos aprobados por Luis el 24 dic 2026.
   mei: {
     saludo:
       'Hola, soy Mei, la asistente de inteligencia artificial de Luis. Pregúntame por su trabajo o cuéntame qué necesitas.',

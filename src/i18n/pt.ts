@@ -267,7 +267,7 @@ export const pt: Dictionary = {
     },
     otraHora: 'Escolher outro horário',
   },
-  // Mei atende os visitantes (24 dic 2026). Borrador: falta la aprobación de Luis.
+  // Mei atiende a los visitantes. Textos aprobados por Luis el 24 dic 2026.
   mei: {
     saludo:
       'Olá, sou a Mei, a assistente de inteligência artificial do Luis. Pergunte sobre o trabalho dele ou me conte do que você precisa.',
