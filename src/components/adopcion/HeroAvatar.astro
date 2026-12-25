@@ -1,0 +1,71 @@
+---
+// Hero de Adopción de IA: el titular, WhatsApp y Mei en grande. Al tocarla, cada gesto dice qué
+// está pasando.
+import PuestoAvatar from './PuestoAvatar.astro';
+import BotonWhatsapp from '../brand/BotonWhatsapp.astro';
+import Button from '../brand/Button.astro';
+import Section from '../brand/Section.astro';
+import type { PaginaAdopcionIa } from '../../lib/content';
+
+interface Props {
+  content: PaginaAdopcionIa['hero'];
+  /** Mensaje de WhatsApp de la página. */
+  mensaje: string;
+}
+
+const { content, mensaje } = Astro.props;
+---
+
+<Section tone="dark" spacing="hero" class="hero-avatar" aria-labelledby="ia-titulo">
+  <div class="grid items-center gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
+    <div class="flex min-w-0 flex-col items-start gap-6">
+      <h1 id="ia-titulo" class="text-display font-bold text-balance">
+        {content.titulo}
+      </h1>
+      <p class="max-w-[30em] text-lead text-texto-azul">{content.texto}</p>
+      <div class="flex flex-wrap gap-3" data-guarda-atajo>
+        <BotonWhatsapp texto={content.quiero} mensaje={mensaje} vivo />
+        <Button href="#crea" size="lg" variant="outline">
+          {content.arma}
+        </Button>
+      </div>
+    </div>
+    <div class="relative grid justify-items-center">
+      <svg class="ondas" viewBox="0 0 600 600" aria-hidden="true">
+        {[150, 205, 260, 298].map((r) => (
+          <circle cx="300" cy="300" r={r} />
+        ))}
+      </svg>
+      <PuestoAvatar nombre="hero" class="w-[min(100%,560px,68vh)]" />
+      <p
+        class="relative z-10 min-h-11 text-center text-texto-azul"
+        aria-live="polite"
+        data-gestos={JSON.stringify(content.gestos)}
+      >
+        {content.invita}
+      </p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .hero-avatar {
+    overflow-x: clip;
+    padding-block: clamp(20px, 2.4vw, 40px) clamp(32px, 4vw, 56px);
+    background:
+      linear-gradient(var(--color-night), transparent 24% 74%, var(--color-night)),
+      radial-gradient(44% 62% at 72% 46%, var(--color-blue-600), transparent), var(--color-night);
+  }
+  .ondas {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: calc(100% - 2.75rem);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    fill: none;
+    stroke: var(--color-panel-borde);
+    stroke-width: 1.2;
+    overflow: visible;
+  }
+</style>

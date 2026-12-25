@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import logoBlanco from '../../assets/brand/marca-h-color-blanco.svg';
 import logoColor from '../../assets/brand/marca-h-color.svg';
 
@@ -11,11 +10,17 @@ interface Props {
 }
 
 const { alt, size = 'md', version = 'blanco' } = Astro.props;
+const logo = version === 'color' ? logoColor : logoBlanco;
 ---
 
-<Image
-  src={version === 'color' ? logoColor : logoBlanco}
+{/* Es SVG: no pasa por el optimizador, que en las páginas que se generan al momento (confirmar la
+     llamada) necesita sharp en el servidor y dejaría el logo roto (24 dic 2026). */}
+<img
+  src={logo.src}
+  width={logo.width}
+  height={logo.height}
   alt={alt}
   loading="eager"
+  decoding="async"
   class:list={['block w-auto', size === 'md' ? 'h-8.5' : 'h-7']}
 />

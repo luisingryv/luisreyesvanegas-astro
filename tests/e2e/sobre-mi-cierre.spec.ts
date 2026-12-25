@@ -2,11 +2,12 @@ import { expect, test, type Page } from '@playwright/test';
 
 const PAGE = '/es/sobre-mi';
 
-// Registra si el navegador pidió el módulo de la escena 3D (lleva Three.js dentro).
-function trackSceneRequests(page: Page) {
+// Registra si el navegador pidió la escena del logo o Three.js. Mei en 3D también usa Three.js
+// (24 dic 2026), salvo sin WebGL o con movimiento reducido.
+function trackSceneRequests(page: Page, modulos = /scene|three/i) {
   const urls: string[] = [];
   page.on('request', (request) => {
-    if (/scene|three/i.test(new URL(request.url()).pathname)) urls.push(request.url());
+    if (modulos.test(new URL(request.url()).pathname)) urls.push(request.url());
   });
   return urls;
 }
@@ -32,8 +33,8 @@ test.describe('cierre · ¿Cómo puedo ayudarte?', () => {
     await expect(logo.locator('img')).toHaveAttribute('alt', '');
   });
 
-  test('carga Three.js solo al acercarse y ensambla el logo en 3D', async ({ page }) => {
-    const requests = trackSceneRequests(page);
+  test('carga la escena solo al acercarse y ensambla el logo en 3D', async ({ page }) => {
+    const requests = trackSceneRequests(page, /scene/i);
     await page.goto(PAGE);
     await page.waitForLoadState('networkidle');
     expect(requests).toHaveLength(0);

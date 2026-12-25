@@ -19,10 +19,10 @@ interface Props {
 
 const { locale, caso, textos } = Astro.props;
 const temas = caso.temas.map((t) => textos.filtros.temas[t]).join(' · ');
-const logo = caso.caja?.logo ?? caso.logo;
+const logo = caso.logoClaro ?? caso.logo;
 ---
 
-<Section tone="light" class="py-[clamp(40px,6vw,88px)]!" aria-labelledby="caso-titulo">
+<Section tone="dark" class="fondo-hero py-[clamp(40px,6vw,88px)]!" aria-labelledby="caso-titulo">
   <div class="flex flex-col gap-10">
     <div class="flex flex-col gap-6">
       <a
@@ -43,7 +43,7 @@ const logo = caso.caja?.logo ?? caso.logo;
             <span class="rounded-pill bg-primary px-2.25 py-1.25 text-label font-bold text-on-primary uppercase">
               {textos.filtros.tipos[caso.tipo]}
             </span>
-            <span class="rounded-pill border border-primary px-2.25 py-1.25 text-label font-bold tracking-normal text-blue-600">
+            <span class="rounded-pill border border-primary px-2.25 py-1.25 text-label font-bold tracking-normal text-meta">
               {temas}
             </span>
           </div>
@@ -56,10 +56,7 @@ const logo = caso.caja?.logo ?? caso.logo;
           <p class="text-[18px] text-ink-muted">{caso.pagina.resumen}</p>
         </div>
         {logo && (
-          <div
-            class="grid min-h-55 place-items-center self-stretch rounded-lg border border-black/5 p-10"
-            style={`background: ${caso.caja?.fondo ?? '#ffffff'}`}
-          >
+          <div class="fondo-caja grid min-h-55 place-items-center self-stretch rounded-lg border border-hairline p-10">
             <Image
               src={logo}
               alt={caso.logoAlt ?? caso.cliente}

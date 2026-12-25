@@ -1,0 +1,93 @@
+---
+// Atajo fijo de contacto (Luis, 24 dic 2026): WhatsApp con el mensaje de la página y Mei en 3D, que
+// saluda al entrar, a veces dice algo corto y abre un panel con las dos formas de seguir. La figura
+// y sus globitos están en motion/avatar. Reemplaza la burbuja verde de WhatsApp del
+// 27 nov 2026. El panel es un popover del navegador: abre, cierra con Escape y al tocar fuera sin
+// JavaScript propio.
+// #mei-chat es el chat con Mei: sigue oculto hasta que ella pueda responder (meiActiva), y entonces
+// WhatsApp y el formulario pasan a una fila debajo.
+// Los estilos van en src/styles/contacto.css y no aquí: WHATSAPP_NUMERO se lee al construir, y con
+// el estilo dentro del componente el build de producción lo dejaba sin estilos (27 nov 2026).
+import BotonWhatsapp from './BotonWhatsapp.astro';
+import Button from './Button.astro';
+import Cerrar from './Cerrar.astro';
+import DibujoAvatar from './DibujoAvatar.astro';
+import ChatMei from '../mei/ChatMei.astro';
+import type { PublishedLocale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import { localizedPath, type RouteKey } from '../../i18n/routes';
+
+interface Props {
+  locale: PublishedLocale;
+  ruta?: RouteKey;
+  /** Mensaje de WhatsApp de esta página. */
+  mensaje: string;
+  /** Formulario al que lleva "Dejar mis datos": el de la página o el de Contacto. */
+  formulario?: string;
+}
+
+const { locale, ruta, mensaje, formulario } = Astro.props;
+const t = getDictionary(locale);
+const { saludo, paginas } = t.atajo.globos;
+const globos = { saludo, pagina: ruta, frases: (ruta && paginas[ruta]) ?? [] };
+---
+
+<div class="atajo" role="group" aria-label={t.atajo.grupo} data-atajo>
+  <BotonWhatsapp
+    texto={t.atajo.whatsapp}
+    etiqueta={t.atajo.escribeme}
+    mensaje={mensaje}
+    size="md"
+    vivo
+  />
+  <div class="atajo-lugar">
+    <button type="button" class="atajo-mei" popovertarget="panel-mei" aria-label={t.atajo.abrirMei}>
+      <DibujoAvatar />
+    </button>
+    <div class="atajo-puesto" data-puesto="atajo"></div>
+  </div>
+  <div class="globo" data-globo={JSON.stringify(globos)}>
+    <button type="button" class="globo-texto" popovertarget="panel-mei" data-globo-texto></button>
+    <button type="button" class="globo-cierra" aria-label={t.atajo.cerrarGlobo} data-globo-cierra>
+      <Cerrar />
+    </button>
+  </div>
+</div>
+
+<div id="panel-mei" class="panel-mei" popover role="dialog" aria-labelledby="panel-mei-titulo">
+  <button
+    type="button"
+    class="panel-mei-cierra"
+    popovertarget="panel-mei"
+    popovertargetaction="hide"
+    aria-label={t.atajo.cerrar}
+  >
+    <Cerrar />
+  </button>
+  <p id="panel-mei-titulo" class="pr-11 text-title-md font-bold">
+    <span data-sin-chat>{t.atajo.hola}</span>
+    <span data-con-chat>{t.mei.conversacion}</span>
+  </p>
+  <p class="text-texto-azul" data-sin-chat>
+    {t.atajo.pregunta}
+  </p>
+  <div id="mei-chat" hidden>
+    <ChatMei locale={locale} />
+  </div>
+  <div class="panel-mei-salidas">
+    <BotonWhatsapp texto={t.atajo.escribir} mensaje={mensaje} size="md" vivo>
+      <span data-sin-chat>{t.atajo.escribir}</span>
+      <span data-con-chat>{t.atajo.whatsapp}</span>
+    </BotonWhatsapp>
+    <Button href={formulario ?? localizedPath(locale, 'contacto', 'general')}>
+      {t.atajo.datos}
+    </Button>
+  </div>
+</div>
+
+<script>
+  // Todo funciona sin esto (el panel es del navegador): espera a que cargue la página.
+  const cargar = () => void import('./atajo');
+  if (document.readyState === 'complete') cargar();
+  else addEventListener('load', cargar, { once: true });
+</script>

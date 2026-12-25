@@ -1,0 +1,101 @@
+---
+// "Cuánto camino hacemos juntos": el ancho de cada bloque es la duración. El último sale de la
+// pantalla porque el acompañamiento sigue. Sin precios: el único publicado es el de la sesión.
+import Section from '../brand/Section.astro';
+import type { PublishedLocale } from '../../i18n/config';
+import type { PaginaConsultoria } from '../../lib/content';
+import { resolverEnlace } from '../../lib/enlaces';
+
+interface Props {
+  locale: PublishedLocale;
+  content: PaginaConsultoria['formas'];
+}
+
+const { locale, content } = Astro.props;
+---
+
+<Section tone="dark" id="formas" class="overflow-x-clip" aria-labelledby="formas-titulo" reveal>
+  <h2 id="formas-titulo" class="text-heading-lg font-bold text-balance">
+    {content.titulo}
+  </h2>
+  <div class="tramos">
+    {content.tramos.map(({ titulo, bajada, texto, items }) => (
+      <div class="tramo">
+        <div class="tramo-bloque">
+          <h3 class="text-[clamp(24px,2.5vw,36px)] leading-[1.1] font-bold">{titulo}</h3>
+          <p>{bajada}</p>
+        </div>
+        {texto && <p class="px-1 pt-4.5 text-texto-azul lg:px-6">{texto}</p>}
+        <ul class="tramo-lista">
+          {items.map((item) => (
+            <li>
+              {item.destino ? (
+                <a
+                  href={resolverEnlace(locale, item.destino).href}
+                  class="inline-block py-1.5 text-link underline-offset-4 hover:underline"
+                >
+                  {item.texto}
+                </a>
+              ) : (
+                <span class="inline-block py-1.5 text-texto-azul">{item.texto}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .tramos {
+    display: grid;
+    gap: 26px 14px;
+    margin-top: clamp(24px, 3vw, 44px);
+  }
+  .tramo-bloque {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: clamp(118px, 15vw, 210px);
+    padding: 22px 24px;
+    border-radius: 24px;
+  }
+  .tramo:nth-child(1) .tramo-bloque {
+    width: 44%;
+    min-width: 170px;
+    color: var(--color-night);
+    background: linear-gradient(135deg, var(--color-accent), var(--color-boton-luz-celeste));
+  }
+  .tramo:nth-child(2) .tramo-bloque {
+    width: 76%;
+    background: linear-gradient(135deg, var(--color-blue-500), var(--color-boton-luz));
+  }
+  .tramo:nth-child(3) .tramo-bloque {
+    margin-right: calc(var(--spacing-gutter) * -1);
+    border-radius: 24px 0 0 24px;
+    background: linear-gradient(135deg, var(--color-blue-600), var(--color-blue-700));
+  }
+  .tramo-lista {
+    padding: 8px 4px 0;
+  }
+  @media (min-width: 64rem) {
+    .tramos {
+      --sale: calc((100vw - min(100vw - var(--spacing-gutter) * 2, var(--width-container))) / 2);
+      grid-template-columns: minmax(0, 2.4fr) minmax(0, 4.4fr) minmax(0, 4.4fr);
+    }
+    .tramo:nth-child(n) .tramo-bloque {
+      width: auto;
+    }
+    .tramo:nth-child(3) .tramo-bloque {
+      margin-right: calc(var(--sale) * -1);
+    }
+    .tramo-lista {
+      padding-inline: 24px;
+    }
+    .tramo:nth-child(2) .tramo-lista {
+      columns: 2;
+      column-gap: 24px;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ import { IDIOMAS } from '../../../db/schema';
 import {
   CONSUMOS_AWS,
   INFRAESTRUCTURAS_AWS,
+  INTERESES,
   NECESIDADES_PRENSA,
   PLAZOS_AWS,
   PRESUPUESTOS_SPEAKER,
@@ -183,6 +184,29 @@ export const formularioDemo = z.object({
   mensaje: opcional(3000),
 });
 
+/**
+ * Formulario corto de Nube y Adopción de IA (24 dic 2026): solo los datos de contacto y el interés.
+ * `detalle` lo llena la página con lo que la persona eligió ("Armé a Lupe, para soporte").
+ */
+export const formularioRapido = z.object({
+  formulario: z.literal('rapido', { error: 'invalido' }),
+  ...comunes,
+  interes: opcionDe(INTERESES),
+  detalle: opcional(300),
+  // Hora elegida para la llamada gratis (src/lib/agenda). Sin ella, Luis escribe para agendar.
+  inicio: z.preprocess(vacioAusente, z.iso.datetime({ error: 'invalido' }).optional()),
+});
+
+/**
+ * Datos que un visitante deja en el chat de Mei (24 dic 2026). El mensaje es el resumen de lo que
+ * necesita: lo propone Mei y la persona lo ve y lo puede cambiar antes de enviarlo.
+ */
+export const formularioMei = z.object({
+  formulario: z.literal('mei', { error: 'invalido' }),
+  ...comunes,
+  mensaje: requerido(5, 3000),
+});
+
 export const solicitud = z.discriminatedUnion(
   'formulario',
   [
@@ -193,6 +217,8 @@ export const solicitud = z.discriminatedUnion(
     formularioProgramasAws,
     formularioProductos,
     formularioDemo,
+    formularioRapido,
+    formularioMei,
   ],
   { error: 'invalido' },
 );

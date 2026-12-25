@@ -46,7 +46,7 @@ const niveles = [...new Set(textos.grupos.flatMap((g) => g.items.map((i) => i.ni
   >
     {textos.grupos.map((grupo) => (
       <section
-        class="grupo rounded-md bg-blue-100 px-4.5 pt-4.5 pb-2.5"
+        class="grupo rounded-md bg-surface-raised px-4.5 pt-4.5 pb-2.5"
         aria-labelledby={`grupo-${grupo.id}`}
         data-grupo-competencias={grupo.id}
       >
@@ -78,7 +78,7 @@ const niveles = [...new Set(textos.grupos.flatMap((g) => g.items.map((i) => i.ni
 
 <style>
   .chip {
-    border: 1px solid var(--color-line-on-light);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-pill);
     padding: 8px 14px;
     font-size: 13px;
@@ -106,7 +106,7 @@ const niveles = [...new Set(textos.grupos.flatMap((g) => g.items.map((i) => i.ni
     align-items: center;
     gap: 12px;
     padding: 9px 0;
-    border-top: 1px solid var(--color-line-on-light);
+    border-top: 1px solid var(--color-line);
     transition: opacity 0.25s ease;
   }
 
@@ -123,7 +123,7 @@ const niveles = [...new Set(textos.grupos.flatMap((g) => g.items.map((i) => i.ni
   .segmentos i {
     height: 10px;
     border-radius: 3px;
-    background: color-mix(in oklab, var(--color-blue-300) 30%, var(--color-white));
+    background: var(--color-line);
     transform-origin: left;
   }
 

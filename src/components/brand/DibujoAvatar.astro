@@ -1,0 +1,21 @@
+---
+// Un avatar dibujado plano (SVG): Mei por defecto. Lo usan el submenú, el atajo de contacto, las
+// opciones para armar un avatar y el puesto de la figura en 3D mientras carga o si no hay WebGL.
+import { COLORES, contorno, type NombreColor, type NombreForma } from '../motion/avatar/formas';
+
+interface Props {
+  forma?: NombreForma;
+  color?: NombreColor;
+  class?: string;
+}
+
+const { forma = 'estrella', color = 'azul', class: className } = Astro.props;
+const c = COLORES[color];
+---
+
+<svg viewBox="0 0 100 100" aria-hidden="true" class={className}>
+  <path d={contorno(forma)} fill={c.cuerpo}></path>
+  <ellipse cx="50" cy="50" rx="17" ry="14" fill="white"></ellipse>
+  <ellipse cx="43.8" cy="49.4" rx="3.4" ry="6" fill={c.ojos}></ellipse>
+  <ellipse cx="56.2" cy="49.4" rx="3.4" ry="6" fill={c.ojos}></ellipse>
+</svg>

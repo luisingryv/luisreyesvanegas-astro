@@ -1,235 +1,342 @@
-# Textos de Consultoría, tal cual el prototipo aprobado. Las 7 puertas y los casos salen de
-# sus colecciones. recibido: aviso sin URL de agenda (Luis, 20 nov 2026).
+# Textos de Consultoría → Nube (24 dic 2026: propuesta visual aprobada por Luis). Los problemas salen
+# de src/content/puertas y los pasos de cada caso, de src/content/casos. EN y PT de los textos
+# nuevos: BORRADOR, los aprueba Luis antes de publicar.
+descripcion:
+  es: 'Puede ser una factura que crece más rápido que tu negocio, una infraestructura que tiene que aguantar el doble de usuarios, una migración, una certificación de seguridad o un equipo que quiere trabajar con IA. Reviso tu caso, encuentro dónde está el problema y diseño la solución contigo.'
+  en: 'It may be a bill growing faster than your business, infrastructure that has to handle twice the users, a migration, a security certification or a team that wants to work with AI. I review your case, find where the problem is and design the solution with you.'
+  pt: 'Pode ser uma fatura que cresce mais rápido que seu negócio, uma infraestrutura que precisa aguentar o dobro de usuários, uma migração, uma certificação de segurança ou uma equipe que quer trabalhar com IA. Reviso seu caso, encontro onde está o problema e projeto a solução com você.'
 hero:
-  eyebrow:
-    es: 'Arquitectura cloud e IA'
-    en: 'Cloud and AI architecture'
-    pt: 'Arquitetura cloud e IA'
   titulo:
     es: '¿Qué necesitas resolver en tu nube?'
     en: 'What do you need to solve in your cloud?'
     pt: 'O que você precisa resolver na sua nuvem?'
-  texto:
-    es: 'Puede ser una factura que crece más rápido que tu negocio, una infraestructura que tiene que aguantar el doble de usuarios, una migración, una certificación de seguridad o un equipo que quiere trabajar con IA. Reviso tu caso, encuentro dónde está el problema y diseño la solución contigo.'
-    en: 'It may be a bill growing faster than your business, infrastructure that has to handle twice the users, a migration, a security certification or a team that wants to work with AI. I review your case, find where the problem is and design the solution with you.'
-    pt: 'Pode ser uma fatura que cresce mais rápido que seu negócio, uma infraestrutura que precisa aguentar o dobro de usuários, uma migração, uma certificação de segurança ou uma equipe que quer trabalhar com IA. Reviso seu caso, encontro onde está o problema e projeto a solução com você.'
-  agendar:
-    es: 'Agendar sesión de arquitectura · US$450'
-    en: 'Book an architecture session · US$450'
-    pt: 'Agendar sessão de arquitetura · US$450'
   llamada:
     es: 'Llamada de 20 min gratis'
     en: 'Free 20-min call'
     pt: 'Chamada gratuita de 20 min'
-puertas:
-  eyebrow:
-    es: 'Elige tu misión'
-    en: 'Choose your mission'
-    pt: 'Escolha sua missão'
-  titulo:
-    es: 'Siete formas de empezar'
-    en: 'Seven ways to start'
-    pt: 'Sete formas de começar'
-  boton:
-    es: 'Hablemos de tu caso'
-    en: "Let's talk about your case"
-    pt: 'Vamos falar do seu caso'
+  problemas:
+    es: 'Problemas que resuelvo'
+    en: 'Problems I solve'
+    pt: 'Problemas que resolvo'
+  antes:
+    es: 'Antes'
+    en: 'Before'
+    pt: 'Antes'
+  despues:
+    es: 'Después'
+    en: 'After'
+    pt: 'Depois'
+  corte:
+    es: 'Del antes al después'
+    en: 'From before to after'
+    pt: 'Do antes ao depois'
+  hablemos:
+    es: 'Hablemos de esto'
+    en: 'Let’s talk about this'
+    pt: 'Vamos falar disso'
+  servicio:
+    es: 'Ver el servicio'
+    en: 'See the service'
+    pt: 'Ver o serviço'
+# Qué es cada pieza de las maquetas, para quien la señala.
+piezas:
+  usuarios:
+    es: 'Tus usuarios'
+    en: 'Your users'
+    pt: 'Seus usuários'
+  entrada:
+    es: 'Entrada controlada'
+    en: 'Controlled entry'
+    pt: 'Entrada controlada'
+  servidor:
+    es: 'Servidor'
+    en: 'Server'
+    pt: 'Servidor'
+  datos:
+    es: 'Base de datos'
+    en: 'Database'
+    pt: 'Banco de dados'
+  replica:
+    es: 'Réplica de la base de datos'
+    en: 'Database replica'
+    pt: 'Réplica do banco de dados'
+  disco:
+    es: 'Almacenamiento'
+    en: 'Storage'
+    pt: 'Armazenamento'
+  factura:
+    es: 'Factura mensual'
+    en: 'Monthly bill'
+    pt: 'Fatura mensal'
+  creditos:
+    es: 'Créditos de AWS'
+    en: 'AWS credits'
+    pt: 'Créditos da AWS'
+  redPrivada:
+    es: 'Red privada'
+    en: 'Private network'
+    pt: 'Rede privada'
+  camaras:
+    es: 'Cámaras 24/7'
+    en: '24/7 cameras'
+    pt: 'Câmeras 24/7'
+  operadores:
+    es: 'Quienes ven las cámaras'
+    en: 'People watching the cameras'
+    pt: 'Quem vê as câmeras'
+  carga:
+    es: 'Carga de trabajo'
+    en: 'Workload'
+    pt: 'Carga de trabalho'
+  cliente:
+    es: 'Entorno de un cliente'
+    en: 'A client’s environment'
+    pt: 'Ambiente de um cliente'
+  pilares:
+    - es: 'Excelencia operativa'
+      en: 'Operational excellence'
+      pt: 'Excelência operacional'
+    - es: 'Seguridad'
+      en: 'Security'
+      pt: 'Segurança'
+    - es: 'Fiabilidad'
+      en: 'Reliability'
+      pt: 'Confiabilidade'
+    - es: 'Eficiencia del rendimiento'
+      en: 'Performance efficiency'
+      pt: 'Eficiência de performance'
+    - es: 'Optimización de costos'
+      en: 'Cost optimization'
+      pt: 'Otimização de custos'
+    - es: 'Sostenibilidad'
+      en: 'Sustainability'
+      pt: 'Sustentabilidade'
 casos:
-  eyebrow:
-    es: 'Casos'
-    en: 'Case studies'
-    pt: 'Casos'
   titulo:
     es: 'Dos casos recientes'
     en: 'Two recent cases'
     pt: 'Dois casos recentes'
+  ver:
+    es: 'Ver el caso {cliente}'
+    en: 'See the {cliente} case'
+    pt: 'Ver o caso {cliente}'
+  volver:
+    es: 'Volver a Nube'
+    en: 'Back to Cloud'
+    pt: 'Voltar para Nuvem'
+  quiero:
+    es: 'Quiero algo así'
+    en: 'I want something like this'
+    pt: 'Quero algo assim'
+  completo:
+    es: 'Leer el caso completo'
+    en: 'Read the full case'
+    pt: 'Ler o caso completo'
   lista:
-    - 'utpn'
-    - 'glasslake'
+    - caso: 'utpn'
+      nombre: 'UTPN'
+      descripcion:
+        es: 'Maqueta del caso UTPN: la salida de video se cierra y la factura baja.'
+        en: 'Model of the UTPN case: the video egress closes and the bill drops.'
+        pt: 'Maquete do caso UTPN: a saída de vídeo se fecha e a fatura cai.'
+      curiosidad:
+        es: '15 TB al día es como dejar prendidas unas 280 transmisiones en HD, todo el día.'
+        en: '15 TB a day is like leaving about 280 HD streams on, all day long.'
+        pt: '15 TB por dia é como deixar ligadas cerca de 280 transmissões em HD, o dia todo.'
+      rotulos:
+        factura:
+          es: 'US${valor} al mes'
+          en: 'US${valor} a month'
+          pt: 'US${valor} por mês'
+        sale:
+          es: '≈15 TB diarios, en vivo'
+          en: '≈15 TB a day, live'
+          pt: '≈15 TB por dia, ao vivo'
+        remoto:
+          es: 'Acceso remoto, sin tráfico de salida'
+          en: 'Remote access, no egress traffic'
+          pt: 'Acesso remoto, sem tráfego de saída'
+    - caso: 'glasslake'
+      nombre: 'Glasslake'
+      descripcion:
+        es: 'Maqueta del caso Glasslake: una cuenta con conexiones directas se ordena en cuentas separadas con un punto central.'
+        en: 'Model of the Glasslake case: an account with direct connections is organized into separate accounts with a central point.'
+        pt: 'Maquete do caso Glasslake: uma conta com conexões diretas se organiza em contas separadas com um ponto central.'
+      rotulos:
+        directas:
+          es: 'Conexiones directas, una por una'
+          en: 'Direct connections, one by one'
+          pt: 'Conexões diretas, uma por uma'
+        orden:
+          es: 'Cuentas separadas, un solo punto de conexión'
+          en: 'Separate accounts, a single connection point'
+          pt: 'Contas separadas, um único ponto de conexão'
+        creditos:
+          es: 'US$62.000 en créditos'
+          en: 'US$62,000 in credits'
+          pt: 'US$62.000 em créditos'
 pasos:
-  eyebrow:
-    es: 'Cómo trabajo'
-    en: 'How I work'
-    pt: 'Como trabalho'
   titulo:
-    es: 'Cuatro pasos'
-    en: 'Four steps'
-    pt: 'Quatro passos'
+    es: 'Del boceto a la operación'
+    en: 'From sketch to operations'
+    pt: 'Do esboço à operação'
+  descripcion:
+    es: 'La misma arquitectura en cuatro estados: boceto desordenado, plano, sistema construido y sistema en operación'
+    en: 'The same architecture in four states: messy sketch, blueprint, built system and running system'
+    pt: 'A mesma arquitetura em quatro estados: esboço desordenado, planta, sistema construído e sistema em operação'
   items:
-    - numero: '01'
-      titulo:
+    - titulo:
         es: 'Diagnóstico'
         en: 'Diagnosis'
         pt: 'Diagnóstico'
       texto:
-        es: 'Reviso tu cuenta y tu facturación con acceso de solo lectura y encuentro dónde está el problema o la oportunidad.'
-        en: 'I review your account and billing with read-only access and find where the problem or the opportunity is.'
-        pt: 'Reviso sua conta e seu faturamento com acesso somente leitura e encontro onde está o problema ou a oportunidade.'
-    - numero: '02'
-      titulo:
+        es: 'Reviso tu cuenta y tu facturación, con acceso de solo lectura.'
+        en: 'I review your account and your billing, with read-only access.'
+        pt: 'Reviso sua conta e seu faturamento, com acesso somente leitura.'
+    - titulo:
         es: 'Plan'
         en: 'Plan'
         pt: 'Plano'
       texto:
-        es: 'Te entrego la arquitectura propuesta, la proyección de capacidad y costos, y el orden en que conviene hacer cada cosa.'
-        en: 'I deliver the proposed architecture, the capacity and cost projection, and the order in which it makes sense to do each thing.'
-        pt: 'Entrego a arquitetura proposta, a projeção de capacidade e custos, e a ordem em que convém fazer cada coisa.'
-    - numero: '03'
-      titulo:
+        es: 'Te entrego arquitectura, costos y el orden de cada cosa.'
+        en: 'You get the architecture, the costs and the order of each step.'
+        pt: 'Entrego a arquitetura, os custos e a ordem de cada coisa.'
+    - titulo:
         es: 'Implementación'
         en: 'Implementation'
         pt: 'Implementação'
       texto:
-        es: 'Ejecuto con tu equipo o lo acompaño mientras ejecuta.'
-        en: 'I execute with your team or support them while they execute.'
-        pt: 'Executo com sua equipe ou a acompanho enquanto ela executa.'
-    - numero: '04'
-      titulo:
+        es: 'Ejecuto con tu equipo o lo acompaño.'
+        en: 'I execute with your team or support them.'
+        pt: 'Executo com sua equipe ou a acompanho.'
+    - titulo:
         es: 'Operación'
         en: 'Operations'
         pt: 'Operação'
       texto:
-        es: 'Si lo necesitas, te acompaño cada mes para sostener y mejorar lo que construimos.'
-        en: 'If you need it, I support you every month to sustain and improve what we built.'
-        pt: 'Se precisar, acompanho você todo mês para sustentar e melhorar o que construímos.'
+        es: 'Si lo necesitas, sigo contigo cada mes.'
+        en: 'If you need it, I stay with you every month.'
+        pt: 'Se precisar, sigo com você todo mês.'
 formas:
-  eyebrow:
-    es: 'Formas de trabajar'
-    en: 'Ways of working'
-    pt: 'Formas de trabalhar'
   titulo:
-    es: 'Cómo podemos trabajar juntos'
-    en: 'How we can work together'
-    pt: 'Como podemos trabalhar juntos'
-  items:
-    - nombre:
-        es: 'Auditoría de costos cloud'
-        en: 'Cloud cost audit'
-        pt: 'Auditoria de custos cloud'
+    es: 'Cuánto camino hacemos juntos'
+    en: 'How far we go together'
+    pt: 'Quanto caminho fazemos juntos'
+  tramos:
+    - titulo:
+        es: 'Una sesión'
+        en: 'One session'
+        pt: 'Uma sessão'
+      bajada:
+        es: '90 minutos'
+        en: '90 minutes'
+        pt: '90 minutos'
       texto:
-        es: 'Dónde se va el gasto y qué hacer para reducirlo.'
-        en: 'Where the spending goes and what to do to reduce it.'
-        pt: 'Para onde vai o gasto e o que fazer para reduzi-lo.'
-    - nombre:
-        es: 'Revisión de escalabilidad y capacidad'
-        en: 'Scalability and capacity review'
-        pt: 'Revisão de escalabilidade e capacidade'
-      texto:
-        es: 'Si tu infraestructura soporta el crecimiento que esperas.'
-        en: 'Whether your infrastructure can handle the growth you expect.'
-        pt: 'Se sua infraestrutura suporta o crescimento que você espera.'
-    - nombre:
-        es: 'Revisión de arquitectura'
-        en: 'Architecture review'
-        pt: 'Revisão de arquitetura'
-      texto:
-        es: 'Un informe priorizado con los pilares de Well-Architected.'
-        en: 'A prioritized report based on the Well-Architected pillars.'
-        pt: 'Um relatório priorizado com os pilares do Well-Architected.'
-    - nombre:
-        es: 'Evaluación de programas y créditos'
-        en: 'Programs and credits assessment'
-        pt: 'Avaliação de programas e créditos'
-      texto:
-        es: 'Qué programas de la nube te corresponden, incluido MAP.'
-        en: 'Which cloud programs you qualify for, including MAP.'
-        pt: 'Quais programas da nuvem correspondem a você, incluindo o MAP.'
-    - nombre:
-        es: 'Acompañamiento técnico ISO 27001 y SOC 2'
-        en: 'Technical support for ISO 27001 and SOC 2'
-        pt: 'Acompanhamento técnico ISO 27001 e SOC 2'
-      texto:
-        es: 'Los controles técnicos en la nube que pide la certificación.'
-        en: 'The cloud technical controls the certification requires.'
-        pt: 'Os controles técnicos na nuvem que a certificação exige.'
-    - nombre:
-        es: 'Workshop de adopción de IA'
-        en: 'AI adoption workshop'
-        pt: 'Workshop de adoção de IA'
-      texto:
-        es: 'Tu equipo aprende a trabajar con Claude en su día a día.'
-        en: 'Your team learns to work with Claude day to day.'
-        pt: 'Sua equipe aprende a trabalhar com o Claude no dia a dia.'
-    - nombre:
-        es: 'Programa de adopción de IA con Claude'
-        en: 'AI adoption program with Claude'
-        pt: 'Programa de adoção de IA com Claude'
-      texto:
-        es: 'Adopción por equipos, con acompañamiento.'
-        en: 'Team-by-team adoption, with support.'
-        pt: 'Adoção por equipes, com acompanhamento.'
-    - nombre:
-        es: 'Agentes para trabajos específicos'
-        en: 'Agents for specific jobs'
-        pt: 'Agentes para trabalhos específicos'
-      texto:
-        es: 'Agentes a la medida cuando un proceso lo justifica.'
-        en: 'Custom agents when a process justifies it.'
-        pt: 'Agentes sob medida quando um processo justifica.'
-    - nombre:
-        es: 'Acompañamiento mensual'
-        en: 'Monthly support'
-        pt: 'Acompanhamento mensal'
-      texto:
-        es: 'Un arquitecto de cabecera para tu equipo, con dedicación acordada.'
-        en: 'A go-to architect for your team, with an agreed time commitment.'
-        pt: 'Um arquiteto de confiança para sua equipe, com dedicação acordada.'
-  nota:
-    es: 'Todo empieza con la sesión de arquitectura: 90 minutos y un memo con recomendaciones en 48 horas, por US$450. Después definimos juntos la forma de trabajo que le sirve a tu caso.'
-    en: 'Everything starts with the architecture session: 90 minutes and a memo with recommendations within 48 hours, for US$450. Then we define together the way of working that fits your case.'
-    pt: 'Tudo começa com a sessão de arquitetura: 90 minutos e um memorando com recomendações em 48 horas, por US$450. Depois definimos juntos a forma de trabalho que serve para o seu caso.'
-  enlaces:
-    - texto:
-        es: 'Cómo funciona la sesión'
-        en: 'How the session works'
-        pt: 'Como funciona a sessão'
-      destino:
-        ruta: 'sesionArquitectura'
-    - texto:
-        es: 'Acompañamiento mensual'
-        en: 'Monthly support'
-        pt: 'Acompanhamento mensal'
-      destino:
-        ruta: 'retainers'
-credenciales:
-  eyebrow:
-    es: 'Credenciales'
-    en: 'Credentials'
-    pt: 'Credenciais'
+        es: 'Sales con un memo de recomendaciones en 48 horas.'
+        en: 'You get a memo with recommendations within 48 hours.'
+        pt: 'Você sai com um memorando de recomendações em 48 horas.'
+      items:
+        - texto:
+            es: 'Cómo funciona la sesión'
+            en: 'How the session works'
+            pt: 'Como funciona a sessão'
+          destino:
+            ruta: 'sesionArquitectura'
+    - titulo:
+        es: 'Un proyecto'
+        en: 'A project'
+        pt: 'Um projeto'
+      bajada:
+        es: 'Con alcance definido'
+        en: 'With a defined scope'
+        pt: 'Com escopo definido'
+      items:
+        - texto:
+            es: 'Auditoría de costos'
+            en: 'Cost audit'
+            pt: 'Auditoria de custos'
+          destino:
+            ruta: 'optimizarCostos'
+        - texto:
+            es: 'Escalabilidad y capacidad'
+            en: 'Scalability and capacity'
+            pt: 'Escalabilidade e capacidade'
+          destino:
+            ruta: 'escalarInfraestructura'
+        - texto:
+            es: 'Revisión de arquitectura'
+            en: 'Architecture review'
+            pt: 'Revisão de arquitetura'
+        - texto:
+            es: 'Programas y créditos'
+            en: 'Programs and credits'
+            pt: 'Programas e créditos'
+          destino:
+            ruta: 'programasAws'
+    - titulo:
+        es: 'Cada mes'
+        en: 'Every month'
+        pt: 'Todo mês'
+      bajada:
+        es: 'Un arquitecto de cabecera para tu equipo'
+        en: 'A go-to architect for your team'
+        pt: 'Um arquiteto de confiança para sua equipe'
+      items:
+        - texto:
+            es: 'Acompañamiento mensual'
+            en: 'Monthly support'
+            pt: 'Acompanhamento mensal'
+          destino:
+            ruta: 'retainers'
+        - texto:
+            es: 'ISO 27001 y SOC 2'
+            en: 'ISO 27001 and SOC 2'
+            pt: 'ISO 27001 e SOC 2'
+respaldo:
   titulo:
     es: 'Con qué respaldo llego'
     en: 'What backs me up'
     pt: 'O que me respalda'
-  items:
-    - es: 'Ganador de categoría · XPRIZE 2026'
-      en: 'Category winner · XPRIZE 2026'
-      pt: 'Vencedor de categoria · XPRIZE 2026'
-    - es: 'Alianza con Nexa Connect · AWS MAP'
-      en: 'Partnership with Nexa Connect · AWS MAP'
-      pt: 'Parceria com a Nexa Connect · AWS MAP'
-    - es: 'CTO de EvolutecC · 400+ proyectos'
-      en: 'CTO of EvolutecC · 400+ projects'
-      pt: 'CTO da EvolutecC · 400+ projetos'
-    - es: '13 años de experiencia'
-      en: '13 years of experience'
-      pt: '13 anos de experiência'
-    - es: 'Google Developer Groups'
-      en: 'Google Developer Groups'
-      pt: 'Google Developer Groups'
-    - es: 'AI Fluency · Anthropic'
-      en: 'AI Fluency · Anthropic'
-      pt: 'AI Fluency · Anthropic'
-    - es: 'Certificaciones cloud en curso'
-      en: 'Cloud certifications in progress'
-      pt: 'Certificações cloud em andamento'
-    - es: 'Speaker en Colombia, Ecuador y Perú'
-      en: 'Speaker in Colombia, Ecuador and Peru'
-      pt: 'Palestrante na Colômbia, no Equador e no Peru'
+  foto: ../../assets/fotos/charla_2024-07-27_techcaribe-expo-2024-google-io-extended-vertex-ai-cloud-run_luis-reyes-vanegas_001.jpg
+  alt:
+    es: 'Luis Reyes Vanegas con micrófono frente al público, junto a una pantalla que dice: Crea aplicaciones con Vertex AI y Cloud Run'
+    en: 'Luis Reyes Vanegas with a microphone in front of the audience, next to a screen that reads, in Spanish: Build applications with Vertex AI and Cloud Run'
+    pt: 'Luis Reyes Vanegas com microfone diante do público, ao lado de uma tela que diz, em espanhol: Crie aplicações com Vertex AI e Cloud Run'
+  pie:
+    es: 'TechCaribe Expo 2024, Google I/O Extended'
+    en: 'TechCaribe Expo 2024, Google I/O Extended'
+    pt: 'TechCaribe Expo 2024, Google I/O Extended'
+  # Cifras de la sección 6 del documento madre.
+  cifras:
+    - valor:
+        es: '1.º'
+        en: '1st'
+        pt: '1º'
+      texto:
+        es: 'en mi categoría del Build with Gemini XPRIZE 2026, con Trama AI'
+        en: 'in my category of the Build with Gemini XPRIZE 2026, with Trama AI'
+        pt: 'na minha categoria do Build with Gemini XPRIZE 2026, com a Trama AI'
+    - valor:
+        es: '400+'
+        en: '400+'
+        pt: '400+'
+      texto:
+        es: 'proyectos entregados en EvolutecC, donde soy CTO'
+        en: 'projects delivered at EvolutecC, where I am CTO'
+        pt: 'projetos entregues na EvolutecC, onde sou CTO'
+    - valor:
+        es: '13'
+        en: '13'
+        pt: '13'
+      texto:
+        es: 'años de experiencia'
+        en: 'years of experience'
+        pt: 'anos de experiência'
+  texto:
+    es: 'Alianza con Nexa Connect para AWS MAP. Google Developer Groups. AI Fluency de Anthropic.'
+    en: 'Partnership with Nexa Connect for AWS MAP. Google Developer Groups. AI Fluency by Anthropic.'
+    pt: 'Parceria com a Nexa Connect para AWS MAP. Google Developer Groups. AI Fluency da Anthropic.'
 noSoyParaTi:
-  eyebrow:
-    es: 'Con franqueza'
-    en: 'To be honest'
-    pt: 'Com franqueza'
   titulo:
     es: 'No soy para ti si…'
     en: "I'm not for you if…"
@@ -245,10 +352,6 @@ noSoyParaTi:
       en: "You can't give me read access to your account or your billing."
       pt: 'Você não pode me dar acesso de leitura à sua conta ou ao seu faturamento.'
 faq:
-  eyebrow:
-    es: 'Preguntas frecuentes'
-    en: 'Frequently asked questions'
-    pt: 'Perguntas frequentes'
   titulo:
     es: 'Antes de agendar'
     en: 'Before booking'
@@ -302,117 +405,41 @@ faq:
         es: 'Sí. El acuerdo de confidencialidad protege la información confidencial de tu empresa y no limita mi trabajo con otros clientes. Si necesitas exclusividad, la acordamos entre las partes en el contrato.'
         en: "Yes. The confidentiality agreement protects your company's confidential information and doesn't limit my work with other clients. If you need exclusivity, we agree on it in the contract."
         pt: 'Sim. O acordo de confidencialidade protege as informações confidenciais da sua empresa e não limita meu trabalho com outros clientes. Se você precisar de exclusividade, acordamos entre as partes no contrato.'
-map:
-  eyebrow:
-    es: 'Programa MAP de AWS · con Nexa Connect'
-    en: 'AWS MAP program · with Nexa Connect'
-    pt: 'Programa MAP da AWS · com a Nexa Connect'
+puente:
   titulo:
-    es: 'Si tu consumo crece, AWS puede invertir en tu migración.'
-    en: 'If your usage is growing, AWS can invest in your migration.'
-    pt: 'Se o seu consumo cresce, a AWS pode investir na sua migração.'
-  texto:
-    es: 'Sujeto a la evaluación y aprobación previa de AWS, según los requisitos de cada programa.'
-    en: "Subject to AWS's prior evaluation and approval, according to each program's requirements."
-    pt: 'Sujeito à avaliação e aprovação prévia da AWS, conforme os requisitos de cada programa.'
+    es: '¿Quieres que tu equipo trabaje con IA de verdad?'
+    en: 'Want your team to really work with AI?'
+    pt: 'Quer que sua equipe trabalhe com IA de verdade?'
   boton:
-    es: 'Conoce el programa'
-    en: 'Learn about the program'
-    pt: 'Conheça o programa'
-agenda:
-  eyebrow:
-    es: 'Agenda'
-    en: 'Booking'
-    pt: 'Agenda'
+    es: 'Conoce a Mei'
+    en: 'Meet Mei'
+    pt: 'Conheça a Mei'
+contacto:
   titulo:
-    es: 'Empecemos por tu caso.'
-    en: "Let's start with your case."
-    pt: 'Vamos começar pelo seu caso.'
-  opciones:
-    - titulo:
+    es: 'Empecemos por tu caso'
+    en: 'Let’s start with your case'
+    pt: 'Vamos começar pelo seu caso'
+  trae:
+    es: 'Tu caso de nube'
+    en: 'Your cloud case'
+    pt: 'Seu caso de nuvem'
+  cambiar: '#problemas'
+  intereses:
+    - valor: 'llamada'
+      texto:
+        es: 'Llamada de 20 min gratis'
+        en: 'Free 20-min call'
+        pt: 'Chamada gratuita de 20 min'
+      ademas:
+        es: 'Me sirve la llamada gratis de 20 minutos.'
+        en: 'The free 20-minute call works for me.'
+        pt: 'A chamada gratuita de 20 minutos me serve.'
+    - valor: 'sesion'
+      texto:
         es: 'Sesión de arquitectura · US$450'
         en: 'Architecture session · US$450'
         pt: 'Sessão de arquitetura · US$450'
-      texto:
-        es: '90 minutos y un memo con recomendaciones en 48 horas. Si después seguimos trabajando juntos, te descuento los US$450 del siguiente servicio.'
-        en: '90 minutes and a memo with recommendations within 48 hours. If we keep working together afterwards, I credit the US$450 toward the next service.'
-        pt: '90 minutos e um memorando com recomendações em 48 horas. Se depois continuarmos trabalhando juntos, desconto os US$450 do próximo serviço.'
-      destacada: true
-    - titulo:
-        es: 'Llamada de 20 minutos · Gratis'
-        en: '20-minute call · Free'
-        pt: 'Chamada de 20 minutos · Grátis'
-      texto:
-        es: 'Para saber si puedo ayudarte y por dónde conviene empezar.'
-        en: 'To see whether I can help you and where it makes sense to start.'
-        pt: 'Para saber se posso ajudar você e por onde convém começar.'
-      destacada: false
-  campos:
-    tema:
-      es: '¿Qué quieres resolver?'
-      en: 'What do you want to solve?'
-      pt: 'O que você quer resolver?'
-    nubes:
-      es: 'Nube o nubes que usas'
-      en: 'Cloud or clouds you use'
-      pt: 'Nuvem ou nuvens que você usa'
-    nubesEjemplo:
-      es: 'AWS, Google Cloud, Azure…'
-      en: 'AWS, Google Cloud, Azure…'
-      pt: 'AWS, Google Cloud, Azure…'
-    gasto:
-      es: 'Gasto mensual aproximado en la nube'
-      en: 'Approximate monthly cloud spend'
-      pt: 'Gasto mensal aproximado na nuvem'
-    gastoEjemplo:
-      es: 'US$'
-      en: 'US$'
-      pt: 'US$'
-    correo:
-      es: 'Correo'
-      en: 'Email'
-      pt: 'E-mail'
-  temas:
-    - valor: 'optimizar-costos'
-      texto:
-        es: 'Optimizar costos'
-        en: 'Optimize costs'
-        pt: 'Otimizar custos'
-    - valor: 'escalar'
-      texto:
-        es: 'Crecer la infraestructura'
-        en: 'Grow the infrastructure'
-        pt: 'Fazer a infraestrutura crescer'
-    - valor: 'programas-aws'
-      texto:
-        es: 'Programas y créditos'
-        en: 'Programs and credits'
-        pt: 'Programas e créditos'
-    - valor: 'migrar'
-      texto:
-        es: 'Migrar'
-        en: 'Migrate'
-        pt: 'Migrar'
-    - valor: 'buenas-practicas'
-      texto:
-        es: 'Buenas prácticas'
-        en: 'Best practices'
-        pt: 'Boas práticas'
-    - valor: 'seguridad'
-      texto:
-        es: 'Seguridad y cumplimiento'
-        en: 'Security and compliance'
-        pt: 'Segurança e conformidade'
-    - valor: 'adopcion-ia'
-      texto:
-        es: 'Adopción de IA en la empresa'
-        en: 'AI adoption in the company'
-        pt: 'Adoção de IA na empresa'
-  enviar:
-    es: 'Elegir fecha y hora'
-    en: 'Choose a date and time'
-    pt: 'Escolher data e horário'
-  recibido:
-    es: 'Recibí tus datos. Te escribo para agendar la fecha.'
-    en: "I got your details. I'll write to you to set the date."
-    pt: 'Recebi seus dados. Escrevo para você para agendar a data.'
+      ademas:
+        es: 'Quiero agendar la sesión de arquitectura.'
+        en: 'I want to book the architecture session.'
+        pt: 'Quero agendar a sessão de arquitetura.'

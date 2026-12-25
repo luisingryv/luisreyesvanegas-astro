@@ -26,7 +26,7 @@ const agenda = bookingUrl(locale);
   id="contacto"
   data-theme="dark"
   aria-labelledby="cierre-titulo"
-  class="cierre bg-surface py-section-y"
+  class="cierre fondo-cierre bg-surface py-section-y"
 >
   <Container
     data-reveal
@@ -61,25 +61,7 @@ const agenda = bookingUrl(locale);
 </section>
 
 <style>
-  /* Fondo night con resplandor azul detrás del logo (referencia/sobre-mi.md, sección 8). */
   .cierre {
     --color-link: var(--color-cyan-300);
-    background-image: radial-gradient(
-      120% 70% at 50% 85%,
-      var(--color-glow-core) 0%,
-      var(--color-glow-edge) 55%,
-      var(--color-night) 100%
-    );
-  }
-
-  @media (min-width: 48rem) {
-    .cierre {
-      background-image: radial-gradient(
-        90% 120% at 78% 50%,
-        var(--color-glow-core) 0%,
-        var(--color-glow-edge) 55%,
-        var(--color-night) 100%
-      );
-    }
   }
 </style>

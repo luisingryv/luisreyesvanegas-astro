@@ -6,9 +6,9 @@ titulo:
   pt: 'Escalar a infraestrutura'
 hero:
   eyebrow:
-    es: '02 / 07 · Crecer la infraestructura'
-    en: '02 / 07 · Grow the infrastructure'
-    pt: '02 / 07 · Fazer a infraestrutura crescer'
+    es: 'Crecer la infraestructura'
+    en: 'Grow the infrastructure'
+    pt: 'Fazer a infraestrutura crescer'
   titulo:
     es: '¿Vas a multiplicar usuarios y no sabes si tu infraestructura aguanta?'
     en: 'About to multiply your users and not sure your infrastructure can handle it?'

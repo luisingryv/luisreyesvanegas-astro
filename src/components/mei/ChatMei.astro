@@ -1,0 +1,138 @@
+---
+// El chat de Mei con los visitantes (Luis, 24 dic 2026). Ocupa el contenedor donde se ponga: el
+// panel flotante lo monta dentro de #mei-chat. Sin JavaScript, o si Mei está apagada, muestra el
+// camino a Contacto.
+import { SendHorizontalIcon } from 'lucide-react';
+import { TURNSTILE_SITE_KEY } from 'astro:env/client';
+import { MAX_CARACTERES } from '../../config/mei';
+import { getDictionary } from '../../i18n';
+import type { PublishedLocale } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routes';
+import { getFormularioGeneral } from '../../lib/content';
+import { FormularioMei } from './FormularioMei';
+
+interface Props {
+  locale: PublishedLocale;
+}
+
+const { locale } = Astro.props;
+const { mei: t, formulario } = getDictionary(locale);
+const comunes = await getFormularioGeneral(locale);
+const politica = localizedPath(locale, 'privacidad');
+// Lo que chat.ts escribe en la página.
+const textos = {
+  escribiendo: t.escribiendo,
+  tuDijiste: t.tuDijiste,
+  meiDijo: t.meiDijo,
+  util: t.util,
+  noUtil: t.noUtil,
+  graciasOpinion: t.graciasOpinion,
+  saludo: t.saludo,
+  errores: t.errores,
+};
+---
+
+<div
+  class="text-small"
+  data-chat-mei
+  data-idioma={locale}
+  data-textos={JSON.stringify(textos)}
+  data-turnstile-sitio={TURNSTILE_SITE_KEY}
+>
+  <div class="flex flex-col gap-2" data-apagada>
+    <p>{t.apagada}</p>
+    <a href={localizedPath(locale, 'contacto')} class="font-bold text-link underline">
+      {t.apagadaEnlace}
+    </a>
+  </div>
+
+  <div class="flex flex-col gap-3" data-activa hidden>
+    <div
+      class="flex flex-col gap-3 overflow-y-auto overscroll-contain"
+      role="log"
+      aria-live="off"
+      aria-label={t.conversacion}
+      tabindex="0"
+      data-mensajes-mei
+    ></div>
+    <p class="sr-only" aria-live="polite" data-anuncio-mei></p>
+
+    <div class="flex flex-wrap gap-2" role="group" aria-label={t.ejemplosEtiqueta} data-ejemplos>
+      {t.ejemplos.map((ejemplo) => (
+        <button
+          type="button"
+          class="rounded-pill border border-gray-700 px-3.5 py-2 text-left transition-colors hover:border-accent"
+          data-ejemplo
+        >
+          {ejemplo}
+        </button>
+      ))}
+    </div>
+
+    <form class="flex items-end gap-2" data-escribir>
+      <label for="mei-escribir" class="sr-only">
+        {t.etiqueta}
+      </label>
+      <textarea
+        id="mei-escribir"
+        rows="1"
+        required
+        maxlength={MAX_CARACTERES}
+        placeholder={t.pista}
+        aria-describedby="mei-aviso"
+        class="max-h-32 min-h-12 min-w-0 flex-1 resize-none rounded-[12px] border border-gray-700 bg-surface px-3.5 py-3 text-body field-sizing-content"
+      ></textarea>
+      <button
+        type="submit"
+        aria-label={t.enviar}
+        class="grid size-12 shrink-0 place-items-center rounded-pill bg-primary text-on-primary transition-colors hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60"
+      >
+        <SendHorizontalIcon aria-hidden="true" className="size-5" />
+      </button>
+    </form>
+    <div data-turnstile class="empty:hidden"></div>
+    <p id="mei-aviso" class="text-caption text-text-tertiary-on-dark">
+      {t.aviso}{' '}
+      <a href={politica} class="text-link underline underline-offset-2">
+        {t.avisoEnlace}
+      </a>
+      .
+    </p>
+    <button
+      type="button"
+      class="self-start text-caption text-link underline underline-offset-2"
+      data-nueva
+      hidden
+    >
+      {t.nueva}
+    </button>
+  </div>
+
+  <template data-contacto-mei>
+    <FormularioMei
+      titulo={t.contactoTitulo}
+      mensaje={t.contactoMensaje}
+      correo={comunes.campos.correo}
+      contacto={comunes.campos}
+      autorizacion={comunes.autorizacion}
+      enviar={comunes.enviar}
+      enviado={t.contactoEnviado}
+      error={comunes.error}
+      mensajes={formulario}
+      idioma={locale}
+      politicaHref={politica}
+    />
+  </template>
+</div>
+
+<script>
+  // El chat se descarga la primera vez que se ve: con Mei apagada, nunca.
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-chat-mei]')) {
+    const ojo = new IntersectionObserver((entradas) => {
+      if (!entradas.some((e) => e.isIntersecting)) return;
+      ojo.disconnect();
+      void import('./chat').then(({ iniciarChat }) => iniciarChat(raiz));
+    });
+    ojo.observe(raiz);
+  }
+</script>

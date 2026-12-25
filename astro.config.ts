@@ -62,6 +62,49 @@ export default defineConfig({
         access: 'secret',
         optional: true,
       }),
+      // Agenda de la llamada gratis (24 dic 2026). Las crea scripts/agenda/conectar-google.mjs.
+      // Si falta una, o las llaves de Turnstile, el formulario sigue igual pero sin elegir hora.
+      GOOGLE_CLIENTE_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+      GOOGLE_CLIENTE_SECRETO: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      GOOGLE_TOKEN_RENOVACION: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      GOOGLE_CALENDARIO_LLAMADAS: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      // Mei atiende a los visitantes (24 dic 2026). Sin ANTHROPIC_API_KEY queda apagada y el chat
+      // ofrece WhatsApp y el formulario.
+      ANTHROPIC_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      MEI_MODELO: envField.enum({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+        values: ['claude-opus-5-6', 'claude-sonnet-5-6', 'claude-haiku-5-5'],
+      }),
+      MEI_LIMITE_DIARIO: envField.number({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+        int: true,
+        min: 0,
+      }),
+      // Token para leer y corregir las conversaciones desde el portal (/api/mei/revision).
+      MEI_TOKEN_REVISION: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Solo pruebas automáticas: dirección del servidor de mentira.
+      MEI_BASE_URL: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+        url: true,
+      }),
       // Opcional: las páginas estáticas no la necesitan; getDb() avisa si falta.
       DATABASE_URL: envField.string({
         context: 'server',

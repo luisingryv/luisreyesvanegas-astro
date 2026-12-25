@@ -13,87 +13,149 @@ const SUBPAGINAS = [
   ['/es/consultoria/retainers', 'Un arquitecto de cabecera para tu equipo.'],
 ] as const;
 
-test.describe('Consultoría', () => {
-  test('las 7 puertas llevan a su subpágina, al programa MAP o a la agenda', async ({ page }) => {
+const mensaje = (href: string | null) => new URL(href!).searchParams.get('text');
+
+test.describe('Nube', () => {
+  test('seis problemas, cada uno con su prueba, su servicio y su mensaje de WhatsApp', async ({
+    page,
+  }) => {
     await page.goto('/es/consultoria');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       '¿Qué necesitas resolver en tu nube?',
     );
-    const puertas = page.locator('[data-misiones] a');
-    expect(await puertas.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual([
+    await expect(page.getByRole('tab')).toHaveCount(6);
+    const servicios = page.locator('[role="tabpanel"] a:not([data-tema])');
+    expect(await servicios.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual([
       '/es/consultoria/optimizar-costos',
       '/es/consultoria/escalar-infraestructura',
       '/es/programas-aws',
       '/es/programas-aws',
-      '/es/consultoria#agenda',
-      '/es/consultoria#agenda',
-      '/es/consultoria/adopcion-ia',
     ]);
-    await expect(puertas.first()).toContainText('01 / 07');
-    await expect(puertas.first()).toContainText('Hablemos de tu caso');
-    // La prueba de cada puerta está en el texto, no solo en la visualización.
-    await expect(puertas.nth(2)).toContainText('US$62.000 en créditos AWS (MAP)');
+    await page.getByRole('tab', { name: 'Programas de AWS' }).click();
+    const panel = page.getByRole('tabpanel');
+    await expect(panel).toHaveCount(1);
+    // La prueba de cada problema está en el texto, no solo en la maqueta.
+    await expect(panel).toContainText('US$62.000 en créditos AWS (MAP)');
+    await panel.getByRole('link', { name: 'Hablemos de esto' }).click();
+    await expect(page).toHaveURL(/#agenda$/);
+    expect(
+      mensaje(await page.locator('#agenda a[href*="wa.me"]').first().getAttribute('href')),
+    ).toBe('Hola Luis, vengo de tu página de Nube. Quiero hablar sobre programas de AWS.');
   });
 
-  test('casos con sus cuatro pasos, formas de trabajar sin precios y credenciales', async ({
+  test('los problemas se recorren con el teclado y el antes y después con el control', async ({
     page,
   }) => {
     await page.goto('/es/consultoria');
-    const casos = page.locator('[data-caso]');
-    await expect(casos).toHaveCount(2);
-    await expect(casos.first().locator('[data-paso]')).toHaveCount(4);
-    await expect(casos.nth(1)).toContainText('US$62.000');
-    const formas = page.locator('section', {
-      has: page.getByRole('heading', { name: 'Cómo podemos trabajar juntos' }),
-    });
-    await expect(formas.locator('li')).toHaveCount(9);
-    // El único precio publicado es el de la sesión.
-    await expect(formas.locator('li')).not.toContainText(['US$']);
+    await page.getByRole('tab', { name: 'Optimizar costos' }).focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('tab', { name: 'Crecer' })).toBeFocused();
+    await expect(page.getByRole('tab', { name: 'Crecer' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    const corte = page.getByRole('slider');
+    await corte.fill('0');
+    await expect(corte).toHaveAttribute('aria-valuetext', 'Antes');
+    await corte.fill('1000');
+    await expect(corte).toHaveAttribute('aria-valuetext', 'Después');
+  });
+
+  test('un caso se abre a pantalla completa y se cierra con Escape o con Atrás', async ({
+    page,
+  }) => {
+    await page.goto('/es/consultoria');
+    await expect(page.locator('[data-caso]')).toHaveCount(2);
+    const boton = page.getByRole('link', { name: 'Ver el caso UTPN' });
+    await expect(boton).toHaveAttribute('href', '/es/casos/utpn');
+    await boton.click();
+    const detalle = page.getByRole('dialog', { name: 'Una red nacional de peajes' });
+    await expect(detalle).toBeVisible();
+    await expect(page).toHaveURL(/#caso-utpn$/);
+    await expect(detalle.locator('[data-tomas] > li')).toHaveCount(4);
+    await detalle.getByRole('button', { name: 'Resultado' }).click();
+    await expect(detalle.getByText(/La factura bajó de US\$10\.000/)).toBeVisible();
+    expect(
+      mensaje(await detalle.getByRole('link', { name: 'Quiero algo así' }).getAttribute('href')),
+    ).toContain('Vi el caso UTPN');
+    await page.keyboard.press('Escape');
+    await expect(detalle).toBeHidden();
+    await expect(boton).toBeFocused();
+    await boton.click();
+    await expect(detalle).toBeVisible();
+    await page.goBack();
+    await expect(detalle).toBeHidden();
+  });
+
+  test('formas de trabajar sin precios, respaldo y puente a Adopción de IA', async ({ page }) => {
+    await page.goto('/es/consultoria');
+    const formas = page.locator('#formas');
+    await expect(formas.locator('h3')).toHaveText(['Una sesión', 'Un proyecto', 'Cada mes']);
+    // El único precio publicado es el de la sesión, en el formulario.
+    await expect(formas).not.toContainText('US$');
     await expect(formas.getByRole('link', { name: 'Acompañamiento mensual' })).toHaveAttribute(
       'href',
       '/es/consultoria/retainers',
     );
-    await expect(page.getByRole('link', { name: /Conoce el programa/ })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Conoce a Mei' })).toHaveAttribute(
       'href',
-      '/es/programas-aws',
+      '/es/consultoria/adopcion-ia',
     );
     await expect(
-      page.locator('header a[aria-current="page"]', { hasText: 'Consultoría' }),
+      page.locator('header a[aria-current="page"]', { hasText: 'Nube' }),
     ).not.toHaveCount(0);
   });
 
-  test('la agenda guarda las preguntas previas y avisa mientras no hay URL de reservas', async ({
+  test('sin JavaScript se leen los seis problemas y los casos llevan a su página', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/es/consultoria');
+    for (const ficha of await page.locator('.ficha').all()) await expect(ficha).toBeVisible();
+    await page.getByRole('link', { name: 'Ver el caso Glasslake' }).click();
+    await expect(page).toHaveURL(/\/es\/casos\/glasslake$/);
+    await context.close();
+  });
+
+  test('con reducir movimiento los pasos se ven terminados, sin quedarse fijos', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto('/es/consultoria');
+    await expect(page.locator('[data-fijo]')).toHaveCSS('position', 'static');
+    await page.locator('#pasos').scrollIntoViewIfNeeded();
+    await expect(page.locator('#pasos li[data-actual]')).toHaveCount(4);
+    await context.close();
+  });
+
+  test('el formulario corto guarda el interés, lo elegido y el WhatsApp con indicativo', async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, 'solo escritorio');
     await page.goto('/es/consultoria');
+    await page.getByRole('tab', { name: 'Migrar' }).click();
     const form = page.locator('#agenda form');
-    await expect(form.locator('input[name="formulario"]')).toHaveValue('consultoria');
-    await form.getByLabel('¿Qué quieres resolver?').selectOption('escalar');
-    await form.getByLabel('Nube o nubes que usas').fill('AWS y Google Cloud');
-    await form.getByLabel('Gasto mensual aproximado en la nube').fill('US$12.000');
-    // Desde el 27 nov 2026 la agenda pide nombre y teléfono, como todos los formularios.
+    await form.getByText('Sesión de arquitectura', { exact: false }).click();
     await form.getByLabel('Nombre').fill('Ana Pérez');
     await form.getByLabel('Correo').fill(`cto-${randomUUID()}@ejemplo.com`);
     await form.getByLabel('País').selectOption('MX');
-    await form.getByLabel('Teléfono').fill('55 1234 5678');
+    await form.getByLabel('WhatsApp').fill('55 1234 5678');
     await form.getByLabel(/Acepto la/).check();
     const peticion = page.waitForRequest((r) => r.url().endsWith('/api/solicitudes'));
-    await form.getByRole('button', { name: 'Elegir fecha y hora' }).click();
+    await form.getByRole('button', { name: 'Enviar mis datos' }).click();
     expect((await peticion).postDataJSON()).toMatchObject({
-      formulario: 'consultoria',
-      puerta: 'escalar',
-      nubes: 'AWS y Google Cloud',
-      gasto: 'US$12.000',
+      formulario: 'rapido',
+      interes: 'sesion',
+      detalle: 'migrar',
       nombre: 'Ana Pérez',
       pais: 'MX',
       telefono: '55 1234 5678',
       acepta: true,
     });
-    await expect(page.locator('#formulario-enviado')).toHaveText(
-      'Recibí tus datos. Te escribo para agendar la fecha.',
-    );
+    await expect(page.locator('#formulario-enviado')).toBeVisible();
   });
 
   test('"Agendar sesión" lleva a la agenda de Consultoría en todo el sitio', async ({ page }) => {
@@ -112,14 +174,14 @@ test.describe('Consultoría', () => {
   });
 });
 
-test.describe('Subpáginas de Consultoría', () => {
+test.describe('Subpáginas de Nube', () => {
   for (const [ruta, titulo] of SUBPAGINAS) {
     test(`${ruta} usa la plantilla común`, async ({ page }) => {
       await page.goto(ruta);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(titulo);
-      // La flecha es decorativa: el enlace se llama "Consultoría", como el del menú.
+      // La flecha es decorativa: el enlace se llama "Nube", como el del submenú.
       await expect(
-        page.locator('main').getByRole('link', { name: 'Consultoría', exact: true }),
+        page.locator('main').getByRole('link', { name: 'Nube', exact: true }),
       ).toHaveAttribute('href', '/es/consultoria');
       await expect(page.locator('[data-cifra-protagonista] [data-metrica]')).toBeVisible();
       await expect(page.getByRole('link', { name: /Ver el caso completo/ })).toHaveAttribute(
@@ -127,9 +189,7 @@ test.describe('Subpáginas de Consultoría', () => {
         /^\/es\/casos\/(utpn|glasslake)$/,
       );
       await expect(page.locator('main')).not.toContainText('[');
-      await expect(
-        page.locator('header a[aria-current="page"]', { hasText: 'Consultoría' }),
-      ).not.toHaveCount(0);
+      await expect(page.locator('header a[aria-current]', { hasText: 'Nube' })).not.toHaveCount(0);
     });
   }
 
@@ -154,24 +214,92 @@ test.describe('Subpáginas de Consultoría', () => {
 });
 
 test.describe('Adopción de IA', () => {
-  test('landing con header mínimo y certificaciones verificables', async ({ page }) => {
+  test('presenta el avatar sin nombrar herramientas y termina en WhatsApp y formulario', async ({
+    page,
+  }) => {
     await page.goto('/es/consultoria/adopcion-ia');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'Que tu equipo trabaje con IA todos los días',
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Un avatar de IA con la cara de tu empresa',
     );
     await expect(
-      page.locator('header').getByRole('navigation', { name: 'Navegación principal' }),
-    ).toHaveCount(0);
-    await expect(
-      page.locator('header').getByRole('link', { name: 'Hablemos de tu equipo' }),
-    ).toHaveAttribute('href', '#empezar');
-    const certificaciones = page.getByRole('link', { name: /Verificar/ });
-    await expect(certificaciones).toHaveCount(3);
-    await expect(certificaciones.first()).toHaveAttribute(
-      'href',
-      /^https:\/\/academy\.claude\.com\/verify\//,
-    );
-    await expect(page.getByText('Anthropic · Claude Academy · oct 2026').first()).toBeVisible();
+      page.locator('header a[aria-current="page"]', { hasText: 'Adopción de IA' }),
+    ).not.toHaveCount(0);
+    // Luis, 24 dic 2026: no se dice con qué está hecho, tampoco en los datos de la página.
+    const html = `${await page.title()} ${await page
+      .locator('meta[name="description"]')
+      .getAttribute('content')} ${await page.locator('main').innerText()}`;
+    expect(html).not.toMatch(/claude|anthropic|openai|gpt|gemini/i);
+    await expect(page.locator('#contacto a[href*="wa.me"]').first()).toBeVisible();
+    await expect(page.locator('#contacto form input[name="formulario"]')).toHaveValue('rapido');
+  });
+
+  test('armar un avatar cambia el mensaje de WhatsApp', async ({ page }) => {
+    await page.goto('/es/consultoria/adopcion-ia');
+    await page.locator('#crea').getByLabel('Nombre').fill('Lupe');
+    await expect
+      .poll(async () =>
+        mensaje(await page.locator('#contacto a[href*="wa.me"]').first().getAttribute('href')),
+      )
+      .toContain('Lupe');
+  });
+
+  // Luis, 24 dic 2026: la sección se queda en la pantalla hasta terminar, como en Nube.
+  test('las secciones por pasos no se van hasta terminar', async ({ page }) => {
+    await page.goto('/es/consultoria/adopcion-ia');
+    const alAvance = (id: string, k: number) =>
+      page.evaluate(
+        ([id, k]) => {
+          const tramo = document.querySelector<HTMLElement>(`#${id} [data-recorrido]`)!;
+          const largo = tramo.offsetHeight - (tramo.firstElementChild as HTMLElement).offsetHeight;
+          const top = tramo.getBoundingClientRect().top + scrollY + largo * Number(k);
+          scrollTo({ top, behavior: 'instant' });
+        },
+        [id, k] as const,
+      );
+    for (const [id, marca, pasos] of [
+      ['trabaja', 'data-ahora', 5],
+      ['camino', 'data-actual', 4],
+    ] as const) {
+      const titulo = page.locator(`#${id} h2`);
+      for (let i = 0; i < pasos; i++) {
+        await alAvance(id, (i + 0.4) / (pasos - 0.1));
+        await expect(titulo).toBeInViewport({ ratio: 1 });
+        await expect(page.locator(`#${id} ol > li`).nth(i)).toHaveAttribute(marca, '');
+      }
+    }
+  });
+
+  test('la persona autoriza y queda registrado; otra área empieza de nuevo', async ({ page }) => {
+    await page.goto('/es/consultoria/adopcion-ia');
+    const pasos = page.locator('#trabaja ol > li');
+    // Con el teclado: la página va sola hasta el paso del permiso.
+    await page.getByRole('button', { name: 'Autorizar' }).focus();
+    await expect(pasos.nth(3)).toHaveAttribute('data-ahora', '');
+    await page.keyboard.press('Enter');
+    await expect(pasos.nth(4)).toHaveAttribute('data-ahora', '');
+    await expect(pasos.nth(4)).toContainText('Transporte reservado. Lo autorizaste tú.');
+    await page.getByRole('button', { name: 'Soporte' }).click();
+    await expect(pasos.nth(0)).toHaveAttribute('data-ahora', '');
+    await expect(pasos.nth(0)).toContainText('garantía');
+    await expect(pasos.nth(4)).toContainText('Aquí queda lo que decidas.');
+  });
+
+  test('con reducir movimiento los pasos se ven completos, sin quedarse fijos', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto('/es/consultoria/adopcion-ia');
+    for (const fijo of await page.locator('[data-fijo]').all()) {
+      await expect(fijo).toHaveCSS('position', 'static');
+    }
+    await page.locator('#trabaja').scrollIntoViewIfNeeded();
+    await expect(page.locator('#trabaja li[data-falta]')).toHaveCount(0);
+    await context.close();
+  });
+
+  test('sin errores de accesibilidad', async ({ page }) => {
+    await page.goto('/es/consultoria/adopcion-ia');
     const { violations } = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
     expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
   });
@@ -190,50 +318,11 @@ test.describe('Adopción de IA', () => {
 });
 
 test.describe('Consultoría · motion', () => {
-  test('pieza 07: las puertas entran escalonadas y la prueba se anima al pasar el cursor', async ({
-    page,
-    isMobile,
-  }) => {
-    test.skip(isMobile, 'el cursor es de escritorio');
-    await page.goto('/es/consultoria');
-    const primera = page.locator('[data-mision]').first();
-    await expect(primera).toHaveCSS('opacity', '0');
-    await primera.scrollIntoViewIfNeeded();
-    await expect(primera).toHaveCSS('opacity', '1', { timeout: 3000 });
-    await page.waitForTimeout(900);
-    await primera.hover();
-    await expect
-      .poll(() =>
-        primera.evaluate(
-          (el) => el.querySelector('[data-viz]')!.getAnimations({ subtree: true }).length,
-        ),
-      )
-      .toBeGreaterThan(0);
-    expect(await primera.evaluate((el) => el.style.transform)).toContain('rotate');
-  });
-
-  test('casos: los pasos aparecen uno a uno al verse', async ({ page }) => {
-    await page.goto('/es/consultoria');
-    const paso = page.locator('[data-caso]').first().locator('[data-paso]').first();
-    await expect(paso).toHaveCSS('opacity', '0');
-    await page.locator('[data-caso]').first().scrollIntoViewIfNeeded();
-    await expect(paso).toHaveCSS('opacity', '1', { timeout: 3000 });
-  });
-
   test('subpágina: la cifra protagonista cuenta hasta su valor final', async ({ page }) => {
     await page.goto('/es/consultoria/escalar-infraestructura');
     const cifra = page.locator('[data-cifra-protagonista] [data-metrica]');
     await cifra.scrollIntoViewIfNeeded();
     await expect(cifra).not.toHaveText('US$62.000', { timeout: 1500 });
     await expect(cifra).toHaveText('US$62.000', { timeout: 4000 });
-  });
-
-  test('con reducir movimiento todo queda en su estado final', async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: 'reduce' });
-    const page = await context.newPage();
-    await page.goto('/es/consultoria');
-    await expect(page.locator('[data-mision]').first()).toHaveCSS('opacity', '1');
-    await expect(page.locator('[data-paso]').first()).toHaveCSS('opacity', '1');
-    await context.close();
   });
 });

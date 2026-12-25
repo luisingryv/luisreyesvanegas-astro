@@ -19,7 +19,7 @@ const { locale, content } = Astro.props;
 const indice = localizedPath(locale, 'casos');
 ---
 
-<Section tone="light" id="casos" class="relative" aria-labelledby="casos-titulo">
+<Section tone="dark" id="casos" class="casos-fondo relative" aria-labelledby="casos-titulo">
   <canvas
     class="pointer-events-none absolute inset-x-0 top-0 h-(--spacing-section-y) w-full"
     aria-hidden="true"
@@ -48,8 +48,8 @@ const indice = localizedPath(locale, 'casos');
               >
                 <span
                   class:list={[
-                    'burbuja-interior relative grid size-[clamp(108px,11vw,128px)] place-items-center rounded-full border-[1.5px] border-blue-300 p-3.5 text-center text-small leading-tight font-bold',
-                    grupo.destacado ? 'bg-surface-raised' : 'bg-surface',
+                    'burbuja-interior relative grid size-[clamp(108px,11vw,128px)] place-items-center rounded-full border-[1.5px] border-line p-3.5 text-center text-small leading-tight font-bold',
+                    grupo.destacado ? 'fondo-caja' : 'bg-surface-raised',
                   ]}
                 >
                   {caso.logo ? (
@@ -87,6 +87,12 @@ const indice = localizedPath(locale, 'casos');
 </Section>
 
 <style>
+  /* Las partículas deshacen el night de la sección anterior y dejan ver el azul profundo, que
+     vuelve a night abajo. */
+  :global(.casos-fondo) {
+    background: linear-gradient(var(--color-blue-800) 45%, var(--color-night));
+  }
+
   /* Brillo de burbuja de jabón. */
   .burbuja-interior::before {
     content: '';
@@ -96,7 +102,7 @@ const indice = localizedPath(locale, 'casos');
     width: 30%;
     height: 16%;
     border-radius: 50%;
-    background: color-mix(in oklab, var(--color-white) 85%, transparent);
+    background: color-mix(in oklab, var(--color-white) 34%, transparent);
     transform: rotate(-24deg);
     pointer-events: none;
   }

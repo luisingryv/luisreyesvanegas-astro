@@ -1,0 +1,24 @@
+---
+// "No soy para ti si…": con franqueza, en una sola banda.
+import Section from '../brand/Section.astro';
+import type { PaginaConsultoria } from '../../lib/content';
+
+interface Props {
+  content: PaginaConsultoria['noSoyParaTi'];
+}
+
+const { content } = Astro.props;
+---
+
+<Section tone="dark" class="pb-0!" aria-labelledby="franco-titulo" reveal>
+  <div class="fondo-marca rounded-lg px-[clamp(22px,4vw,64px)] py-[clamp(32px,4.4vw,72px)]">
+    <h2 id="franco-titulo" class="text-heading-lg font-bold text-balance">
+      {content.titulo}
+    </h2>
+    <ul class="mt-[clamp(20px,2.6vw,36px)] grid gap-x-[clamp(18px,3vw,48px)] gap-y-5 text-[clamp(20px,1.9vw,27px)] leading-tight md:grid-cols-3">
+      {content.items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </div>
+</Section>

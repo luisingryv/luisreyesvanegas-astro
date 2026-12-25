@@ -1,0 +1,396 @@
+---
+// "Así trabaja con tu equipo": una conversación de principio a fin (escucha, consulta, responde,
+// pide permiso y registra). La sección se queda fija mientras el desplazamiento recorre los cinco
+// pasos (Luis, 24 dic 2026: no se va hasta terminar); donde no cabe la lista completa se ve un paso
+// a la vez. Sin JavaScript se lee completa con el primer ejemplo; con JavaScript
+// (motion/adopcion/ronda.ts) se cambia de área y la persona decide el permiso.
+import PuestoAvatar from './PuestoAvatar.astro';
+import Container from '../brand/Container.astro';
+import Recorrido from '../motion/Recorrido.astro';
+import type { PaginaAdopcionIa } from '../../lib/content';
+
+interface Props {
+  content: PaginaAdopcionIa['trabaja'];
+}
+
+const { content } = Astro.props;
+const { pasos, casos } = content;
+const caso = casos[0]!;
+const datos = {
+  casos,
+  fuente: content.fuente,
+  pendiente: content.pendiente,
+  autorizado: content.autorizado,
+  noAutorizado: content.noAutorizado,
+};
+---
+
+<section
+  id="trabaja"
+  class="bg-surface"
+  data-theme="dark"
+  aria-labelledby="trabaja-titulo"
+  data-ronda={JSON.stringify(datos)}
+>
+  <Recorrido pantallas={4} class="ronda-fijo">
+    <Container class="ronda-rejilla">
+      <div class="ronda-lado">
+        <h2 id="trabaja-titulo" class="text-heading-lg font-bold text-balance">
+          {content.titulo}
+        </h2>
+        <div class="opciones-pildora ronda-areas solo-js" role="group" aria-label={content.areas}>
+          {casos.map((c, i) => (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-caso={i}>
+              {c.area}
+            </button>
+          ))}
+        </div>
+        <PuestoAvatar nombre="trabaja" />
+      </div>
+      <ol class="ronda">
+        <li>
+          <div>
+            <h3>{pasos.escucha.titulo}</h3>
+            <p>{pasos.escucha.texto}</p>
+          </div>
+          <p class="burbuja burbuja-tuya" data-pregunta>
+            {caso.pregunta}
+          </p>
+        </li>
+        <li>
+          <div>
+            <h3>{pasos.consulta.titulo}</h3>
+            <p>{pasos.consulta.texto}</p>
+          </div>
+          <ul class="documentos" data-documentos>
+            {caso.documentos.map((d) => (
+              <li>{d}</li>
+            ))}
+          </ul>
+        </li>
+        <li>
+          <div>
+            <h3>{pasos.responde.titulo}</h3>
+            <p>{pasos.responde.texto}</p>
+          </div>
+          <p class="burbuja">
+            <span data-respuesta>{caso.respuesta}</span>
+            <small data-fuente>
+              {content.fuente} {caso.documentos[caso.fuente]}
+            </small>
+          </p>
+        </li>
+        <li>
+          <div>
+            <h3>{pasos.permiso.titulo}</h3>
+            <p>{pasos.permiso.texto}</p>
+          </div>
+          <div class="permiso" data-permiso>
+            <b data-pide>{caso.permiso}</b>
+            <span class="solo-js flex gap-2">
+              <button type="button" class="boton boton-lleno" data-si>
+                {content.autorizar}
+              </button>
+              <button type="button" class="boton boton-linea" data-no>
+                {content.ahoraNo}
+              </button>
+            </span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>{pasos.registra.titulo}</h3>
+            <p>{pasos.registra.texto}</p>
+          </div>
+          <p aria-live="polite" data-registro>
+            {content.pendiente}
+          </p>
+        </li>
+      </ol>
+      <p class="ronda-nota text-small text-ink-muted">{content.nota}</p>
+    </Container>
+  </Recorrido>
+</section>
+
+<style is:global>
+  .ronda-fijo {
+    background: radial-gradient(36% 46% at 20% 58%, var(--color-blue-700), transparent);
+  }
+  .ronda-rejilla {
+    display: grid;
+    gap: 2rem clamp(24px, 4vw, 72px);
+    align-items: center;
+    padding-block: var(--spacing-section-y);
+  }
+  .ronda-lado {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+  .ronda-lado .puesto {
+    justify-self: center;
+    width: 100%;
+    max-width: 400px;
+  }
+  .ronda {
+    display: grid;
+    min-width: 0;
+  }
+  .ronda > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+    gap: 0.5rem 1.75rem;
+    align-items: center;
+    min-height: 92px;
+    padding: 1rem 0 1rem 2.125rem;
+  }
+  .ronda > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(50% - 8px);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-blue-400);
+    transition:
+      background-color 0.4s ease,
+      box-shadow 0.5s var(--ease-brand);
+  }
+  .ronda > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: calc(50% + 14px);
+    width: 2px;
+    height: calc(100% - 28px);
+    background: var(--color-panel-borde);
+  }
+  .ronda > li[data-ahora]::before {
+    background: var(--color-accent);
+    box-shadow: 0 0 0 7px color-mix(in oklab, var(--color-accent) 22%, transparent);
+  }
+  .ronda h3 {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .ronda > li > div:first-child p {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--color-ink-muted);
+  }
+  .ronda > li > :nth-child(2) {
+    transition:
+      opacity 0.5s ease,
+      transform 0.6s var(--ease-brand);
+  }
+  .ronda > li[data-falta] > :nth-child(2) {
+    opacity: 0.2;
+    transform: translateY(8px);
+    pointer-events: none;
+  }
+  .ronda > li[data-falta]::before {
+    background: var(--color-panel-borde);
+  }
+  .burbuja {
+    justify-self: start;
+    max-width: 32em;
+    padding: 0.8125rem 1.25rem;
+    border-radius: 24px 24px 24px 6px;
+    font-size: 1.125rem;
+    line-height: 1.35;
+    background: linear-gradient(120deg, var(--color-panel), var(--color-blue-800));
+  }
+  .burbuja small {
+    display: block;
+    margin-top: 0.3125rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-link);
+  }
+  .burbuja-tuya {
+    border-radius: 24px 24px 6px 24px;
+    background: linear-gradient(100deg, var(--color-blue-500), var(--color-boton-luz));
+  }
+  .documentos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .documentos li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5625rem 1rem;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1.5px var(--color-panel-borde);
+    transition:
+      box-shadow 0.3s ease,
+      background-color 0.3s ease;
+  }
+  /* Hoja de documento, dibujada con el color del enlace. */
+  .documentos li::before {
+    content: '';
+    width: 13px;
+    height: 16px;
+    background: var(--color-link);
+    clip-path: polygon(0 0, 62% 0, 100% 32%, 100% 100%, 0 100%);
+  }
+  .documentos li[data-lee] {
+    background: var(--color-panel);
+    box-shadow: inset 0 0 0 2px var(--color-accent);
+  }
+  .permiso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding: 0.875rem 0.875rem 0.875rem 1.375rem;
+    border-radius: 24px;
+    background: color-mix(in oklab, var(--color-panel) 45%, var(--color-night));
+    box-shadow: inset 0 0 0 2px var(--color-blue-400);
+  }
+  .permiso b {
+    font-size: 1.125rem;
+  }
+  .permiso .boton {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .permiso .boton-linea {
+    box-shadow: inset 0 0 0 1.5px var(--color-blue-400);
+  }
+  .permiso .boton:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .permiso[data-late] {
+    animation: permiso-late 1.6s 2 ease-in-out;
+  }
+  @keyframes permiso-late {
+    50% {
+      box-shadow:
+        inset 0 0 0 2px var(--color-accent),
+        0 0 0 8px color-mix(in oklab, var(--color-accent) 17%, transparent);
+    }
+  }
+  .ronda [data-registro] b {
+    color: var(--color-link);
+  }
+  @media (max-width: 40rem) {
+    .ronda > li {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+    .ronda > li::before {
+      top: 1.35rem;
+    }
+    .ronda > li:not(:last-child)::after {
+      top: 2.7rem;
+      height: calc(100% - 1.7rem);
+    }
+  }
+  @media (min-width: 64rem) {
+    .ronda-rejilla {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    }
+    .ronda-nota {
+      grid-column: 1 / -1;
+    }
+  }
+  /* Fija: ocupa la pantalla. Abajo, la nota queda a la altura del atajo de contacto. */
+  @media (min-height: 37.501rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .ronda-rejilla {
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: clamp(8px, 1.6vh, 20px) clamp(24px, 4vw, 72px);
+      box-sizing: border-box;
+      height: 100%;
+      max-width: calc(var(--width-container) + var(--spacing-gutter) * 2);
+      padding-block: clamp(20px, 4vh, 52px) 0;
+    }
+    .ronda-lado {
+      grid-template-rows: auto auto minmax(0, 1fr);
+      height: 100%;
+      min-height: 0;
+    }
+    .ronda-lado .puesto {
+      align-self: center;
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      max-height: 400px;
+    }
+    .ronda-nota {
+      display: flex;
+      align-items: center;
+      min-height: 72px;
+      padding-right: 9rem;
+    }
+  }
+  @media (min-width: 80rem) and (min-height: 37.501rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .ronda > li {
+      min-height: 0;
+      padding-block: clamp(4px, 2.4vh - 10px, 20px);
+    }
+  }
+  /* Un paso a la vez, con el avance arriba. */
+  @media (max-width: 79.99rem) and (min-height: 37.501rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .opciones-pildora.ronda-areas {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(var(--spacing-gutter) * -1);
+      padding-inline: var(--spacing-gutter);
+      scrollbar-width: none;
+    }
+    .ronda-areas > button {
+      flex: none;
+    }
+    .ronda {
+      row-gap: 1.25rem;
+    }
+    .ronda::before {
+      content: '';
+      height: 4px;
+      background: linear-gradient(
+        90deg,
+        var(--color-accent) calc(var(--avance, 0.2) * 100%),
+        var(--color-panel-borde) 0
+      );
+      mask: linear-gradient(90deg, black calc(100% - 8px), transparent 0) 0 0 /
+        calc((100% + 8px) / 5) 100%;
+    }
+    .ronda > li {
+      grid-area: 2 / 1;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 0.875rem;
+      padding: 0;
+      transition:
+        opacity 0.35s ease,
+        transform 0.5s var(--ease-brand);
+    }
+    .ronda > li::before,
+    .ronda > li::after {
+      display: none;
+    }
+    .ronda:has([data-ahora]) > li:not([data-ahora]),
+    .ronda:not(:has([data-ahora])) > li:not(:first-child) {
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ronda *,
+    .ronda *::before {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

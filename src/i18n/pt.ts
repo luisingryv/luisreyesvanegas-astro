@@ -24,8 +24,110 @@ export const pt: Dictionary = {
     sobreMi: 'Sobre mim',
     noticias: 'Notícias',
   },
+  // BORRADOR (24 dic 2026): submenú, atajo, formulario corto y mensajes de WhatsApp en portugués.
+  // Luis no los ha aprobado todavía.
+  submenu: {
+    nube: { titulo: 'Nuvem', texto: 'Custos, migração, segurança e arquitetura' },
+    adopcionIa: {
+      titulo: 'Adoção de IA',
+      texto: 'Um avatar para sua empresa e workshops para sua equipe',
+    },
+  },
+  atajo: {
+    grupo: 'Contato rápido',
+    whatsapp: 'WhatsApp',
+    escribeme: 'Escreva para mim no WhatsApp',
+    abrirMei: 'Abrir a Mei',
+    cerrar: 'Fechar',
+    hola: 'Olá, sou a Mei',
+    pregunta: 'Como você quer continuar?',
+    escribir: 'Escrever para o Luis',
+    datos: 'Deixar meus dados',
+    cerrarGlobo: 'Fechar a mensagem da Mei',
+    // BORRADOR (24 dic 2026): falta que Luis apruebe estos textos.
+    globos: {
+      saludo: 'Olá! Sou a Mei. Posso ajudar com algo?',
+      paginas: {
+        home: ['Precisa de ajuda com sua nuvem ou com IA?', 'Posso ajudar a encontrar algo?'],
+        consultoria: ['Quer saber mais sobre a consultoria?', 'Sua fatura de nuvem está subindo?'],
+        sesionArquitectura: ['Tem dúvidas sobre a sessão?'],
+        optimizarCostos: ['Sua fatura de nuvem está subindo?'],
+        escalarInfraestructura: ['Vai crescer e quer se preparar?'],
+        retainers: ['Quer saber como é o acompanhamento?'],
+        adopcionIa: ['Gostaria de um avatar na sua empresa?', 'Quer uma oficina para sua equipe?'],
+        productos: ['Quer saber mais sobre a Trama?'],
+        programasAws: ['Quer saber se sua empresa se qualifica?'],
+        casos: ['Seu caso se parece com algum destes?'],
+        eventos: ['Quer o Luis no seu evento?'],
+        speaker: ['Quer o Luis no seu evento?'],
+        prensa: ['Precisa de algo para sua matéria?'],
+        sobreMi: ['Quer saber mais sobre o Luis?'],
+        noticias: ['Posso ajudar com algo de nuvem ou de IA?'],
+        contacto: ['Posso ajudar a escolher por onde começar?'],
+        cv: [],
+        galerias: [],
+        privacidad: [],
+        terminos: [],
+      },
+    },
+  },
+  rapido: {
+    whatsapp: 'Fale comigo pelo WhatsApp',
+    traes: 'Você traz:',
+    cambiar: 'Mudar',
+    recado: 'Esta é a mensagem que chega para mim:',
+    titulo: 'Ou deixe seus dados e eu escrevo para você',
+    interes: 'Tenho interesse em',
+    telefono: 'WhatsApp',
+    enviar: 'Enviar meus dados',
+    enviado: 'Obrigado. Recebi seus dados e escrevo em breve.',
+  },
+  whatsapp: {
+    hola: 'Olá Luis, venho da {de}.',
+    conNombre: 'Olá Luis, sou {nombre} e venho da {de}.',
+    tema: 'Quero falar sobre {tema}.',
+    caso: 'Vi o caso {caso} e quero algo parecido para minha empresa.',
+    general: { de: 'sua página', quiero: 'Quero falar com você.' },
+    paginas: {
+      home: { de: 'sua página', quiero: 'Quero contar meu caso.' },
+      consultoria: { de: 'sua página de Nuvem', quiero: 'Quero falar do meu caso.' },
+      sesionArquitectura: {
+        de: 'página da sessão de arquitetura',
+        quiero: 'Quero agendar a minha.',
+      },
+      optimizarCostos: {
+        de: 'sua página de custos de nuvem',
+        quiero: 'Quero revisar minha fatura.',
+      },
+      escalarInfraestructura: {
+        de: 'sua página de escalar a infraestrutura',
+        quiero: 'Quero saber se a minha aguenta.',
+      },
+      retainers: {
+        de: 'sua página de acompanhamento mensal',
+        quiero: 'Quero saber como trabalharíamos.',
+      },
+      adopcionIa: {
+        de: 'sua página de Adoção de IA',
+        quiero: 'Quero um avatar para minha empresa.',
+      },
+      programasAws: {
+        de: 'sua página de programas da AWS',
+        quiero: 'Quero saber se minha empresa se qualifica.',
+      },
+      productos: { de: 'sua página de produtos', quiero: 'Quero conhecer a Trama AI.' },
+      casos: { de: 'sua página de casos', quiero: 'Quero algo parecido para minha empresa.' },
+      eventos: { de: 'sua página de eventos', quiero: 'Quero convidar você para falar.' },
+      speaker: { de: 'sua página de palestras', quiero: 'Quero convidar você para falar.' },
+      prensa: { de: 'sua página de imprensa', quiero: 'Quero pedir uma entrevista.' },
+      cv: { de: 'página do seu CV', quiero: 'Quero falar com você sobre uma vaga.' },
+      noticias: { de: 'sua página de notícias', quiero: 'Quero falar com você sobre um tema.' },
+    },
+  },
   header: {
     cta: 'Agendar sessão',
+    // Adopción de IA: lleva al contacto de la página.
+    hablemos: 'Vamos conversar',
     charlas: 'Convide-me para falar',
     prensa: 'Pedir uma entrevista',
     programas: 'Avaliar meu caso',
@@ -57,7 +159,7 @@ export const pt: Dictionary = {
       optimizarCostos: 'Otimizar custos de nuvem',
       escalarInfraestructura: 'Escalar sua infraestrutura',
       sesionArquitectura: 'Sessão de arquitetura',
-      adopcionIa: 'Adoção de IA com Claude',
+      adopcionIa: 'Adoção de IA',
       programasAws: 'Programa MAP da AWS',
       productos: 'Trama AI',
     },
@@ -107,6 +209,9 @@ export const pt: Dictionary = {
     revisa: 'Revise os campos marcados.',
     demasiadas: 'Já recebi várias mensagens deste e-mail. Tente novamente em uma hora.',
     verificacion: 'Não conseguimos verificar o envio. Tente novamente em alguns segundos.',
+    reserva:
+      'Enviei um e-mail para você. Abra o link para confirmar o horário: até lá ele não fica reservado.',
+    cupo: 'Esse horário não está mais livre. Escolha outro.',
     errores: {
       requerido: 'Preencha este campo.',
       invalido: 'Revise este dado.',
@@ -114,6 +219,87 @@ export const pt: Dictionary = {
       muyCorto: 'Escreva pelo menos {min} caracteres.',
       muyLargo: 'É longo demais.',
       debeAceptar: 'Para enviar a mensagem, aceite a política de privacidade.',
+    },
+  },
+  // Borrador de traducción: Luis no lo ha aprobado (24 dic 2026).
+  agenda: {
+    dia: 'Escolha o dia',
+    hora: 'Escolha o horário',
+    zona: 'No seu fuso: {zona}',
+    cargando: 'Buscando horários livres…',
+    sinCupos:
+      'Não há horários livres nos próximos dias. Envie seus dados e eu escrevo para agendar.',
+    correoAsunto: 'Confirme sua ligação com Luis Reyes Vanegas',
+    correoHola:
+      'Você pediu uma ligação gratuita de 20 minutos com Luis Reyes Vanegas para {fecha}.',
+    correoPide: 'Para confirmar, abra este link e aperte o botão:',
+    correoVence: 'O horário fica reservado quando você confirma. O link funciona até {vence}.',
+    correoIgnora: 'Se não foi você, ignore este e-mail: nada será agendado.',
+    citaTitulo: 'Ligação gratuita com Luis Reyes Vanegas · {nombre}',
+    citaDetalle:
+      'Ligação de 20 minutos para saber se posso ajudar e por onde convém começar. Se não puder participar, recuse este convite.',
+    tituloPagina: 'Confirme sua ligação',
+    confirmar: {
+      titulo: 'Confirme sua ligação',
+      texto:
+        'É uma ligação gratuita de 20 minutos com Luis Reyes Vanegas. Ao confirmar, você recebe o convite com o link do Google Meet.',
+      boton: 'Confirmar a ligação',
+    },
+    confirmada: {
+      titulo: 'Sua ligação está confirmada',
+      texto: 'O convite com o link do Google Meet chega no seu e-mail.',
+    },
+    ocupado: {
+      titulo: 'Esse horário não está mais livre',
+      texto: 'Outra pessoa confirmou antes. Escolha outro horário.',
+    },
+    vencido: {
+      titulo: 'O link não funciona mais',
+      texto: 'Venceu ou está incompleto. Peça outro horário e você recebe um novo link.',
+    },
+    yaTiene: {
+      titulo: 'Você já tem uma ligação agendada',
+      texto: 'Procure o convite no seu e-mail. Se precisar mudar, escreva para mim.',
+    },
+    noDisponible: {
+      titulo: 'Não consegui confirmar a ligação',
+      texto: 'Algo falhou do meu lado. Abra o link do e-mail de novo em alguns minutos.',
+    },
+    otraHora: 'Escolher outro horário',
+  },
+  // Mei atiende a los visitantes. Textos aprobados por Luis el 24 dic 2026.
+  mei: {
+    saludo:
+      'Olá, sou a Mei, a assistente de inteligência artificial do Luis. Pergunte sobre o trabalho dele ou me conte do que você precisa.',
+    aviso:
+      'A Mei é uma inteligência artificial e pode errar. Guardamos a conversa para melhorar as respostas; não escreva senhas nem dados sensíveis.',
+    avisoEnlace: 'Como tratamos seus dados',
+    ejemplos: ['O que o Luis faz?', 'Como é a sessão de arquitetura?', 'Quero falar com o Luis'],
+    ejemplosEtiqueta: 'Ideias para começar',
+    conversacion: 'Conversa com a Mei',
+    etiqueta: 'Sua mensagem',
+    pista: 'Escreva sua mensagem',
+    enviar: 'Enviar',
+    escribiendo: 'A Mei está escrevendo…',
+    tuDijiste: 'Você:',
+    meiDijo: 'Mei:',
+    util: 'Ajudou',
+    noUtil: 'Não ajudou',
+    graciasOpinion: 'Obrigada. O Luis vai revisar.',
+    contactoTitulo: 'Seus dados para o Luis',
+    contactoMensaje: 'Do que você precisa',
+    contactoEnviado: 'Pronto, o Luis já recebeu seus dados. Ele responde em breve.',
+    nueva: 'Começar de novo',
+    apagada: 'Agora não posso conversar. Escreva para o Luis e ele responde em breve.',
+    apagadaEnlace: 'Ir para Contato',
+    errores: {
+      general: 'Não consegui responder. Tente de novo em um momento.',
+      demasiadas: 'São muitas mensagens seguidas. Espere um pouco ou escreva para o Luis.',
+      tope: 'Chegamos ao fim desta conversa. Para continuar, escreva para o Luis.',
+      descanso: 'Hoje já respondi tudo o que podia. Escreva para o Luis e ele responde em breve.',
+      ocupada: 'Ainda estou respondendo a sua mensagem anterior.',
+      verificacion: 'Não conseguimos verificar o envio. Tente de novo em alguns segundos.',
+      conversacion: 'Essa conversa já não está guardada. Vamos começar de novo.',
     },
   },
   contacto: {
@@ -142,7 +328,7 @@ export const pt: Dictionary = {
       title: 'Consultoria em arquitetura cloud e IA',
     },
     adopcionIa: {
-      title: 'Adoção de IA com Claude',
+      title: 'Adoção de IA',
     },
     casos: {
       title: 'Casos de sucesso',

@@ -1,0 +1,108 @@
+---
+// Contacto de Nube y Adopción de IA (Luis, 24 dic 2026): WhatsApp con el mensaje ya escrito o el
+// formulario corto. El mensaje dice de qué página viene la persona y qué eligió en ella; se ve
+// antes de abrir WhatsApp. Reemplaza la agenda (#agenda) y el cierre de Adopción de IA.
+import BotonWhatsapp from '../brand/BotonWhatsapp.astro';
+import Section from '../brand/Section.astro';
+import { FormularioRapido } from '../formularios/FormularioRapido';
+import { getDictionary } from '../../i18n';
+import type { PublishedLocale } from '../../i18n/config';
+import { localizedPath, type RouteKey } from '../../i18n/routes';
+import type { FormularioGeneral, SeccionContacto } from '../../lib/content';
+import { mensajeDeWhatsapp, paginaDeWhatsapp } from '../../lib/whatsapp';
+
+interface Props {
+  locale: PublishedLocale;
+  id: string;
+  ruta: RouteKey;
+  content: SeccionContacto;
+  comunes: FormularioGeneral;
+}
+
+const { locale, id, ruta, content, comunes } = Astro.props;
+const t = getDictionary(locale);
+const primero = content.intereses[0]!;
+const mensaje = mensajeDeWhatsapp(t.whatsapp, { ruta, quiero: primero.quiero });
+const datos = {
+  textos: t.whatsapp,
+  pagina: paginaDeWhatsapp(t.whatsapp, ruta),
+  trae: content.trae,
+  intereses: Object.fromEntries(
+    content.intereses.map(({ valor, quiero, ademas, trae }) => [valor, { quiero, ademas, trae }]),
+  ),
+};
+---
+
+<Section
+  tone="dark"
+  id={id}
+  class="fondo-contacto"
+  aria-labelledby={`${id}-titulo`}
+  data-guarda-atajo
+  data-contacto={JSON.stringify(datos)}
+>
+  <div class="grid items-center gap-x-[clamp(28px,5vw,96px)] gap-y-10 lg:grid-cols-2">
+    <div class="flex min-w-0 flex-col items-start gap-5">
+      <h2 id={`${id}-titulo`} class="text-heading-lg font-bold text-balance">
+        {content.titulo}
+      </h2>
+      <p class="text-texto-azul">
+        {t.rapido.traes} <b class="text-ink" data-trae set:text={primero.trae ?? content.trae} />{' '}
+        <a
+          href={content.cambiar}
+          class="ml-1 inline-block py-2 font-bold text-link underline underline-offset-4"
+        >
+          {t.rapido.cambiar}
+        </a>
+      </p>
+      <BotonWhatsapp texto={t.rapido.whatsapp} mensaje={mensaje} vivo />
+      <div class="flex w-full items-center gap-1">
+        <slot name="compania" />
+        <p class="max-w-[28em] rounded-lg rounded-bl-[6px] bg-panel-alto px-5 py-3.5">
+          <span class="mb-1 block text-small text-blue-200">{t.rapido.recado}</span>
+          <span data-recado aria-live="polite">
+            {mensaje}
+          </span>
+        </p>
+      </div>
+    </div>
+    <FormularioRapido
+      contacto={{ ...comunes.campos, telefono: t.rapido.telefono }}
+      textos={{
+        titulo: t.rapido.titulo,
+        interes: t.rapido.interes,
+        correo: comunes.campos.correo,
+        autorizacion: comunes.autorizacion,
+        enviar: t.rapido.enviar,
+        enviado: t.rapido.enviado,
+        error: comunes.error,
+      }}
+      intereses={content.intereses.map(({ valor, texto }) => ({ valor, texto }))}
+      mensajes={t.formulario}
+      idioma={locale}
+      pagina={localizedPath(locale, ruta)}
+      politicaHref={localizedPath(locale, 'privacidad')}
+      agenda={t.agenda}
+    />
+  </div>
+</Section>
+
+<style>
+  .fondo-contacto {
+    background:
+      linear-gradient(var(--color-night), transparent 24% 74%, var(--color-night)),
+      radial-gradient(60% 80% at 20% 60%, var(--color-blue-700), transparent), var(--color-night);
+  }
+</style>
+
+<script>
+  import { mejorarFormulario } from '../formularios/formulario';
+  import { conectarAgenda } from '../formularios/agenda';
+  import { conectarContacto } from '../formularios/contacto';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-formulario]')) {
+    mejorarFormulario(form);
+  }
+  conectarContacto();
+  conectarAgenda();
+</script>

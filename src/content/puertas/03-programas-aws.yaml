@@ -17,9 +17,22 @@ prueba:
   pt: 'US$62.000 em créditos AWS (MAP)'
 destino:
   ruta: programasAws
-viz:
-  tipo: anillo
-  leyenda:
-    es: 'Según elegibilidad · 25% al aprobar, 75% con los hitos'
-    en: 'Subject to eligibility · 25% on approval, 75% with the milestones'
-    pt: 'Conforme a elegibilidade · 25% na aprovação, 75% com os marcos'
+maqueta:
+  escena: 'programas'
+  descripcion:
+    es: 'Una parte del costo se separa y la cubren créditos de AWS.'
+    en: 'Part of the cost splits off and AWS credits cover it.'
+    pt: 'Uma parte do custo se separa e é coberta por créditos da AWS.'
+  rotulos:
+    pagas:
+      es: 'Lo pagas tú'
+      en: 'You pay for it'
+      pt: 'Você paga'
+    creditos:
+      es: 'US$62.000 en créditos'
+      en: 'US$62,000 in credits'
+      pt: 'US$62.000 em créditos'
+    queda:
+      es: 'Lo que queda a tu cargo'
+      en: 'What’s left for you to pay'
+      pt: 'O que fica por sua conta'

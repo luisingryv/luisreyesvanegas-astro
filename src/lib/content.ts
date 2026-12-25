@@ -600,10 +600,11 @@ export async function getPaginaConsultoria(locale: PublishedLocale) {
   if (!entry) throw new Error('Falta src/content/paginas/consultoria.yaml.');
   const pagina = resolveLocalized(entry.data, locale, 'paginas/consultoria');
   const casos = await Promise.all(
-    entry.data.casos.lista.map(async (ref) => {
+    pagina.casos.lista.map(async ({ caso: ref, ...propio }) => {
       const caso = await getCaso(ref.id, locale);
       if (!caso.consultoria) throw new Error(`El caso ${ref.id} necesita su versión con pasos.`);
-      return { id: caso.id, ...caso.consultoria };
+      const { titulo, metrica, pasos } = caso.consultoria;
+      return { id: caso.id, logo: caso.logoClaro ?? caso.logo, titulo, metrica, pasos, ...propio };
     }),
   );
   return { ...pagina, casos: { ...pagina.casos, lista: casos } };
@@ -622,19 +623,9 @@ export type Servicio = Awaited<ReturnType<typeof getServicio>>;
 export async function getPaginaAdopcionIa(locale: PublishedLocale) {
   const entry = await getEntry('adopcionIa', 'adopcion-ia');
   if (!entry) throw new Error('Falta src/content/paginas/adopcion-ia.yaml.');
-  const pagina = resolveLocalized(entry.data, locale, 'paginas/adopcion-ia');
-  const todas = await getCertificaciones(locale);
-  const certificaciones = entry.data.prueba.certificaciones.map((ref) => {
-    const cert = todas.find((c) => c.id === ref.id);
-    if (!cert?.verificacion) throw new Error(`La certificación ${ref.id} necesita su enlace.`);
-    return {
-      id: cert.id,
-      nombre: cert.nombre,
-      detalle: [cert.emisor, cert.fecha].filter(Boolean).join(' · '),
-      url: cert.verificacion,
-    };
-  });
-  return { ...pagina, prueba: { ...pagina.prueba, certificaciones } };
+  return resolveLocalized(entry.data, locale, 'paginas/adopcion-ia');
 }
 
 export type PaginaAdopcionIa = Awaited<ReturnType<typeof getPaginaAdopcionIa>>;
+/** Contacto de Nube y Adopción de IA (WhatsApp o formulario corto). */
+export type SeccionContacto = PaginaAdopcionIa['contacto'];

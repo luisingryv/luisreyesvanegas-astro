@@ -1,0 +1,28 @@
+---
+// Lugar de la página donde puede estar el avatar (24 dic 2026). Sin JavaScript o sin WebGL se ve
+// el dibujo plano; con la figura en 3D, el avatar va de puesto en puesto y donde no está queda su
+// huella punteada.
+import DibujoAvatar from '../brand/DibujoAvatar.astro';
+import { contorno, type NombreColor, type NombreForma } from '../motion/avatar/formas';
+
+interface Props {
+  nombre: 'hero' | 'trabaja' | 'control' | 'crea' | 'contacto' | 'puente';
+  /** De Mei (la estrella azul) o el avatar que arma la persona. */
+  forma?: NombreForma;
+  color?: NombreColor;
+  class?: string;
+}
+
+const { nombre, forma = 'estrella', color = 'azul', class: className } = Astro.props;
+---
+
+<div
+  class:list={['puesto', className]}
+  data-puesto={nombre}
+  data-propio={forma === 'estrella' ? undefined : ''}
+>
+  <svg class="puesto-huella" viewBox="0 0 100 100" aria-hidden="true">
+    <path d={contorno(forma, 38)}></path>
+  </svg>
+  <DibujoAvatar forma={forma} color={color} class="puesto-plano" />
+</div>

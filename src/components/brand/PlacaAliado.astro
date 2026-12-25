@@ -1,0 +1,17 @@
+---
+// Logo de una empresa aliada (EvolutecC, Nexa Connect) en su versión a color: una placa blanca
+// pequeña dentro de una caja translúcida, para no llenar la página de blanco.
+---
+
+<div class="placa grid min-h-55 place-items-center self-stretch rounded-lg p-[clamp(20px,3vw,40px)]">
+  <div class="grid w-full max-w-88 place-items-center rounded-md bg-white px-8 py-9">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .placa {
+    border: 1px solid color-mix(in oklab, var(--color-white) 14%, transparent);
+    background: color-mix(in oklab, var(--color-white) 7%, transparent);
+  }
+</style>

@@ -3,7 +3,8 @@ import type { HTMLAttributes } from 'astro/types';
 import Container from './Container.astro';
 
 interface Props extends HTMLAttributes<'section'> {
-  tone?: 'dark' | 'dark-raised' | 'light' | 'light-raised' | 'brand';
+  /** Un solo estilo oscuro (Luis, 24 dic 2026): raised sube al azul profundo con degradado. */
+  tone?: 'dark' | 'dark-raised' | 'brand';
   spacing?: 'section' | 'hero';
   separator?: boolean;
   /** Aparición suave al entrar en pantalla (no en el hero ni en secciones con pieza propia). */
@@ -11,7 +12,7 @@ interface Props extends HTMLAttributes<'section'> {
 }
 
 const {
-  tone = 'light',
+  tone = 'dark',
   spacing = 'section',
   separator = false,
   reveal = false,
@@ -20,11 +21,9 @@ const {
 } = Astro.props;
 
 const tones = {
-  dark: { theme: 'dark', bg: 'bg-surface' },
-  'dark-raised': { theme: 'dark', bg: 'bg-surface-raised' },
-  light: { theme: undefined, bg: 'bg-surface' },
-  'light-raised': { theme: undefined, bg: 'bg-surface-raised' },
-  brand: { theme: 'brand', bg: 'bg-surface' },
+  dark: { theme: 'dark', bg: spacing === 'hero' ? 'fondo-hero' : 'bg-surface' },
+  'dark-raised': { theme: 'dark', bg: 'fondo-profundo' },
+  brand: { theme: 'brand', bg: 'fondo-marca' },
 } as const;
 ---
 

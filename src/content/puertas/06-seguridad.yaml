@@ -18,6 +18,18 @@ prueba:
 destino:
   ruta: consultoria
   ancla: agenda
-viz:
-  tipo: sellos
-  sellos: ['ISO 27001', 'SOC 2']
+maqueta:
+  escena: 'segura'
+  descripcion:
+    es: 'Cinco accesos directos desde internet se reemplazan por un muro y una sola entrada.'
+    en: 'Five direct accesses from the internet are replaced by a wall and a single entry.'
+    pt: 'Cinco acessos diretos pela internet são substituídos por um muro e uma única entrada.'
+  rotulos:
+    abiertas:
+      es: 'Cinco entradas abiertas'
+      en: 'Five open entries'
+      pt: 'Cinco entradas abertas'
+    una:
+      es: 'Una sola puerta, controlada'
+      en: 'A single, controlled door'
+      pt: 'Uma única porta, controlada'

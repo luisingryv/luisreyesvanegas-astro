@@ -21,7 +21,7 @@ const { textos, foto, pdfHref, linkedin } = Astro.props;
 ---
 
 <Section
-  tone="light"
+  tone="dark"
   id="descargar"
   class="py-[clamp(40px,6vw,80px)]! pb-[clamp(40px,5vw,64px)]!"
   aria-labelledby="cv-titulo"
@@ -50,7 +50,7 @@ const { textos, foto, pdfHref, linkedin } = Astro.props;
       </div>
       <dl class="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-8 text-[15px] leading-[1.45]">
         {textos.datos.map((dato) => (
-          <div class="border-t border-line-on-light py-4">
+          <div class="border-t border-line py-4">
             <dt class="mb-1 text-[11px] font-bold tracking-[0.12em] text-link uppercase">
               {dato.clave}
             </dt>

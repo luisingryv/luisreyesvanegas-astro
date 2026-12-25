@@ -93,9 +93,8 @@ test.describe('Home · contenido', () => {
     await expect(
       page.locator('section[aria-labelledby="evolutecc-franja-titulo"] img'),
     ).toHaveAttribute('alt', 'EvolutecC');
-    // Sin entradas de blog ni número de WhatsApp todavía; nada entre corchetes.
+    // Sin entradas de blog todavía; nada entre corchetes.
     await expect(page.locator('#blog')).toHaveCount(0);
-    await expect(page.getByText('WhatsApp')).toHaveCount(0);
     await expect(page.locator('body')).not.toContainText('[');
   });
 });

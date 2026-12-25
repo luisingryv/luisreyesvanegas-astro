@@ -19,7 +19,7 @@ const { href, fondo, fondoHover, externo = true, class: clase } = Astro.props;
   href={href}
   target={externo ? '_blank' : undefined}
   rel={externo ? 'noopener' : undefined}
-  class:list={['boton-marca inline-flex items-center rounded-pill font-bold', clase]}
+  class:list={['boton boton-marca inline-flex items-center rounded-pill font-bold', clase]}
   style={`--fondo: ${fondo}; --fondo-hover: ${fondoHover};`}
 >
   <slot />

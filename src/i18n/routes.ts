@@ -17,6 +17,8 @@ export const routes = {
   speaker: 'speaker',
   prensa: 'prensa',
   contacto: 'contacto',
+  // Confirmación de la llamada gratis: se llega desde el correo; no va en el menú ni en el sitemap.
+  confirmarLlamada: 'agenda/confirmar',
   cv: 'cv',
   // Noticias (21 nov 2026): índice; cada noticia vive en noticias/<id>.
   noticias: 'noticias',
@@ -29,13 +31,15 @@ export const routes = {
 
 export type RouteKey = keyof typeof routes;
 
-/** Sección del menú a la que pertenece cada subpágina (para marcarla como actual). */
+/**
+ * Sección del menú a la que pertenece cada subpágina (para marcarla como actual). Adopción de IA
+ * tiene su propio lugar en el submenú de Consultoría desde el 24 dic 2026.
+ */
 export const seccionDe: Partial<Record<RouteKey, RouteKey>> = {
   sesionArquitectura: 'consultoria',
   optimizarCostos: 'consultoria',
   escalarInfraestructura: 'consultoria',
   retainers: 'consultoria',
-  adopcionIa: 'consultoria',
 };
 
 export function localizedPath(locale: Locale, route: RouteKey, hash?: string): string {

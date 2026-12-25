@@ -1,0 +1,157 @@
+---
+// Submenú de Consultoría (Luis, 24 dic 2026): Nube y Adopción de IA. En escritorio es un
+// desplegable (<details>, funciona sin JavaScript) que también abre al pasar el cursor; en el menú
+// del celular las dos páginas van a la vista debajo del título.
+import DibujoAvatar from './DibujoAvatar.astro';
+import type { PublishedLocale } from '../../i18n/config';
+import { getDictionary } from '../../i18n';
+import { localizedPath, type RouteKey } from '../../i18n/routes';
+
+interface Props {
+  locale: PublishedLocale;
+  /** Página actual: la de Adopción de IA o cualquiera de las de Nube. */
+  current?: RouteKey;
+  variante: 'desplegable' | 'lista';
+}
+
+const { locale, current, variante } = Astro.props;
+const t = getDictionary(locale);
+const items = [
+  { ruta: 'consultoria', ...t.submenu.nube },
+  { ruta: 'adopcionIa', ...t.submenu.adopcionIa },
+] as const;
+const enSeccion = items.some((item) => item.ruta === current);
+---
+
+{variante === 'desplegable' ? (
+  <details class="submenu group relative" data-submenu>
+    <summary
+      class:list={[
+        'flex cursor-pointer list-none items-center gap-1.5 border-b-2 py-2.5 transition-colors duration-150 [&::-webkit-details-marker]:hidden',
+        enSeccion ? 'border-current text-link' : 'border-transparent text-ink hover:text-link',
+      ]}
+    >
+      {t.nav.consultoria}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        class="size-3.5 transition-transform duration-300 ease-brand group-open:rotate-180"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </summary>
+    <ul class="submenu-panel absolute top-full -left-5 z-50 mt-2 grid w-105 gap-1 rounded-lg bg-blue-700 p-2.5 shadow-lg">
+      {items.map((item) => (
+        <li>
+          <a
+            href={localizedPath(locale, item.ruta)}
+            aria-current={item.ruta === current ? 'page' : undefined}
+            class:list={[
+              'grid grid-cols-[3.25rem_minmax(0,1fr)] items-center gap-3.5 rounded-[16px] px-3.5 py-3 transition-colors duration-200 hover:bg-blue-500',
+              item.ruta === current && 'bg-blue-800',
+            ]}
+          >
+            <span aria-hidden="true">
+              {item.ruta === 'consultoria' ? (
+                <svg viewBox="0 0 48 48" class="size-13">
+                  <path class="fill-blue-300" d="M24 5 42 15 24 25 6 15z" />
+                  <path class="fill-blue-500" d="M6 15 24 25v18L6 33z" />
+                  <path class="fill-blue-400" d="M42 15 24 25v18l18-10z" />
+                </svg>
+              ) : (
+                <DibujoAvatar class="size-13" />
+              )}
+            </span>
+            <span class="grid gap-1">
+              <span class="text-body leading-none font-bold text-white">{item.titulo}</span>
+              <span class="text-small leading-snug font-normal text-blue-200">{item.texto}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
+) : (
+  <div>
+    <p class="py-2.5 text-ink-muted">{t.nav.consultoria}</p>
+    <ul class="grid gap-1 pb-1">
+      {items.map((item) => (
+        <li>
+          <a
+            href={localizedPath(locale, item.ruta)}
+            aria-current={item.ruta === current ? 'page' : undefined}
+            class:list={[
+              'grid gap-0.5 rounded-[16px] bg-surface-raised px-4 py-3 transition-colors duration-150 hover:bg-blue-700',
+              item.ruta === current ? 'text-link' : 'text-ink',
+            ]}
+          >
+            <span class="font-bold">{item.titulo}</span>
+            <span class="text-small font-normal text-ink-muted">{item.texto}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<style>
+  /* Puente entre el título y la lista: el cursor pasa sin que se cierre. */
+  .submenu-panel::before {
+    content: '';
+    position: absolute;
+    inset: -14px 0 auto;
+    height: 14px;
+  }
+  .submenu[open] .submenu-panel {
+    animation: submenu-entra 0.35s var(--ease-brand);
+  }
+  @keyframes submenu-entra {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .submenu[open] .submenu-panel {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Con mouse abre al pasar el cursor. Se cierra al salir, al hacer clic fuera o con Escape.
+  const submenus = document.querySelectorAll<HTMLDetailsElement>('details[data-submenu]');
+  for (const menu of submenus) {
+    const titulo = menu.querySelector('summary')!;
+    let abrioElCursor = false;
+    menu.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || menu.open) return;
+      menu.open = true;
+      // El clic que sigue a la entrada del cursor no debe cerrarlo.
+      abrioElCursor = true;
+      setTimeout(() => (abrioElCursor = false), 400);
+    });
+    menu.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') menu.open = false;
+    });
+    titulo.addEventListener('click', (e) => {
+      if (abrioElCursor) e.preventDefault();
+    });
+    menu.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !menu.contains(e.relatedTarget as Node)) menu.open = false;
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      titulo.focus();
+    });
+  }
+</script>

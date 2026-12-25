@@ -1,227 +1,703 @@
-# Textos de Adopción de IA, tal cual el prototipo (Luis lo aprobó el 18 nov 2026; se publica
-# desde el 20 nov 2026). Las certificaciones salen de su colección.
+# Textos de Adopción de IA. Página nueva del 24 dic 2026: el avatar para empresas, con Mei como
+# ejemplo, y los talleres. ES: del prototipo que Luis revisó. EN y PT: BORRADOR, Luis no los ha
+# aprobado. No se nombran las herramientas con las que se construye (Luis, 24 dic 2026).
 hero:
-  eyebrow:
-    es: 'Adopción de IA con Claude'
-    en: 'AI adoption with Claude'
-    pt: 'Adoção de IA com Claude'
   titulo:
-    es: 'Que tu equipo trabaje con IA todos los días, no solo cuando se acuerda.'
-    en: 'Get your team working with AI every day, not just when they remember.'
-    pt: 'Que sua equipe trabalhe com IA todos os dias, não só quando se lembra.'
+    es: 'Un avatar de IA con la cara de tu empresa'
+    en: "An AI avatar with your company's face"
+    pt: 'Um avatar de IA com a cara da sua empresa'
   texto:
-    es: 'Acompaño a empresas a llevar su trabajo diario a Claude de forma segura: decidir qué delegar, montar proyectos con las instrucciones y los datos correctos, y que las personas se concentren en lo que necesita criterio humano.'
-    en: 'I help companies move their daily work to Claude safely: deciding what to delegate, setting up projects with the right instructions and data, and letting people focus on what needs human judgment.'
-    pt: 'Acompanho empresas a levar seu trabalho diário para o Claude com segurança: decidir o que delegar, montar projetos com as instruções e os dados certos, e fazer com que as pessoas se concentrem no que precisa de critério humano.'
-  hablemos:
-    es: 'Hablemos de tu equipo'
-    en: "Let's talk about your team"
-    pt: 'Vamos falar da sua equipe'
-  comoTrabajo:
-    es: 'Cómo trabajo'
-    en: 'How I work'
-    pt: 'Como trabalho'
-cuatroD:
-  eyebrow:
-    es: 'El método'
-    en: 'The method'
-    pt: 'O método'
+    es: 'Habla con tu equipo, conoce lo que tu empresa sabe y pide permiso antes de actuar.'
+    en: 'It talks with your team, knows what your company knows and asks for permission before acting.'
+    pt: 'Fala com sua equipe, conhece o que sua empresa sabe e pede permissão antes de agir.'
+  quiero:
+    es: 'Quiero mi avatar'
+    en: 'I want my avatar'
+    pt: 'Quero meu avatar'
+  arma:
+    es: 'Arma el tuyo'
+    en: 'Build yours'
+    pt: 'Monte o seu'
+  invita:
+    es: 'Ella es Mei, nuestro avatar. Tócala y mira cómo responde.'
+    en: 'This is Mei, our avatar. Tap her and see how she responds.'
+    pt: 'Esta é a Mei, nosso avatar. Toque nela e veja como responde.'
+  gestos:
+    - gesto: 'asintiendo'
+      texto:
+        es: 'Dice que sí: puede hacerlo.'
+        en: 'She says yes: she can do it.'
+        pt: 'Diz que sim: pode fazer.'
+    - gesto: 'negando'
+      texto:
+        es: 'Dice que no: eso no lo tiene permitido.'
+        en: "She says no: she isn't allowed to do that."
+        pt: 'Diz que não: isso não é permitido para ela.'
+    - gesto: 'confundida'
+      texto:
+        es: 'No entendió y pide que se lo repitas.'
+        en: "She didn't understand and asks you to repeat it."
+        pt: 'Não entendeu e pede para você repetir.'
+    - gesto: 'celebrando'
+      texto:
+        es: 'Celebra cuando termina una tarea.'
+        en: 'She celebrates when she finishes a task.'
+        pt: 'Comemora quando termina uma tarefa.'
+    - gesto: 'sorprendida'
+      texto:
+        es: 'Encontró algo que debes ver.'
+        en: 'She found something you should see.'
+        pt: 'Encontrou algo que você deve ver.'
+    - gesto: 'estirandose'
+      texto:
+        es: 'Se estira después de un rato sin trabajo.'
+        en: 'She stretches after a while without work.'
+        pt: 'Se espreguiça depois de um tempo sem trabalho.'
+trabaja:
   titulo:
-    es: 'El framework 4D de Anthropic'
-    en: "Anthropic's 4D framework"
-    pt: 'O framework 4D da Anthropic'
+    es: 'Así trabaja con tu equipo'
+    en: 'This is how it works with your team'
+    pt: 'É assim que trabalha com sua equipe'
+  areas:
+    es: 'Elige un área'
+    en: 'Choose an area'
+    pt: 'Escolha uma área'
+  pasos:
+    escucha:
+      titulo:
+        es: 'Escucha'
+        en: 'Listens'
+        pt: 'Escuta'
+      texto:
+        es: 'Le hablas como a un colega.'
+        en: 'You talk to it like a colleague.'
+        pt: 'Você fala com ele como com um colega.'
+    consulta:
+      titulo:
+        es: 'Consulta'
+        en: 'Checks'
+        pt: 'Consulta'
+      texto:
+        es: 'Solo lo que tu empresa le dio.'
+        en: 'Only what your company gave it.'
+        pt: 'Só o que sua empresa lhe deu.'
+    responde:
+      titulo:
+        es: 'Responde'
+        en: 'Answers'
+        pt: 'Responde'
+      texto:
+        es: 'Y dice de dónde lo sacó.'
+        en: 'And says where it got it from.'
+        pt: 'E diz de onde tirou.'
+    permiso:
+      titulo:
+        es: 'Pide permiso'
+        en: 'Asks for permission'
+        pt: 'Pede permissão'
+      texto:
+        es: 'Decides tú. Pruébalo.'
+        en: 'You decide. Try it.'
+        pt: 'Você decide. Experimente.'
+    registra:
+      titulo:
+        es: 'Registra'
+        en: 'Records'
+        pt: 'Registra'
+      texto:
+        es: 'Queda quién lo pidió y quién lo aprobó.'
+        en: 'It keeps who asked for it and who approved it.'
+        pt: 'Fica quem pediu e quem aprovou.'
+  autorizar:
+    es: 'Autorizar'
+    en: 'Allow'
+    pt: 'Autorizar'
+  ahoraNo:
+    es: 'Ahora no'
+    en: 'Not now'
+    pt: 'Agora não'
+  fuente:
+    es: 'Fuente:'
+    en: 'Source:'
+    pt: 'Fonte:'
+  pendiente:
+    es: 'Aquí queda lo que decidas.'
+    en: 'What you decide is recorded here.'
+    pt: 'Aqui fica o que você decidir.'
+  autorizado:
+    es: 'Lo autorizaste tú.'
+    en: 'You allowed it.'
+    pt: 'Você autorizou.'
+  noAutorizado:
+    es: 'No lo autorizaste. No se hizo ningún cambio.'
+    en: "You didn't allow it. Nothing was changed."
+    pt: 'Você não autorizou. Nada foi alterado.'
+  nota:
+    es: 'Las conversaciones son ejemplos.'
+    en: 'The conversations are examples.'
+    pt: 'As conversas são exemplos.'
+  casos:
+    - area:
+        es: 'Operaciones'
+        en: 'Operations'
+        pt: 'Operações'
+      pregunta:
+        es: '¿Alcanza el producto para el pedido del viernes?'
+        en: "Is there enough stock for Friday's order?"
+        pt: 'O produto é suficiente para o pedido de sexta?'
+      documentos:
+        - es: 'Inventario de hoy'
+          en: "Today's inventory"
+          pt: 'Estoque de hoje'
+        - es: 'Pedido del viernes'
+          en: "Friday's order"
+          pt: 'Pedido de sexta'
+        - es: 'Política de despachos'
+          en: 'Shipping policy'
+          pt: 'Política de despachos'
+      respuesta:
+        es: 'Sí. Después del despacho quedan 40 unidades de reserva.'
+        en: 'Yes. After shipping, 40 units remain in reserve.'
+        pt: 'Sim. Depois do despacho sobram 40 unidades de reserva.'
+      fuente: 0
+      permiso:
+        es: '¿Reservo el transporte?'
+        en: 'Shall I book the transport?'
+        pt: 'Reservo o transporte?'
+      hecho:
+        es: 'Transporte reservado.'
+        en: 'Transport booked.'
+        pt: 'Transporte reservado.'
+    - area:
+        es: 'Soporte'
+        en: 'Support'
+        pt: 'Suporte'
+      pregunta:
+        es: 'Un cliente pregunta si su garantía sigue vigente.'
+        en: 'A customer asks if their warranty is still valid.'
+        pt: 'Um cliente pergunta se a garantia ainda vale.'
+      documentos:
+        - es: 'Ficha del cliente'
+          en: 'Customer record'
+          pt: 'Ficha do cliente'
+        - es: 'Condiciones de garantía'
+          en: 'Warranty terms'
+          pt: 'Condições de garantia'
+        - es: 'Casos anteriores'
+          en: 'Previous cases'
+          pt: 'Casos anteriores'
+      respuesta:
+        es: 'Sigue vigente hasta marzo. Ya preparé la respuesta.'
+        en: "It's valid until March. I've already prepared the reply."
+        pt: 'Vale até março. Já preparei a resposta.'
+      fuente: 1
+      permiso:
+        es: '¿Se la envío?'
+        en: 'Shall I send it?'
+        pt: 'Envio para ele?'
+      hecho:
+        es: 'Respuesta enviada al cliente.'
+        en: 'Reply sent to the customer.'
+        pt: 'Resposta enviada ao cliente.'
+    - area:
+        es: 'Talento humano'
+        en: 'Human resources'
+        pt: 'Recursos humanos'
+      pregunta:
+        es: '¿Cuántos días de vacaciones me quedan?'
+        en: 'How many vacation days do I have left?'
+        pt: 'Quantos dias de férias ainda tenho?'
+      documentos:
+        - es: 'Tu ficha'
+          en: 'Your record'
+          pt: 'Sua ficha'
+        - es: 'Política de vacaciones'
+          en: 'Vacation policy'
+          pt: 'Política de férias'
+        - es: 'Calendario del equipo'
+          en: 'Team calendar'
+          pt: 'Calendário da equipe'
+      respuesta:
+        es: 'Te quedan 9 días y la segunda semana de enero está libre en tu equipo.'
+        en: 'You have 9 days left and the second week of January is free in your team.'
+        pt: 'Você tem 9 dias e a segunda semana de janeiro está livre na sua equipe.'
+      fuente: 2
+      permiso:
+        es: '¿Envío la solicitud a tu líder?'
+        en: 'Shall I send the request to your manager?'
+        pt: 'Envio a solicitação ao seu gestor?'
+      hecho:
+        es: 'Solicitud enviada.'
+        en: 'Request sent.'
+        pt: 'Solicitação enviada.'
+control:
+  titulo:
+    es: 'Tu empresa decide qué ve y qué puede hacer'
+    en: 'Your company decides what it sees and what it can do'
+    pt: 'Sua empresa decide o que ele vê e o que pode fazer'
   texto:
-    es: 'Es la base de mi certificación en AI Fluency. Lo uso para que la adopción no dependa de una herramienta de moda sino de cómo trabaja tu gente.'
-    en: 'It is the foundation of my AI Fluency certification. I use it so adoption depends not on a trendy tool but on how your people work.'
-    pt: 'É a base da minha certificação em AI Fluency. Uso-o para que a adoção não dependa de uma ferramenta da moda, e sim de como sua equipe trabalha.'
-  items:
-    - letra: 'D'
-      nombre:
-        es: 'Delegación'
-        en: 'Delegation'
-        pt: 'Delegação'
-      texto:
-        es: 'Decidir qué tareas le das a la IA, cuáles haces con ella y cuáles siguen siendo tuyas.'
-        en: 'Deciding which tasks you give to AI, which you do with it and which stay yours.'
-        pt: 'Decidir quais tarefas você entrega à IA, quais faz com ela e quais continuam sendo suas.'
-    - letra: 'D'
-      nombre:
-        es: 'Descripción'
-        en: 'Description'
-        pt: 'Descrição'
-      texto:
-        es: 'Explicarle a Claude el contexto, el objetivo y el formato, como a un buen colega.'
-        en: 'Explaining the context, the goal and the format to Claude, as you would to a good colleague.'
-        pt: 'Explicar ao Claude o contexto, o objetivo e o formato, como a um bom colega.'
-    - letra: 'D'
-      nombre:
-        es: 'Discernimiento'
-        en: 'Discernment'
-        pt: 'Discernimento'
-      texto:
-        es: 'Revisar con criterio lo que entrega: qué está bien, qué falta y qué no es cierto.'
-        en: 'Reviewing what it delivers with judgment: what is right, what is missing and what is not true.'
-        pt: 'Revisar com critério o que ele entrega: o que está certo, o que falta e o que não é verdade.'
-    - letra: 'D'
-      nombre:
-        es: 'Diligencia'
-        en: 'Diligence'
-        pt: 'Diligência'
-      texto:
-        es: 'Usarla con responsabilidad: datos sensibles, transparencia y quién responde por el resultado.'
-        en: 'Using it responsibly: sensitive data, transparency and who is accountable for the result.'
-        pt: 'Usá-la com responsabilidade: dados sensíveis, transparência e quem responde pelo resultado.'
-temas:
-  eyebrow:
-    es: 'Lo que tu equipo aprende'
-    en: 'What your team learns'
-    pt: 'O que sua equipe aprende'
+    es: 'Su contexto son tus documentos, tus procesos y tus decisiones. Toca cada fuente y cambia su permiso.'
+    en: 'Its context is your documents, your processes and your decisions. Tap each source and change its permission.'
+    pt: 'Seu contexto são seus documentos, seus processos e suas decisões. Toque em cada fonte e mude a permissão.'
+  resumen:
+    es: 'Consulto cuatro fuentes, en una puedo actuar y la nómina no la veo.'
+    en: "I read four sources, I can act in one and I can't see payroll."
+    pt: 'Consulto quatro fontes, em uma posso agir e a folha de pagamento eu não vejo.'
+  cambiar:
+    es: 'Cambiar permiso'
+    en: 'Change permission'
+    pt: 'Mudar permissão'
+  # {fuente}: el nombre con su artículo, dentro de la frase.
+  niveles:
+    - nombre:
+        es: 'Sin acceso'
+        en: 'No access'
+        pt: 'Sem acesso'
+      dice:
+        es: 'Ya no veo {fuente}. Si me preguntan, digo que no tengo acceso.'
+        en: "I can no longer see {fuente}. If someone asks, I say I don't have access."
+        pt: 'Já não vejo {fuente}. Se me perguntarem, digo que não tenho acesso.'
+    - nombre:
+        es: 'Consulta'
+        en: 'Reads'
+        pt: 'Consulta'
+      dice:
+        es: 'Puedo leer {fuente} y citar de dónde sale cada dato.'
+        en: 'I can read {fuente} and cite where each fact comes from.'
+        pt: 'Posso ler {fuente} e citar de onde sai cada dado.'
+    - nombre:
+        es: 'Actúa con permiso'
+        en: 'Acts with permission'
+        pt: 'Age com permissão'
+      dice:
+        es: 'Propongo cambios en {fuente} y los hago cuando alguien los aprueba.'
+        en: 'I propose changes in {fuente} and make them when someone approves.'
+        pt: 'Proponho mudanças em {fuente} e faço quando alguém aprova.'
+  fuentes:
+    - nombre:
+        es: 'Documentos'
+        en: 'Documents'
+        pt: 'Documentos'
+      enFrase:
+        es: 'los documentos'
+        en: 'the documents'
+        pt: 'os documentos'
+      nivel: 1
+    - nombre:
+        es: 'Procesos'
+        en: 'Processes'
+        pt: 'Processos'
+      enFrase:
+        es: 'los procesos'
+        en: 'the processes'
+        pt: 'os processos'
+      nivel: 1
+    - nombre:
+        es: 'Decisiones'
+        en: 'Decisions'
+        pt: 'Decisões'
+      enFrase:
+        es: 'las decisiones'
+        en: 'the decisions'
+        pt: 'as decisões'
+      nivel: 1
+    - nombre:
+        es: 'Inventario'
+        en: 'Inventory'
+        pt: 'Estoque'
+      enFrase:
+        es: 'el inventario'
+        en: 'the inventory'
+        pt: 'o estoque'
+      nivel: 2
+    - nombre:
+        es: 'Correo'
+        en: 'Email'
+        pt: 'E-mail'
+      enFrase:
+        es: 'el correo'
+        en: 'the email'
+        pt: 'o e-mail'
+      nivel: 1
+    - nombre:
+        es: 'Nómina'
+        en: 'Payroll'
+        pt: 'Folha de pagamento'
+      enFrase:
+        es: 'la nómina'
+        en: 'the payroll'
+        pt: 'a folha de pagamento'
+      nivel: 0
+  # Las promesas que Luis confirmó el 24 dic 2026.
+  promesas:
+    - es: 'Se instala en tus cuentas. La información es tuya.'
+      en: 'It is installed in your accounts. The information is yours.'
+      pt: 'É instalado nas suas contas. A informação é sua.'
+    - es: 'Recuerda las decisiones del equipo y cita la fuente de cada respuesta.'
+      en: "It remembers the team's decisions and cites the source of every answer."
+      pt: 'Lembra as decisões da equipe e cita a fonte de cada resposta.'
+    - es: 'Cada cambio queda con nombre: quién lo pidió y quién lo aprobó.'
+      en: 'Every change has a name on it: who asked for it and who approved it.'
+      pt: 'Cada mudança fica com nome: quem pediu e quem aprovou.'
+crea:
   titulo:
-    es: 'De la primera conversación al trabajo delegado'
-    en: 'From the first conversation to delegated work'
-    pt: 'Da primeira conversa ao trabalho delegado'
-  items:
-    - nombre:
-        es: 'La conversación'
-        en: 'The conversation'
-        pt: 'A conversa'
-      texto:
-        es: 'Usar a Claude como compañero de pensamiento para decidir, no solo para preguntar.'
-        en: 'Using Claude as a thinking partner to decide, not just to ask.'
-        pt: 'Usar o Claude como parceiro de raciocínio para decidir, não só para perguntar.'
-    - nombre:
-        es: 'Proyectos'
-        en: 'Projects'
-        pt: 'Projetos'
-      texto:
-        es: 'Un espacio por tema con sus instrucciones y documentos, para no repetir el contexto cada vez.'
-        en: "One space per topic with its instructions and documents, so you don't repeat the context every time."
-        pt: 'Um espaço por tema com suas instruções e documentos, para não repetir o contexto toda vez.'
-    - nombre:
-        es: 'Conectores'
-        en: 'Connectors'
-        pt: 'Conectores'
-      texto:
-        es: 'Claude trabaja con tu correo, tu calendario, tu Drive o tu CRM, con los permisos que tú defines.'
-        en: 'Claude works with your email, calendar, Drive or CRM, with the permissions you set.'
-        pt: 'O Claude trabalha com seu e-mail, sua agenda, seu Drive ou seu CRM, com as permissões que você define.'
-    - nombre:
-        es: 'Skills'
-        en: 'Skills'
-        pt: 'Skills'
-      texto:
-        es: 'Los procesos de tu empresa escritos una vez para que Claude los siga siempre igual.'
-        en: "Your company's processes written once so Claude always follows them the same way."
-        pt: 'Os processos da sua empresa escritos uma vez para que o Claude os siga sempre do mesmo jeito.'
-    - nombre:
-        es: 'Artefactos'
-        en: 'Artifacts'
-        pt: 'Artefatos'
-      texto:
-        es: 'Documentos, tableros, presentaciones y prototipos que se crean y se comparten desde la conversación.'
-        en: 'Documents, dashboards, presentations and prototypes created and shared from the conversation.'
-        pt: 'Documentos, painéis, apresentações e protótipos criados e compartilhados a partir da conversa.'
-    - nombre:
-        es: 'Trabajo delegado'
-        en: 'Delegated work'
-        pt: 'Trabalho delegado'
-      texto:
-        es: 'Tareas de varios pasos que Claude completa por su cuenta mientras tú haces otra cosa.'
-        en: 'Multi-step tasks Claude completes on its own while you do something else.'
-        pt: 'Tarefas de várias etapas que o Claude conclui por conta própria enquanto você faz outra coisa.'
-    - nombre:
-        es: 'Plugins'
-        en: 'Plugins'
-        pt: 'Plugins'
-      texto:
-        es: 'Paquetes de skills, conectores y comandos para un área de la empresa.'
-        en: 'Bundles of skills, connectors and commands for one area of the company.'
-        pt: 'Pacotes de skills, conectores e comandos para uma área da empresa.'
-    - nombre:
-        es: 'Claude Code'
-        en: 'Claude Code'
-        pt: 'Claude Code'
-      texto:
-        es: 'Para equipos técnicos: desarrollo de software con un agente que trabaja en el código.'
-        en: 'For technical teams: software development with an agent that works in the code.'
-        pt: 'Para equipes técnicas: desenvolvimento de software com um agente que trabalha no código.'
-etapas:
-  eyebrow:
-    es: 'Cómo avanzamos'
-    en: 'How we move forward'
-    pt: 'Como avançamos'
+    es: '¿Cómo sería el de tu empresa?'
+    en: "What would your company's look like?"
+    pt: 'Como seria o da sua empresa?'
+  texto:
+    es: 'El modelo es el mismo para todas. Cambian la cara, lo que sabe y lo que puede hacer.'
+    en: 'The model is the same for everyone. What changes is the face, what it knows and what it can do.'
+    pt: 'O modelo é o mesmo para todas. Mudam a cara, o que sabe e o que pode fazer.'
+  nombre:
+    es: 'Nombre'
+    en: 'Name'
+    pt: 'Nome'
+  forma:
+    es: 'Forma'
+    en: 'Shape'
+    pt: 'Forma'
+  color:
+    es: 'Color'
+    en: 'Color'
+    pt: 'Cor'
+  trabajo:
+    es: 'Trabajo'
+    en: 'Job'
+    pt: 'Trabalho'
+  sinNombre:
+    es: 'Tu avatar'
+    en: 'Your avatar'
+    pt: 'Seu avatar'
+  # {nombre}: el que escribió la persona. {trabajo}: el trabajo dentro de la frase.
+  hola:
+    es: 'Hola, soy {nombre}.'
+    en: "Hi, I'm {nombre}."
+    pt: 'Olá, sou {nombre}.'
+  recado:
+    es: 'Armé a {nombre}, para {trabajo}.'
+    en: 'I built {nombre}, for {trabajo}.'
+    pt: 'Montei {nombre}, para {trabajo}.'
+  trae:
+    es: '{nombre}, un avatar para {trabajo}'
+    en: '{nombre}, an avatar for {trabajo}'
+    pt: '{nombre}, um avatar para {trabajo}'
+  quieroUno:
+    es: 'Quiero uno así'
+    en: 'I want one like this'
+    pt: 'Quero um assim'
+  datos:
+    es: 'Dejar mis datos'
+    en: 'Leave my details'
+    pt: 'Deixar meus dados'
+  otro:
+    es: 'Muéstrame otro'
+    en: 'Show me another'
+    pt: 'Mostre outro'
+  nombres: ['Nilo', 'Tika', 'Coco', 'Lupe', 'Bruno', 'Pampa', 'Olmo']
+  # La estrella azul es solo de Mei.
+  formas:
+    nube:
+      es: 'Nube'
+      en: 'Cloud'
+      pt: 'Nuvem'
+    gota:
+      es: 'Gota'
+      en: 'Drop'
+      pt: 'Gota'
+    flor:
+      es: 'Flor'
+      en: 'Flower'
+      pt: 'Flor'
+    orejas:
+      es: 'Orejas'
+      en: 'Ears'
+      pt: 'Orelhas'
+    bloque:
+      es: 'Bloque'
+      en: 'Block'
+      pt: 'Bloco'
+  colores:
+    verde:
+      es: 'Verde'
+      en: 'Green'
+      pt: 'Verde'
+    coral:
+      es: 'Coral'
+      en: 'Coral'
+      pt: 'Coral'
+    violeta:
+      es: 'Violeta'
+      en: 'Violet'
+      pt: 'Violeta'
+    ambar:
+      es: 'Ámbar'
+      en: 'Amber'
+      pt: 'Âmbar'
+    grafito:
+      es: 'Grafito'
+      en: 'Graphite'
+      pt: 'Grafite'
+    azul:
+      es: 'Azul'
+      en: 'Blue'
+      pt: 'Azul'
+  trabajos:
+    - valor: 'operaciones'
+      nombre:
+        es: 'Operaciones'
+        en: 'Operations'
+        pt: 'Operações'
+      dice:
+        es: 'Sigo tu inventario y tus pedidos.'
+        en: 'I follow your inventory and your orders.'
+        pt: 'Acompanho seu estoque e seus pedidos.'
+      enFrase:
+        es: 'operaciones'
+        en: 'operations'
+        pt: 'operações'
+    - valor: 'equipo'
+      nombre:
+        es: 'Ayudar al equipo'
+        en: 'Help the team'
+        pt: 'Ajudar a equipe'
+      dice:
+        es: 'Respondo con lo que tu empresa ya sabe.'
+        en: 'I answer with what your company already knows.'
+        pt: 'Respondo com o que sua empresa já sabe.'
+      enFrase:
+        es: 'ayudar al equipo'
+        en: 'helping the team'
+        pt: 'ajudar a equipe'
+    - valor: 'soporte'
+      nombre:
+        es: 'Soporte'
+        en: 'Support'
+        pt: 'Suporte'
+      dice:
+        es: 'Atiendo a tus clientes y dejo el registro.'
+        en: 'I help your customers and keep a record.'
+        pt: 'Atendo seus clientes e deixo o registro.'
+      enFrase:
+        es: 'soporte'
+        en: 'support'
+        pt: 'suporte'
+    - valor: 'adopcion'
+      nombre:
+        es: 'Enseñar IA'
+        en: 'Teach AI'
+        pt: 'Ensinar IA'
+      dice:
+        es: 'Acompaño a cada persona a usar IA en su trabajo.'
+        en: 'I help each person use AI in their work.'
+        pt: 'Acompanho cada pessoa a usar IA no seu trabalho.'
+      enFrase:
+        es: 'enseñar IA'
+        en: 'teaching AI'
+        pt: 'ensinar IA'
+camino:
   titulo:
-    es: 'Tres etapas'
-    en: 'Three stages'
-    pt: 'Três etapas'
-  items:
-    - numero: '01'
-      nombre:
-        es: 'Workshop 4D'
-        en: '4D Workshop'
-        pt: 'Workshop 4D'
+    es: 'Empezamos por las personas'
+    en: 'We start with people'
+    pt: 'Começamos pelas pessoas'
+  descripcion:
+    es: 'Una sala con un equipo en taller; después el avatar entra a trabajar con ellos y se conecta con los sistemas de la empresa.'
+    en: "A room with a team in a workshop; then the avatar starts working with them and connects to the company's systems."
+    pt: 'Uma sala com uma equipe em um workshop; depois o avatar começa a trabalhar com eles e se conecta aos sistemas da empresa.'
+  etapas:
+    - nombre:
+        es: 'Taller'
+        en: 'Workshop'
+        pt: 'Workshop'
       texto:
-        es: 'Una jornada con tu equipo para entender el método y probarlo con sus propias tareas.'
-        en: 'A day with your team to understand the method and try it on their own tasks.'
-        pt: 'Um dia com sua equipe para entender o método e testá-lo nas próprias tarefas.'
-    - numero: '02'
-      nombre:
-        es: 'Programa de adopción'
-        en: 'Adoption program'
-        pt: 'Programa de adoção'
+        es: 'Una jornada para que tu equipo use IA con sus propias tareas.'
+        en: 'One day for your team to use AI on their own tasks.'
+        pt: 'Um dia para sua equipe usar IA nas próprias tarefas.'
+      rotulo:
+        es: 'Tu equipo, con sus propias tareas'
+        en: 'Your team, with their own tasks'
+        pt: 'Sua equipe, com as próprias tarefas'
+    - nombre:
+        es: 'Prueba'
+        en: 'Trial'
+        pt: 'Teste'
       texto:
-        es: 'Por equipos: mapeamos el día a día, decidimos qué delegar y montamos los proyectos, skills y conectores.'
-        en: 'Team by team: we map the day-to-day, decide what to delegate and set up the projects, skills and connectors.'
-        pt: 'Por equipes: mapeamos o dia a dia, decidimos o que delegar e montamos os projetos, skills e conectores.'
-    - numero: '03'
-      nombre:
+        es: 'Un caso real, con su avatar y su voz, en unas dos semanas.'
+        en: 'A real case, with its avatar and its voice, in about two weeks.'
+        pt: 'Um caso real, com seu avatar e sua voz, em cerca de duas semanas.'
+      rotulo:
+        es: 'Un equipo, un caso y un avatar'
+        en: 'One team, one case and one avatar'
+        pt: 'Uma equipe, um caso e um avatar'
+    - nombre:
+        es: 'En marcha'
+        en: 'Running'
+        pt: 'Em funcionamento'
+      texto:
+        es: 'Lo conectamos a tus sistemas, con los permisos que definas.'
+        en: 'We connect it to your systems, with the permissions you define.'
+        pt: 'Conectamos aos seus sistemas, com as permissões que você definir.'
+      rotulo:
+        es: 'Conectado a los sistemas de tu empresa'
+        en: "Connected to your company's systems"
+        pt: 'Conectado aos sistemas da sua empresa'
+    - nombre:
         es: 'Acompañamiento'
         en: 'Ongoing support'
         pt: 'Acompanhamento'
       texto:
-        es: 'Seguimiento mensual para medir el uso, ajustar y sumar nuevos procesos.'
-        en: 'Monthly follow-up to measure usage, adjust and add new processes.'
-        pt: 'Acompanhamento mensal para medir o uso, ajustar e incluir novos processos.'
-prueba:
-  eyebrow:
-    es: 'Lo aplico conmigo'
-    en: 'I apply it to myself'
-    pt: 'Aplico comigo mesmo'
+        es: 'Cada mes medimos el uso, ajustamos y sumamos procesos.'
+        en: 'Every month we measure usage, adjust and add processes.'
+        pt: 'Todo mês medimos o uso, ajustamos e somamos processos.'
+      rotulo:
+        es: 'Más áreas, más procesos'
+        en: 'More areas, more processes'
+        pt: 'Mais áreas, mais processos'
+  # Nombres de las piezas de la maqueta, para quien las señala.
+  piezas:
+    tablero:
+      es: 'Taller'
+      en: 'Workshop'
+      pt: 'Workshop'
+    guia:
+      es: 'Quien guía el taller'
+      en: 'Who leads the workshop'
+      pt: 'Quem conduz o workshop'
+    avatar:
+      es: 'Tu avatar'
+      en: 'Your avatar'
+      pt: 'Seu avatar'
+    otroAvatar:
+      es: 'Otro avatar'
+      en: 'Another avatar'
+      pt: 'Outro avatar'
+    equipo:
+      es: 'Tu equipo'
+      en: 'Your team'
+      pt: 'Sua equipe'
+    sistema:
+      es: 'Un sistema de tu empresa'
+      en: 'One of your company systems'
+      pt: 'Um sistema da sua empresa'
+  taller:
+    titulo:
+      es: 'Taller de IA para equipos'
+      en: 'AI workshop for teams'
+      pt: 'Workshop de IA para equipes'
+    texto:
+      es: 'Tu gente sale sabiendo qué delegar, cómo pedirlo, cómo revisarlo y quién responde por el resultado.'
+      en: 'Your people leave knowing what to delegate, how to ask for it, how to review it and who answers for the result.'
+      pt: 'Sua equipe sai sabendo o que delegar, como pedir, como revisar e quem responde pelo resultado.'
+    quiero:
+      es: 'Quiero un taller'
+      en: 'I want a workshop'
+      pt: 'Quero um workshop'
+    datos:
+      es: 'Dejar mis datos'
+      en: 'Leave my details'
+      pt: 'Deixar meus dados'
+propio:
   titulo:
-    es: 'Este sitio se construyó así'
-    en: 'This site was built this way'
-    pt: 'Este site foi construído assim'
-  # "este sitio" en lugar de "este prototipo" (Luis, 20 nov 2026).
-  texto:
-    es: 'La estrategia de mi marca, el contenido y este sitio los trabajé con Claude como compañero de pensamiento: un proyecto con instrucciones, un documento madre como fuente de verdad, skills para registrar cada decisión y conectores a mis herramientas. Es el mismo método que llevo a tu equipo.'
-    en: "I worked on my brand strategy, the content and this site with Claude as a thinking partner: a project with instructions, a master document as the source of truth, skills to record every decision and connectors to my tools. It's the same method I bring to your team."
-    pt: 'A estratégia da minha marca, o conteúdo e este site eu trabalhei com o Claude como parceiro de raciocínio: um projeto com instruções, um documento mestre como fonte da verdade, skills para registrar cada decisão e conectores às minhas ferramentas. É o mesmo método que levo à sua equipe.'
-  certificacionesEyebrow:
-    es: 'Certificaciones'
-    en: 'Certifications'
-    pt: 'Certificações'
-  certificaciones:
-    - 'ai-fluency-small-businesses'
-    - 'claude-101'
-    - 'claude-cowork'
-  verificar:
-    es: 'Verificar'
-    en: 'Verify'
-    pt: 'Verificar'
-empezar:
+    es: 'Antes de ofrecerlo, construimos el nuestro'
+    en: 'Before offering it, we built our own'
+    pt: 'Antes de oferecer, construímos o nosso'
+  cifras:
+    - valor:
+        es: '15'
+        en: '15'
+        pt: '15'
+      texto:
+        es: 'movimientos tiene Mei. Cada uno te dice qué está pasando.'
+        en: 'movements does Mei have. Each one tells you what is happening.'
+        pt: 'movimentos tem a Mei. Cada um diz o que está acontecendo.'
+    - valor:
+        es: '1.º'
+        en: '1st'
+        pt: '1º'
+      texto:
+        es: 'en mi categoría del XPRIZE 2026, con agentes de IA que operan inventarios.'
+        en: 'in my category of the XPRIZE 2026, with AI agents that run inventories.'
+        pt: 'na minha categoria do XPRIZE 2026, com agentes de IA que operam estoques.'
+    - valor:
+        es: '90 días'
+        en: '90 days'
+        pt: '90 dias'
+      texto:
+        es: 'tardamos mis socios y yo en construir esos agentes.'
+        en: 'is what it took my partners and me to build those agents.'
+        pt: 'foi o que eu e meus sócios levamos para construir esses agentes.'
+faq:
   titulo:
-    es: 'Empecemos por cómo trabaja tu equipo hoy.'
-    en: "Let's start with how your team works today."
-    pt: 'Vamos começar por como sua equipe trabalha hoje.'
-  texto:
-    es: 'En la sesión de arquitectura revisamos tus procesos y te digo por dónde conviene empezar.'
-    en: 'In the architecture session we review your processes and I tell you where it makes sense to start.'
-    pt: 'Na sessão de arquitetura revisamos seus processos e digo por onde convém começar.'
-  agendar:
-    es: 'Agendar sesión · US$450'
-    en: 'Book a session · US$450'
-    pt: 'Agendar sessão · US$450'
-  llamada:
-    es: 'Llamada de 20 min gratis'
-    en: 'Free 20-min call'
-    pt: 'Chamada gratuita de 20 min'
+    es: 'Lo que me preguntan primero'
+    en: 'What people ask me first'
+    pt: 'O que me perguntam primeiro'
+  items:
+    - pregunta:
+        es: '¿Puede equivocarse?'
+        en: 'Can it make mistakes?'
+        pt: 'Pode errar?'
+      respuesta:
+        es: 'Sí, como cualquier sistema de IA. Por eso cita de dónde sacó cada respuesta y no cambia nada sin permiso.'
+        en: "Yes, like any AI system. That's why it cites where each answer came from and changes nothing without permission."
+        pt: 'Sim, como qualquer sistema de IA. Por isso cita de onde tirou cada resposta e não muda nada sem permissão.'
+    - pregunta:
+        es: '¿Dónde queda la información?'
+        en: 'Where is the information kept?'
+        pt: 'Onde fica a informação?'
+      respuesta:
+        es: 'El avatar se instala en el entorno de tu empresa, con sus propias cuentas. La información es de tu empresa y tú decides qué puede consultar.'
+        en: "The avatar is installed in your company's environment, with its own accounts. The information belongs to your company and you decide what it can read."
+        pt: 'O avatar é instalado no ambiente da sua empresa, com as próprias contas dela. A informação é da sua empresa e você decide o que ele pode consultar.'
+    - pregunta:
+        es: '¿Mi equipo tiene que saber de IA?'
+        en: 'Does my team need to know about AI?'
+        pt: 'Minha equipe precisa entender de IA?'
+      respuesta:
+        es: 'No. El taller parte de las tareas que ya hacen todos los días.'
+        en: 'No. The workshop starts from the tasks they already do every day.'
+        pt: 'Não. O workshop parte das tarefas que já fazem todos os dias.'
+contacto:
+  titulo:
+    es: 'Creemos el avatar de tu empresa'
+    en: "Let's create your company's avatar"
+    pt: 'Vamos criar o avatar da sua empresa'
+  trae:
+    es: 'Un avatar para tu empresa'
+    en: 'An avatar for your company'
+    pt: 'Um avatar para sua empresa'
+  cambiar: '#crea'
+  intereses:
+    - valor: 'avatar'
+      texto:
+        es: 'Un avatar'
+        en: 'An avatar'
+        pt: 'Um avatar'
+      quiero:
+        es: 'Quiero un avatar para mi empresa.'
+        en: 'I want an avatar for my company.'
+        pt: 'Quero um avatar para minha empresa.'
+    - valor: 'taller'
+      texto:
+        es: 'Un taller'
+        en: 'A workshop'
+        pt: 'Um workshop'
+      quiero:
+        es: 'Quiero un taller de IA para mi equipo.'
+        en: 'I want an AI workshop for my team.'
+        pt: 'Quero um workshop de IA para minha equipe.'
+      trae:
+        es: 'Un taller de IA para tu equipo'
+        en: 'An AI workshop for your team'
+        pt: 'Um workshop de IA para sua equipe'
+    - valor: 'ambos'
+      texto:
+        es: 'Los dos'
+        en: 'Both'
+        pt: 'Os dois'
+      quiero:
+        es: 'Quiero un avatar para mi empresa y un taller para mi equipo.'
+        en: 'I want an avatar for my company and a workshop for my team.'
+        pt: 'Quero um avatar para minha empresa e um workshop para minha equipe.'
+      trae:
+        es: 'Un avatar y un taller'
+        en: 'An avatar and a workshop'
+        pt: 'Um avatar e um workshop'

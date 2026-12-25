@@ -14,7 +14,7 @@ interface Props {
 const { locale, content, certificaciones } = Astro.props;
 ---
 
-<Section tone="light" aria-labelledby="certificaciones-titulo">
+<Section tone="dark" aria-labelledby="certificaciones-titulo">
   <SectionHeader id="certificaciones-titulo" eyebrow={content.eyebrow} title={content.titulo} />
   <CollectibleBadges locale={locale} certificaciones={certificaciones} />
 </Section>

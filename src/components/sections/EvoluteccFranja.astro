@@ -5,10 +5,13 @@
 // 22 nov 2026 (Luis): como la sección de Nexa en Programas AWS. A la izquierda el antetítulo,
 // el texto, las cifras públicas de evolutecc.com y el botón; a la derecha el logo de EvolutecC
 // a color en una tarjeta blanca. Luis, su CTO, entregó el logo para el sitio.
+// 24 dic 2026 (Luis: un solo estilo oscuro): el azul y el naranja quedan como luz sobre night, y el
+// blanco se reduce a la placa del logo.
 import { Image } from 'astro:assets';
 import logoEvolutecc from '../../assets/brand/evolutecc_color.jpg';
 import BotonMarca from '../brand/BotonMarca.astro';
 import Container from '../brand/Container.astro';
+import PlacaAliado from '../brand/PlacaAliado.astro';
 import { evoluteccUrl } from '../../config/site';
 import type { PaginaHome } from '../../lib/content';
 
@@ -24,7 +27,6 @@ const { content, campaign } = Astro.props;
   aria-labelledby="evolutecc-franja-titulo"
   class="franja relative overflow-hidden py-section-y text-white"
 >
-  <span class="barra absolute inset-x-0 top-0 h-1.5" aria-hidden="true"></span>
   <Container
     data-reveal
     class="relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-10 @container @max-[880px]:[&>:last-child]:order-first"
@@ -54,33 +56,27 @@ const { content, campaign } = Astro.props;
         {content.boton}
       </BotonMarca>
     </div>
-    <div class="logo grid min-h-55 place-items-center self-stretch rounded-lg bg-white p-10">
+    <PlacaAliado>
       <Image
         src={logoEvolutecc}
         alt="EvolutecC"
         widths={[360, 720]}
         sizes="360px"
-        class="h-auto w-full max-w-90"
+        class="h-auto w-full max-w-72"
       />
-    </div>
+    </PlacaAliado>
   </Container>
 </section>
 
 <style>
   .franja {
     background:
+      linear-gradient(var(--color-night), transparent 24%, transparent 76%, var(--color-night)),
       radial-gradient(
-        70% 140% at 100% 0%,
-        color-mix(in oklab, var(--color-evolutecc-orange) 28%, transparent),
-        transparent 60%
+        46% 80% at 92% 40%,
+        color-mix(in oklab, var(--color-evolutecc-orange) 40%, transparent),
+        transparent 70%
       ),
-      linear-gradient(120deg, var(--color-evolutecc-blue) 0%, var(--color-evolutecc-blue-deep) 100%);
-  }
-  .barra {
-    background: linear-gradient(90deg, var(--color-evolutecc-blue), var(--color-evolutecc-orange));
-    filter: brightness(1.15);
-  }
-  .logo {
-    box-shadow: 0 24px 60px color-mix(in oklab, var(--color-evolutecc-night) 35%, transparent);
+      linear-gradient(100deg, var(--color-evolutecc-blue-deep), var(--color-night) 78%);
   }
 </style>

@@ -5,8 +5,8 @@ import '../styles/global.css';
 import ogEn from '../assets/og/og-en.png';
 import ogEs from '../assets/og/og-es.png';
 import ogPt from '../assets/og/og-pt.png';
+import AtajoContacto from '../components/brand/AtajoContacto.astro';
 import Footer from '../components/brand/Footer.astro';
-import WhatsappFlotante from '../components/brand/WhatsappFlotante.astro';
 import Header from '../components/brand/Header.astro';
 import Reveal from '../components/motion/Reveal.astro';
 import { datosLegales, legalPublicable } from '../config/legal';
@@ -16,6 +16,7 @@ import { getDictionary } from '../i18n';
 import { localizedPath, type RouteKey } from '../i18n/routes';
 import { getServicio } from '../lib/content';
 import { grafoDelSitio, serializeJsonLd } from '../lib/structured-data';
+import { mensajeDeWhatsapp } from '../lib/whatsapp';
 
 interface Props {
   locale: PublishedLocale;
@@ -46,8 +47,12 @@ interface Props {
   headerMinimo?: { texto: string; href: string };
   /** Botón de la derecha del header propio de la página (ver Header). */
   headerCta?: { texto: string; href: string };
-  /** Tema del header: claro en páginas claras (Legal). */
-  tema?: 'dark' | 'light';
+  /** Se imprime en claro aunque en pantalla sea oscura (CV). */
+  imprimirClaro?: boolean;
+  /** Formulario propio de la página al que lleva "Dejar mis datos"; por defecto, el de Contacto. */
+  formularioLocal?: string;
+  /** Caso que se está viendo: va en el mensaje de WhatsApp de la página. */
+  casoWhatsapp?: string;
 }
 
 // Tarjetas generadas con scripts/og/generar.mjs (una por idioma publicado).
@@ -68,7 +73,9 @@ const {
   agendaLocal,
   headerMinimo,
   headerCta,
-  tema,
+  imprimirClaro = false,
+  formularioLocal = agendaLocal,
+  casoWhatsapp,
 } = Astro.props;
 const t = getDictionary(locale);
 const absolute = (path: string) => new URL(path, Astro.site).toString();
@@ -140,7 +147,7 @@ const og = await getImage({
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-theme="dark" data-imprimir={imprimirClaro ? 'claro' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -207,15 +214,24 @@ const og = await getImage({
       agendaLocal={agendaLocal}
       minimo={headerMinimo}
       cta={headerCta}
-      tema={tema}
       alternos={alternos}
     />
     <main id="contenido" class="flex-1">
       <slot />
     </main>
     <Footer locale={locale} />
-    <WhatsappFlotante />
+    <AtajoContacto
+      locale={locale}
+      ruta={route}
+      mensaje={mensajeDeWhatsapp(t.whatsapp, { ruta: route, caso: casoWhatsapp })}
+      formulario={formularioLocal}
+    />
     <Reveal />
+    <script>
+      import { iniciarBotones } from '../components/motion/botones';
+
+      iniciarBotones();
+    </script>
     <script>
       // Guarda las UTM con las que llega la visita para enviarlas con el formulario.
       import { guardarUtmDeLaUrl } from '../lib/utm';

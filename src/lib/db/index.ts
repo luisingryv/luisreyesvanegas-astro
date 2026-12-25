@@ -15,3 +15,4 @@ export function getDb(): Db {
 export type { Db } from './cliente';
 export * from './solicitudes';
 export * from './suscriptores';
+export * from './reservas';

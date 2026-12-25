@@ -1,4 +1,5 @@
 ---
+import SubmenuConsultoria from './SubmenuConsultoria.astro';
 import type { PublishedLocale } from '../../i18n/config';
 import { getDictionary } from '../../i18n';
 import { localizedPath, seccionDe, type RouteKey } from '../../i18n/routes';
@@ -34,19 +35,29 @@ const items: (keyof typeof t.nav)[] = [
     ]}
   >
     {items.map((key) => (
-      <li>
-        <a
-          href={localizedPath(locale, key)}
-          aria-current={key === current ? 'page' : undefined}
-          class:list={[
-            'block border-b-2 py-2.5 transition-colors duration-150',
-            key === current
-              ? 'border-current text-link'
-              : 'border-transparent text-ink hover:text-link',
-          ]}
-        >
-          {t.nav[key]}
-        </a>
+      <li
+        class={key === 'consultoria' && orientation === 'vertical' ? 'w-full max-w-md' : undefined}
+      >
+        {key === 'consultoria' ? (
+          <SubmenuConsultoria
+            locale={locale}
+            current={current}
+            variante={orientation === 'horizontal' ? 'desplegable' : 'lista'}
+          />
+        ) : (
+          <a
+            href={localizedPath(locale, key)}
+            aria-current={key === current ? 'page' : undefined}
+            class:list={[
+              'block border-b-2 py-2.5 transition-colors duration-150',
+              key === current
+                ? 'border-current text-link'
+                : 'border-transparent text-ink hover:text-link',
+            ]}
+          >
+            {t.nav[key]}
+          </a>
+        )}
       </li>
     ))}
   </ul>

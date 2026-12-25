@@ -12,8 +12,8 @@ export const datosLegales: Record<
   correoPrivacidad: 'legal@luisreyesvanegas.com',
   /** Correo de contacto de los términos de uso. */
   correoContacto: 'legal@luisreyesvanegas.com',
-  /** Fecha desde la que rigen, como se lee en la página. */
-  vigencia: '20 de noviembre de 2026',
+  /** Fecha desde la que rigen, como se lee en la página: el día en que se publica el cambio. */
+  vigencia: '24 de diciembre de 2026',
   /** Plazo de conservación sin relación activa. */
   conservacion: '24 meses',
 };
@@ -29,4 +29,4 @@ export const legalPublicable = datosLegalesPendientes.length === 0;
 
 // Versión de la política que acepta quien envía un formulario; se guarda con cada solicitud
 // como prueba de la autorización (Ley 1581 de 2012): la fecha de vigencia de la versión aprobada.
-export const POLITICA_DATOS_VERSION = '2026-11-20';
+export const POLITICA_DATOS_VERSION = '2026-12-24';

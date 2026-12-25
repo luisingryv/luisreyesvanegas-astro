@@ -2,6 +2,9 @@
 /* shadcn/ui: animaciones y variantes de estado (data-open, data-checked…) */
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+/* Atajo de contacto, panel de Mei y formulario corto */
+@import './avatar.css';
+@import './contacto.css';
 
 /* dark: de shadcn sigue a nuestro tema oscuro por bloque */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *));
@@ -71,6 +74,17 @@
   --color-glow-edge: #060b1c;
   --color-line-on-light: #cce6ff;
 
+  /* Un solo estilo oscuro con degradados (Luis, 24 dic 2026). Luz de los degradados de los
+     botones: el texto blanco (o night, en el celeste) mantiene 4.5:1 en todo el recorrido. */
+  --color-boton-luz: #2a6fcc;
+  --color-boton-luz-celeste: #8bdcff;
+  /* Paneles sobre el azul profundo (formulario corto, atajo, permisos de Mei) y su borde. */
+  --color-panel: #0b2850;
+  --color-panel-alto: #12386e;
+  --color-panel-borde: #2a4a7d;
+  --color-campo-borde: #3d63a0;
+  --color-texto-azul: #d5e0f0;
+
   /* Colores de Nexa Connect (aliado con acuerdo firmado), solo en su sección de Programas AWS.
      Del prototipo; aprobados como tokens por Luis el 20 nov 2026. */
   --color-nexa-navy: #183154;
@@ -103,6 +117,9 @@
   --color-accent: var(--color-cyan-500);
   --color-hairline-light: #1f2a8a;
   --color-hairline: var(--color-hairline-light);
+  /* Línea azul de listas, pasos y diagramas, y rótulos pequeños (cliente, sector, periodo). */
+  --color-line: var(--color-blue-200);
+  --color-meta: var(--color-blue-600);
   --color-error: var(--color-red-600);
 
   /* ─── Tipografía ──────────────────────────────────────────── */
@@ -175,9 +192,11 @@
   --color-surface: var(--color-night);
   --color-surface-raised: var(--color-blue-800);
   --color-ink: var(--color-white);
-  --color-ink-muted: var(--color-gray-400);
+  --color-ink-muted: var(--color-text-tertiary-on-dark);
   --color-link: var(--color-cyan-400);
   --color-hairline: var(--color-dark-border);
+  --color-line: color-mix(in oklab, var(--color-blue-300) 28%, transparent);
+  --color-meta: var(--color-blue-300);
   --color-error: var(--color-red-300);
   color: var(--color-ink);
 }
@@ -193,9 +212,174 @@
   --color-on-primary: var(--color-blue-500);
   --color-link: var(--color-white);
   --color-hairline: var(--color-blue-400);
+  --color-line: var(--color-blue-400);
+  --color-meta: var(--color-blue-200);
+  --color-boton-luz: var(--color-blue-200);
   /* Sobre blue-500 ningún rojo da contraste: el error va en blanco (con ícono y texto). */
   --color-error: var(--color-white);
   color: var(--color-ink);
+}
+
+/* El CV se imprime en claro: ahorra tinta y se lee igual que el PDF publicado. Vuelve a los
+   valores del tema claro en la página que lleva data-imprimir="claro" (ver Base). */
+@media print {
+  [data-imprimir='claro'],
+  [data-imprimir='claro'] [data-theme='dark'] {
+    --color-surface: var(--color-white);
+    --color-surface-raised: var(--color-blue-200);
+    --color-ink: var(--color-night);
+    --color-ink-muted: var(--color-gray-700);
+    --color-link: var(--color-blue-500);
+    --color-hairline: var(--color-blue-300);
+    --color-line: var(--color-blue-200);
+    --color-meta: var(--color-blue-600);
+    --color-text-secondary-on-dark: var(--color-gray-700);
+    --color-text-tertiary-on-dark: var(--color-gray-700);
+    color: var(--color-ink);
+  }
+  [data-imprimir='claro'] .fondo-profundo,
+  [data-imprimir='claro'] .fondo-hero {
+    background: var(--color-white);
+  }
+}
+
+/* ─── Fondos con degradado (Luis, 24 dic 2026) ───────────── */
+/* Todas las secciones empiezan y terminan en night: así no hay cortes entre una y otra.
+   profundo: el azul sube en el centro. hero: resplandor detrás del titular y la imagen. */
+.fondo-profundo {
+  background: linear-gradient(
+    var(--color-night),
+    var(--color-blue-800) 30%,
+    var(--color-blue-800) 70%,
+    var(--color-night)
+  );
+}
+.fondo-hero {
+  background:
+    linear-gradient(transparent 55%, var(--color-night)),
+    radial-gradient(
+      60% 90% at 78% 30%,
+      color-mix(in oklab, var(--color-blue-700) 78%, transparent),
+      transparent 72%
+    ),
+    var(--color-night);
+}
+/* marca: la banda azul de una acción (el kit de prensa). */
+.fondo-marca {
+  background: linear-gradient(110deg, var(--color-blue-500), var(--color-blue-700) 85%);
+}
+/* cierre: resplandor azul detrás del logo LR en 3D (referencia/sobre-mi.md, sección 8). El velo
+   de arriba evita el corte con la sección anterior. */
+.fondo-cierre {
+  background:
+    linear-gradient(var(--color-night), transparent 28%),
+    radial-gradient(
+      120% 70% at 50% 85%,
+      var(--color-glow-core) 0%,
+      var(--color-glow-edge) 55%,
+      var(--color-night) 100%
+    );
+}
+@media (min-width: 48rem) {
+  .fondo-cierre {
+    background:
+      linear-gradient(var(--color-night), transparent 28%),
+      radial-gradient(
+        90% 120% at 78% 50%,
+        var(--color-glow-core) 0%,
+        var(--color-glow-edge) 55%,
+        var(--color-night) 100%
+      );
+  }
+}
+/* Caja de un logo o de una imagen: el mismo degradado en todas las tarjetas. */
+.fondo-caja {
+  background: linear-gradient(135deg, var(--color-blue-700), var(--color-blue-800) 70%);
+}
+
+/* ─── Botones (Luis, 24 dic 2026) ────────────────────────── */
+/* Degradado que se corre al pasar el cursor, luz que sigue al puntero (--x, --y: los pone
+   src/components/motion/botones.ts) y un brillo que cruza. Al presionar, se hunden. Clases
+   compartidas por Button.astro, BotonMarca.astro y el botón de enviar de los formularios. */
+.boton {
+  --boton-a: var(--color-primary);
+  --boton-b: var(--color-boton-luz);
+  --boton-destello: color-mix(in oklab, var(--color-white) 42%, transparent);
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    background-position 0.8s var(--ease-brand),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.4s var(--ease-brand),
+    box-shadow 0.45s ease;
+}
+.boton-lleno {
+  background: linear-gradient(100deg, var(--boton-a), var(--boton-b) 50%, var(--boton-a)) 0 0 / 220%
+    100%;
+}
+.boton-celeste {
+  --boton-a: var(--color-accent);
+  --boton-b: var(--color-boton-luz-celeste);
+}
+.boton::before,
+.boton::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.boton::before {
+  inset: 0;
+  background: radial-gradient(
+    90px circle at var(--x) var(--y),
+    var(--boton-destello),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.boton::after {
+  inset: -20% auto -20% 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, var(--boton-destello), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+}
+.boton:hover {
+  transform: translateY(-2px);
+}
+.boton-lleno:hover {
+  background-position: 100% 0;
+  box-shadow: 0 10px 30px -10px var(--boton-b);
+}
+.boton-linea:hover {
+  background-color: color-mix(in oklab, var(--color-primary) 26%, transparent);
+  border-color: var(--color-link);
+}
+.boton:hover::before {
+  opacity: 1;
+}
+.boton:hover::after,
+.boton:focus-visible::after,
+.boton[data-brilla]::after {
+  transform: translateX(420%) skewX(-18deg);
+  transition: transform 0.9s cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+.boton:active {
+  transform: scale(0.96);
+  transition-duration: 0.12s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boton:hover,
+  .boton:active {
+    transform: none;
+  }
+  .boton::after {
+    display: none;
+  }
 }
 
 /* ─── Base (box-sizing ya lo pone la preflight de Tailwind) ─ */
@@ -204,6 +388,7 @@ html {
   font-weight: 400;
   color: var(--color-ink);
   background-color: var(--color-surface);
+  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -284,6 +469,10 @@ body {
 /* Indicativo del teléfono (27 nov 2026): sin JavaScript se ve el selector con el nombre de cada
    país. Con JavaScript (data-mejorado) se ve una caja compacta con bandera e indicativo, y el
    selector queda encima, transparente, para abrir la misma lista. */
+.campo-indicativo option {
+  color: CanvasText;
+  background: Canvas;
+}
 .campo-indicativo .indicativo-caja {
   display: none;
 }
@@ -307,112 +496,6 @@ body {
 .campo-indicativo:has(select:focus-visible) .indicativo-caja {
   border-color: var(--ring);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
-}
-
-/* WhatsApp flotante (Luis, 27 nov 2026): burbuja verde abajo a la derecha, en todas las páginas.
-   Da dos saltitos cortos cada pocos segundos y deja una onda alrededor. El verde es más oscuro
-   que el de WhatsApp (#25D366) para que el ícono blanco llegue a 3:1. Componente:
-   src/components/brand/WhatsappFlotante.astro. */
-.whatsapp-flotante {
-  position: fixed;
-  right: max(1.25rem, env(safe-area-inset-right));
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  z-index: 40;
-  display: grid;
-  place-items: center;
-  width: 3.75rem;
-  height: 3.75rem;
-  border-radius: 9999px;
-  color: var(--color-white);
-  background: #1da851;
-  box-shadow:
-    0 10px 24px rgb(0 0 0 / 0.3),
-    0 0 0 1px rgb(255 255 255 / 0.14);
-  animation: whatsapp-saltitos 3.2s var(--ease-brand) 1.5s infinite;
-  transition:
-    background-color 0.2s ease,
-    transform 0.35s var(--ease-brand),
-    box-shadow 0.35s var(--ease-brand);
-}
-.whatsapp-flotante svg {
-  width: 2rem;
-  height: 2rem;
-}
-/* La onda de la burbuja: sale del borde y se desvanece. */
-.whatsapp-flotante::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: #1da851;
-  z-index: -1;
-  animation: whatsapp-onda 3.2s ease-out 1.5s infinite;
-}
-.whatsapp-flotante:hover,
-.whatsapp-flotante:focus-visible {
-  animation-play-state: paused;
-  background: #178f45;
-  transform: scale(1.08);
-  box-shadow:
-    0 14px 32px rgb(0 0 0 / 0.34),
-    0 0 0 1px rgb(255 255 255 / 0.18);
-}
-.whatsapp-flotante:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
-}
-@media (min-width: 48rem) {
-  .whatsapp-flotante {
-    right: max(1.75rem, env(safe-area-inset-right));
-    bottom: max(1.75rem, env(safe-area-inset-bottom));
-  }
-}
-@keyframes whatsapp-saltitos {
-  0%,
-  30%,
-  100% {
-    transform: translateY(0) scale(1, 1);
-  }
-  6% {
-    transform: translateY(0) scale(1.06, 0.94);
-  }
-  12% {
-    transform: translateY(-10px) scale(0.96, 1.04);
-  }
-  18% {
-    transform: translateY(0) scale(1.04, 0.96);
-  }
-  23% {
-    transform: translateY(-5px) scale(0.98, 1.02);
-  }
-  27% {
-    transform: translateY(0) scale(1, 1);
-  }
-}
-@keyframes whatsapp-onda {
-  0%,
-  20% {
-    transform: scale(1);
-    opacity: 0;
-  }
-  24% {
-    opacity: 0.45;
-  }
-  60%,
-  100% {
-    transform: scale(1.7);
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .whatsapp-flotante,
-  .whatsapp-flotante::before {
-    animation: none;
-  }
-  .whatsapp-flotante:hover,
-  .whatsapp-flotante:focus-visible {
-    transform: none;
-  }
 }
 
 /* Flechas de las acciones (Luis, 27 nov 2026, regla para todo el sitio): no se ven en reposo;

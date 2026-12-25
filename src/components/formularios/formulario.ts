@@ -21,7 +21,7 @@ declare global {
 }
 
 let cargaTurnstile: Promise<Turnstile> | undefined;
-function cargarTurnstile(): Promise<Turnstile> {
+export function cargarTurnstile(): Promise<Turnstile> {
   cargaTurnstile ??= new Promise<Turnstile>((resolve, reject) => {
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -91,7 +91,12 @@ export function mejorarFormulario(form: HTMLFormElement) {
     const selector = caja.querySelector('select');
     const corto = caja.querySelector<HTMLElement>('[data-indicativo-corto]');
     if (!selector || !corto) continue;
-    const pintar = () => (corto.textContent = selector.selectedOptions[0]?.dataset.corto ?? '');
+    // "🇨🇴 Colombia (+57)" queda en "🇨🇴 +57".
+    const pintar = () => {
+      const [, bandera, indicativo] =
+        /^(\S+) .*\((\+\d+)\)$/.exec(selector.selectedOptions[0]?.text ?? '') ?? [];
+      corto.textContent = bandera ? `${bandera} ${indicativo}` : '';
+    };
     selector.addEventListener('change', pintar);
     // Al vaciar el formulario el selector vuelve al país inicial sin avisar.
     form.addEventListener('reset', () => setTimeout(pintar));
@@ -165,6 +170,7 @@ export function mejorarFormulario(form: HTMLFormElement) {
 
   // Aviso de error: el general, o uno propio (p. ej. demasiados envíos).
   const textoError = avisoError.textContent ?? '';
+  const textoEnviado = avisoEnviado.textContent ?? '';
   const mostrarFalla = (texto = textoError) => {
     avisoError.textContent = texto;
     mostrarAviso(avisoError);
@@ -224,6 +230,8 @@ export function mejorarFormulario(form: HTMLFormElement) {
         errores?: Record<string, Codigo>;
         /** Agenda de Consultoría: página de reservas que se abre después de guardar. */
         agenda?: string;
+        /** Llamada gratis: se mandó el correo para confirmar la hora. */
+        reserva?: boolean;
       };
 
       // El token de Turnstile sirve una sola vez: el próximo envío pide uno nuevo.
@@ -233,11 +241,14 @@ export function mejorarFormulario(form: HTMLFormElement) {
         return;
       }
       if (respuesta.ok && cuerpo.ok) {
+        avisoEnviado.textContent = cuerpo.reserva ? mensajes.reserva : textoEnviado;
         form.reset();
         controles().forEach((c) => mostrarError(c, null));
         mostrarAviso(avisoEnviado);
         avisoEnviado.focus();
         anunciar(avisoEnviado.textContent ?? '');
+        // Lo escucha el chat de Mei para seguir la conversación.
+        form.dispatchEvent(new CustomEvent('formulario:enviado', { bubbles: true }));
         return;
       }
       if (cuerpo.motivo === 'validacion' && cuerpo.errores) {
@@ -249,12 +260,16 @@ export function mejorarFormulario(form: HTMLFormElement) {
           return;
         }
       }
+      // La hora se ocupó mientras llenaba el formulario: el selector vuelve a pedir las libres.
+      if (cuerpo.motivo === 'cupo') form.dispatchEvent(new CustomEvent('agenda:actualizar'));
       mostrarFalla(
         cuerpo.motivo === 'demasiadas'
           ? mensajes.demasiadas
           : cuerpo.motivo === 'verificacion'
             ? mensajes.verificacion
-            : undefined,
+            : cuerpo.motivo === 'cupo'
+              ? mensajes.cupo
+              : undefined,
       );
     } catch {
       mostrarFalla();

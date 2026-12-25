@@ -232,16 +232,16 @@ casos:
         en: 'My products and my consulting'
         pt: 'Meus produtos e minha consultoria'
       destacado: true
-      # Logos a color en las burbujas (Luis, 22 nov 2026).
+      # Logos en su versión clara en las burbujas (Luis, 24 dic 2026: un solo estilo oscuro).
       casos:
         - nombre: 'Trama AI'
-          logo: ../../assets/casos/trama_oscuro.svg
+          logo: ../../assets/brand/trama_blanco.svg
         - nombre: 'UTPN / KMA'
           slug: utpn
-          logo: ../../assets/casos/utpn_color.svg
+          logo: ../../assets/clientes/utpn_claro.svg
         - nombre: 'Glasslake'
           slug: glasslake
-          logo: ../../assets/casos/glasslake_oscuro.png
+          logo: ../../assets/clientes/glasslake_blanco.png
     - titulo:
         es: 'Trayectoria'
         en: 'Track record'
@@ -249,13 +249,13 @@ casos:
       destacado: false
       casos:
         - nombre: 'Fuerza Aérea · TIVIT'
-          logo: ../../assets/casos/tivit-almaviva_color.svg
+          logo: ../../assets/clientes/tivit-almaviva_claro.svg
           pie: 'Fuerza Aérea'
         - nombre: 'Clínica del Caribe'
-          logo: ../../assets/casos/clinica-del-caribe_color.png
+          logo: ../../assets/clientes/clinica-del-caribe_claro.png
         - nombre: 'Mandaos'
           slug: mandaos
-          logo: ../../assets/casos/mandaos_color.png
+          logo: ../../assets/clientes/mandaos_blanco.png
 
 evolutecc:
   eyebrow:

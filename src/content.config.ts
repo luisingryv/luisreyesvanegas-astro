@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import {
   INFRAESTRUCTURAS_AWS,
+  INTERESES,
   NECESIDADES_PRENSA,
   PLAZOS_AWS,
   PRESUPUESTOS_SPEAKER,
@@ -11,6 +12,19 @@ import {
   TIPOS_INVERSIONISTA,
 } from './lib/formularios/opciones';
 import { PAGINAS_RELACIONADAS } from './lib/noticias';
+
+// Avatares de Adopción de IA: gestos, formas y colores (src/components/motion/avatar). La estrella
+// es solo de Mei, por eso no está entre las formas que se pueden elegir.
+const GESTOS_AVATAR = [
+  'asintiendo',
+  'negando',
+  'confundida',
+  'celebrando',
+  'sorprendida',
+  'estirandose',
+] as const;
+const FORMAS_AVATAR = ['nube', 'gota', 'flor', 'orejas', 'bloque'] as const;
+const COLORES_AVATAR = ['verde', 'coral', 'violeta', 'ambar', 'grafito', 'azul'] as const;
 
 // Un archivo YAML por entrada; los que empiezan por _ son plantillas y no se cargan.
 const entries = (collection: string) =>
@@ -249,25 +263,6 @@ const logros = defineCollection({
 
 // ─── Consultoría ─────────────────────────────────────────────
 
-// Mini visualización de una cifra (pieza 02 y pieza 07). Decorativa: la cifra va en el texto.
-const viz = z.discriminatedUnion('tipo', [
-  z.object({
-    tipo: z.literal('barras'),
-    antes: z.number().min(0).max(100),
-    despues: z.number().min(0).max(100),
-    leyenda: z.array(localized).min(1).max(2),
-  }),
-  z.object({ tipo: z.literal('anillo'), leyenda: localized.optional() }),
-  z.object({ tipo: z.literal('migrar'), origen: z.string(), destino: z.string() }),
-  z.object({
-    tipo: z.literal('ticks'),
-    cantidad: z.number().int().min(2).max(20),
-    leyenda: z.array(localized).length(2),
-  }),
-  z.object({ tipo: z.literal('sellos'), sellos: z.array(z.string()).min(1) }),
-  z.object({ tipo: z.literal('cuatroD'), nombres: z.array(localized).length(4) }),
-]);
-
 // Rutas internas a las que puede llevar un enlace de Consultoría.
 const rutaConsultoria = z.enum([
   'consultoria',
@@ -285,17 +280,25 @@ const destino = z.union([
 ]);
 const enlace = z.object({ texto: localized, destino });
 
-// Las 7 puertas de entrada (pieza 07 en Consultoría).
+// Los problemas de la página de Nube, cada uno con su maqueta.
+/** Maquetas de antes y después de la página de Nube (src/components/motion/nube). */
+export const ESCENAS_NUBE = ['costo', 'crecer', 'programas', 'migrar', 'buenas', 'segura'] as const;
+
 const puertas = defineCollection({
   loader: entries('puertas'),
   schema: z.object({
-    numero: z.number().int().min(1).max(7),
+    numero: z.number().int().min(1).max(6),
     etiqueta: localized,
     dolor: localized,
     oferta: localized,
     prueba: localized,
     destino,
-    viz,
+    maqueta: z.object({
+      escena: z.enum(ESCENAS_NUBE),
+      /** Qué cuenta la maqueta, para lectores de pantalla. */
+      descripcion: localized,
+      rotulos: z.record(z.string(), localized),
+    }),
   }),
 });
 
@@ -341,13 +344,8 @@ const casos = defineCollection({
         logo: image().optional(),
         /** Texto alternativo si el logo no es el del cliente (Fuerza Aérea usa el de TIVIT). */
         logoAlt: z.string().min(1).optional(),
-        /**
-         * Caja del logo en la tarjeta del índice (Luis, 22 nov 2026): el color que favorece al logo y,
-         * si hace falta, otra versión del logo para ese fondo (por ejemplo, la blanca sobre su color).
-         */
-        caja: z
-          .object({ fondo: z.string().regex(/^#[0-9a-f]{6}$/i), logo: image().optional() })
-          .optional(),
+        /** Versión blanca o clara del logo: el sitio es oscuro (Luis, 24 dic 2026). */
+        logoClaro: image().optional(),
         tipo: z.enum(TIPOS_CASO),
         temas: z.array(z.enum(TEMAS_CASO)).min(1),
         /** Permiso de publicación del cliente (o caso propio). Sin permiso, no se publica. */
@@ -365,7 +363,6 @@ const casos = defineCollection({
             metrica: localized,
             quien: localized,
             pasos: z.array(z.object({ clave: localized, texto: localized })).length(4),
-            viz: viz.optional(),
           })
           .optional(),
         /** Página propia del caso. */
@@ -522,63 +519,114 @@ const legal = defineCollection({
   }),
 });
 
+// Contacto de Nube y Adopción de IA (24 dic 2026): WhatsApp con el mensaje ya escrito o el
+// formulario corto. Lo que eligió la persona cambia el mensaje.
+const seccionContacto = z.object({
+  titulo: localized,
+  /** Cómo se nombra lo que trae la persona si todavía no ha elegido nada. */
+  trae: localized,
+  /** Ancla de la pieza donde se cambia lo que trae. */
+  cambiar: z.string().startsWith('#'),
+  intereses: z
+    .array(
+      z.object({
+        valor: z.enum(INTERESES),
+        texto: localized,
+        /** Lo que quiere, en el mensaje. Sin él, manda el tema elegido o el de la página. */
+        quiero: localized.optional(),
+        /** Frase que se suma al mensaje cuando la persona elige esta opción. */
+        ademas: localized.optional(),
+        trae: localized.optional(),
+      }),
+    )
+    .min(1),
+});
+
 // Textos propios de Consultoría.
 const consultoria = defineCollection({
   loader: glob({ pattern: 'consultoria.yaml', base: './src/content/paginas' }),
-  schema: z.object({
-    hero: z.object({
-      eyebrow: localized,
-      titulo: localized,
-      texto: localized,
-      agendar: localized,
-      llamada: localized,
-    }),
-    puertas: z.object({ eyebrow: localized, titulo: localized, boton: localized }),
-    casos: z.object({
-      eyebrow: localized,
-      titulo: localized,
-      lista: z.array(reference('casos')).min(1),
-    }),
-    pasos: z.object({
-      eyebrow: localized,
-      titulo: localized,
-      items: z
-        .array(z.object({ numero: z.string(), titulo: localized, texto: localized }))
-        .length(4),
-    }),
-    formas: z.object({
-      eyebrow: localized,
-      titulo: localized,
-      items: z.array(z.object({ nombre: localized, texto: localized })).min(1),
-      nota: localized,
-      enlaces: z.array(enlace).min(1),
-    }),
-    credenciales: z.object({ eyebrow: localized, titulo: localized, items: z.array(localized) }),
-    noSoyParaTi: z.object({ eyebrow: localized, titulo: localized, items: z.array(localized) }),
-    faq: z.object({
-      eyebrow: localized,
-      titulo: localized,
-      items: z.array(z.object({ pregunta: localized, respuesta: localized })).min(1),
-    }),
-    map: z.object({ eyebrow: localized, titulo: localized, texto: localized, boton: localized }),
-    agenda: z.object({
-      eyebrow: localized,
-      titulo: localized,
-      opciones: z.array(z.object({ titulo: localized, texto: localized, destacada: z.boolean() })),
-      campos: z.object({
-        tema: localized,
-        nubes: localized,
-        nubesEjemplo: localized,
-        gasto: localized,
-        gastoEjemplo: localized,
-        correo: localized,
+  schema: ({ image }) =>
+    z.object({
+      descripcion: localized,
+      hero: z.object({
+        titulo: localized,
+        llamada: localized,
+        problemas: localized,
+        antes: localized,
+        despues: localized,
+        corte: localized,
+        hablemos: localized,
+        servicio: localized,
       }),
-      temas,
-      enviar: localized,
-      /** Aviso cuando todavía no hay URL de la agenda (Luis, 20 nov 2026). */
-      recibido: localized,
+      piezas: z.object({
+        usuarios: localized,
+        entrada: localized,
+        servidor: localized,
+        datos: localized,
+        replica: localized,
+        disco: localized,
+        factura: localized,
+        creditos: localized,
+        redPrivada: localized,
+        camaras: localized,
+        operadores: localized,
+        carga: localized,
+        cliente: localized,
+        pilares: z.array(localized).length(6),
+      }),
+      casos: z.object({
+        titulo: localized,
+        ver: localized,
+        volver: localized,
+        quiero: localized,
+        completo: localized,
+        lista: z
+          .array(
+            z.object({
+              caso: reference('casos'),
+              nombre: z.string(),
+              descripcion: localized,
+              /** Comparación que ayuda a imaginar el hallazgo. */
+              curiosidad: localized.optional(),
+              rotulos: z.record(z.string(), localized),
+            }),
+          )
+          .min(1),
+      }),
+      pasos: z.object({
+        titulo: localized,
+        descripcion: localized,
+        items: z.array(z.object({ titulo: localized, texto: localized })).length(4),
+      }),
+      formas: z.object({
+        titulo: localized,
+        tramos: z
+          .array(
+            z.object({
+              titulo: localized,
+              bajada: localized,
+              texto: localized.optional(),
+              items: z.array(z.object({ texto: localized, destino: destino.optional() })),
+            }),
+          )
+          .length(3),
+      }),
+      respaldo: z.object({
+        titulo: localized,
+        foto: image(),
+        alt: localized,
+        pie: localized,
+        cifras: z.array(z.object({ valor: localized, texto: localized })).min(1),
+        texto: localized,
+      }),
+      noSoyParaTi: z.object({ titulo: localized, items: z.array(localized) }),
+      faq: z.object({
+        titulo: localized,
+        items: z.array(z.object({ pregunta: localized, respuesta: localized })).min(1),
+      }),
+      puente: z.object({ titulo: localized, boton: localized }),
+      contacto: seccionContacto,
     }),
-  }),
 });
 
 // Textos del índice de casos y de la plantilla de caso.
@@ -613,49 +661,126 @@ const casosPagina = defineCollection({
   }),
 });
 
-// Textos de Adopción de IA (landing con header mínimo).
+// Textos de Adopción de IA: el avatar para empresas y los talleres (24 dic 2026).
+const pasoRonda = z.object({ titulo: localized, texto: localized });
 const adopcionIa = defineCollection({
   loader: glob({ pattern: 'adopcion-ia.yaml', base: './src/content/paginas' }),
   schema: z.object({
     hero: z.object({
-      eyebrow: localized,
       titulo: localized,
       texto: localized,
-      hablemos: localized,
-      comoTrabajo: localized,
+      quiero: localized,
+      arma: localized,
+      invita: localized,
+      gestos: z.array(z.object({ gesto: z.enum(GESTOS_AVATAR), texto: localized })).min(1),
     }),
-    cuatroD: z.object({
-      eyebrow: localized,
+    trabaja: z.object({
+      titulo: localized,
+      areas: localized,
+      pasos: z.object({
+        escucha: pasoRonda,
+        consulta: pasoRonda,
+        responde: pasoRonda,
+        permiso: pasoRonda,
+        registra: pasoRonda,
+      }),
+      autorizar: localized,
+      ahoraNo: localized,
+      fuente: localized,
+      pendiente: localized,
+      autorizado: localized,
+      noAutorizado: localized,
+      nota: localized,
+      casos: z
+        .array(
+          z.object({
+            area: localized,
+            pregunta: localized,
+            documentos: z.array(localized).min(1),
+            respuesta: localized,
+            /** Documento del que sale la respuesta (posición en la lista). */
+            fuente: z.number().int().min(0),
+            permiso: localized,
+            hecho: localized,
+          }),
+        )
+        .min(1),
+    }),
+    control: z.object({
       titulo: localized,
       texto: localized,
-      items: z
-        .array(z.object({ letra: z.string(), nombre: localized, texto: localized }))
+      resumen: localized,
+      cambiar: localized,
+      niveles: z.array(z.object({ nombre: localized, dice: localized })).length(3),
+      fuentes: z
+        .array(
+          z.object({
+            nombre: localized,
+            enFrase: localized,
+            nivel: z.number().int().min(0).max(2),
+          }),
+        )
+        .length(6),
+      promesas: z.array(localized).length(3),
+    }),
+    crea: z.object({
+      titulo: localized,
+      texto: localized,
+      nombre: localized,
+      forma: localized,
+      color: localized,
+      trabajo: localized,
+      sinNombre: localized,
+      hola: localized,
+      recado: localized,
+      trae: localized,
+      quieroUno: localized,
+      datos: localized,
+      otro: localized,
+      nombres: z.array(z.string()).min(2),
+      formas: z.record(z.enum(FORMAS_AVATAR), localized),
+      colores: z.record(z.enum(COLORES_AVATAR), localized),
+      trabajos: z
+        .array(
+          z.object({
+            valor: z.string().regex(/^[a-z-]+$/),
+            nombre: localized,
+            dice: localized,
+            enFrase: localized,
+          }),
+        )
+        .min(2),
+    }),
+    camino: z.object({
+      titulo: localized,
+      descripcion: localized,
+      etapas: z
+        .array(z.object({ nombre: localized, texto: localized, rotulo: localized }))
         .length(4),
+      piezas: z.object({
+        tablero: localized,
+        guia: localized,
+        avatar: localized,
+        otroAvatar: localized,
+        equipo: localized,
+        sistema: localized,
+      }),
+      taller: z.object({
+        titulo: localized,
+        texto: localized,
+        quiero: localized,
+        datos: localized,
+      }),
     }),
-    temas: z.object({
-      eyebrow: localized,
+    propio: z.object({
       titulo: localized,
-      items: z.array(z.object({ nombre: localized, texto: localized })).min(1),
+      cifras: z.array(z.object({ valor: localized, texto: localized })).length(3),
     }),
-    etapas: z.object({
-      eyebrow: localized,
+    faq: z.object({
       titulo: localized,
-      items: z.array(z.object({ numero: z.string(), nombre: localized, texto: localized })).min(1),
+      items: z.array(z.object({ pregunta: localized, respuesta: localized })).min(1),
     }),
-    prueba: z.object({
-      eyebrow: localized,
-      titulo: localized,
-      texto: localized,
-      certificacionesEyebrow: localized,
-      certificaciones: z.array(reference('certificaciones')).min(1),
-      verificar: localized,
-    }),
-    empezar: z.object({
-      titulo: localized,
-      texto: localized,
-      agendar: localized,
-      llamada: localized,
-    }),
+    contacto: seccionContacto,
   }),
 });
 

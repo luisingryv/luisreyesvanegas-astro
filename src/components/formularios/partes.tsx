@@ -5,8 +5,8 @@ import type { ReactNode } from 'react';
 import { ChevronDownIcon } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
-import { opcionesDePais, PAIS_INICIAL } from '@/lib/formularios/paises';
+import { NativeSelect } from '@/components/ui/native-select';
+import { opcionesDePais, PAIS_INICIAL, textoDePais } from '@/lib/formularios/paises';
 import { NOMBRES_UTM } from '@/lib/utm';
 import { cn } from '@/lib/utils';
 
@@ -17,6 +17,9 @@ export interface MensajesFormulario {
   demasiadas: string;
   /** Turnstile no validó el envío (21 nov 2026). */
   verificacion: string;
+  /** Llamada gratis: falta confirmar por correo, o la hora ya se ocupó (24 dic 2026). */
+  reserva: string;
+  cupo: string;
   errores: {
     requerido: string;
     invalido: string;
@@ -199,11 +202,14 @@ export function CampoTelefono({
   textos,
   idioma,
   variante,
+  soloInicial = false,
 }: {
   prefijo: string;
   textos: Pick<TextosContacto, 'telefono' | 'pais'>;
   idioma: string;
   variante: VarianteFormulario;
+  /** Deja solo el país inicial: quien usa el formulario agrega los demás (chat de Mei). */
+  soloInicial?: boolean;
 }) {
   const clases = clasesControles(variante);
   const opciones = opcionesDePais(idioma);
@@ -228,10 +234,11 @@ export function CampoTelefono({
             autoComplete="tel-country-code"
             className={clases.select}
           >
-            {opciones.map((o) => (
-              <NativeSelectOption key={o.valor} value={o.valor} data-corto={corto(o)}>
-                {`${o.bandera} ${o.nombre} (+${o.indicativo})`}
-              </NativeSelectOption>
+            {/* <option> sin clases: son 240 y pesan en cada página (24 dic 2026). */}
+            {(soloInicial ? [elegida] : opciones).map((o) => (
+              <option key={o.valor} value={o.valor}>
+                {textoDePais(o)}
+              </option>
             ))}
           </NativeSelect>
           <span
@@ -311,7 +318,7 @@ export function BotonEnviar({ texto }: { texto: string }) {
       <div data-turnstile className="empty:hidden" />
       <button
         type="submit"
-        className="mt-1 rounded-pill bg-primary px-6 py-4 font-bold text-on-primary transition-colors hover:bg-primary-hover disabled:cursor-wait disabled:opacity-80"
+        className="boton boton-lleno mt-1 rounded-pill px-6 py-4 font-bold text-on-primary disabled:cursor-wait disabled:opacity-80"
       >
         {texto}
       </button>

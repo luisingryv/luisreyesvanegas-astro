@@ -150,3 +150,29 @@ describe('agenda de Consultoría', () => {
     });
   });
 });
+
+describe('formulario corto de Nube y Adopción de IA', () => {
+  it('guarda el WhatsApp con su indicativo y lo que eligió la persona', async () => {
+    const r = await procesarSolicitud(
+      {
+        formulario: 'rapido',
+        nombre: 'Ana Pérez',
+        pais: 'MX',
+        telefono: '55 1234 5678',
+        email: 'ana@ejemplo.com',
+        interes: 'avatar',
+        detalle: 'Lupe, para soporte',
+        acepta: 'on',
+        pagina: '/es/consultoria/adopcion-ia',
+      },
+      { db, ...desactivadas },
+    );
+    expect(await obtenerSolicitud(db, r.ok ? r.id! : 0)).toMatchObject({
+      formulario: 'rapido',
+      nombre: 'Ana Pérez',
+      whatsapp: '+52 55 1234 5678',
+      pagina: '/es/consultoria/adopcion-ia',
+      politicaVersion: POLITICA_DATOS_VERSION,
+    });
+  });
+});

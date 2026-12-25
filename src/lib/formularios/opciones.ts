@@ -26,3 +26,8 @@ export const TIPOS_INVERSIONISTA = [
   'family-office',
   'socio-estrategico',
 ] as const;
+
+// Formulario corto (24 dic 2026): qué le interesa a la persona. Las dos primeras son de Nube; las
+// otras, de Adopción de IA.
+export const INTERESES = ['llamada', 'sesion', 'avatar', 'taller', 'ambos'] as const;
+export type Interes = (typeof INTERESES)[number];

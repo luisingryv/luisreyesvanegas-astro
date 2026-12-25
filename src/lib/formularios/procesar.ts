@@ -62,6 +62,7 @@ export async function procesarSolicitud(
   const propios = (() => {
     switch (datos.formulario) {
       case 'general':
+      case 'mei':
         return { mensaje: datos.mensaje };
       case 'consultoria':
         return { datos: quitarVacios({ nubes: datos.nubes, gasto: datos.gasto }) };
@@ -108,6 +109,11 @@ export async function procesarSolicitud(
         return {
           mensaje: datos.mensaje,
           datos: quitarVacios({ producto: datos.producto, empresa: datos.empresa }),
+        };
+      case 'rapido':
+        return {
+          mensaje: datos.detalle,
+          datos: quitarVacios({ interes: datos.interes, cita: datos.inicio }),
         };
     }
   })();

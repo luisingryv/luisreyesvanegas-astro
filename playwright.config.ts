@@ -22,7 +22,11 @@ export default defineConfig({
   webServer: {
     command: `pnpm build && HOST=127.0.0.1 PORT=${PORT} node dist/server/entry.mjs`,
     url: `http://127.0.0.1:${PORT}/es/sobre-mi`,
-    env: { DATABASE_URL: process.env.DATABASE_URL_TEST ?? '' },
+    // Un número inventado: los botones de WhatsApp solo salen si hay número.
+    env: {
+      DATABASE_URL: process.env.DATABASE_URL_TEST ?? '',
+      WHATSAPP_NUMERO: '+57 300 000 0000',
+    },
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },

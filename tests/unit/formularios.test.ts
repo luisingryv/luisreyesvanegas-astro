@@ -272,3 +272,30 @@ describe('teléfono con indicativo', () => {
     expect(nombres).toEqual([...nombres].sort((a, b) => a.localeCompare(b, 'es')));
   });
 });
+
+describe('formulario corto de Nube y Adopción de IA', () => {
+  const rapido = {
+    formulario: 'rapido',
+    ...contacto,
+    email: 'ana@ejemplo.com',
+    interes: 'avatar',
+    acepta: 'on',
+  };
+
+  it('pide interés, nombre, correo, WhatsApp con su país y autorización', () => {
+    expect(errores(rapido)).toEqual({});
+    expect(errores({ formulario: 'rapido' })).toEqual({
+      ...faltaContacto,
+      email: 'requerido',
+      interes: 'requerido',
+      acepta: 'debe-aceptar',
+    });
+  });
+
+  it('valida el interés y el largo de lo que eligió', () => {
+    expect(errores({ ...rapido, interes: 'otro', detalle: 'x'.repeat(301) })).toEqual({
+      interes: 'invalido',
+      detalle: 'muy-largo',
+    });
+  });
+});
